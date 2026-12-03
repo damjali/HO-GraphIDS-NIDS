@@ -107,6 +107,13 @@ def train(
                 "val_ap": val_pr_auc,
             }
         )
+        # One machine-readable line per finished epoch (the web UI parses this).
+        # The leading newline ends tqdm's unterminated bar line first.
+        print(
+            f"\nEPOCH: {epoch}/{num_epochs}|{total_train_loss:.6g}|{val_loss:.6g}"
+            f"|{val_pr_auc:.6g}",
+            flush=True,
+        )
         if cnt_wait >= patience:
             print("Early stopping!")
             break

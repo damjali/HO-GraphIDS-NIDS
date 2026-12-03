@@ -1,0 +1,10 @@
+Number of features: 41
+Loading model from checkpoint
+Model already trained
+Evaluating on test set...
+Detected Benign: 227579
+Detected Malicious: 11449
+Test macro F1-score: 0.9515
+Test PR-AUC/AP: 0.8456
+Test prediction time: 1.7922 seconds
+Peak GPU memory usage: 628.86 MB

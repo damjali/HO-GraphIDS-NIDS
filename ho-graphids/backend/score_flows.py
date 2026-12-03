@@ -1,4 +1,8 @@
-"""Score an uploaded NetFlow CSV with a model trained by GraphIDS / HO-GraphIDS.
+"""Score a NetFlow CSV (an upload, or a dataset's held-out test split) with a model trained by GraphIDS / HO-GraphIDS.
+
+This is pure inference, as on live traffic: any Label / Attack columns are thrown
+away before scoring, and nothing is compared with them. Evaluating a model against
+labels happens at the end of training (main.py).
 
 GraphIDS' own main.py can only evaluate the held-out split of one of its four
 datasets. This script is the missing "inference on new data" path. It does NOT
@@ -8,7 +12,11 @@ and error function and repeats the preprocessing of utils/dataloaders.py
 
 Usage (run with the GraphIDS virtualenv's python, cwd anywhere):
     python score_flows.py --root <GraphIDS dir> --checkpoint model.ckpt \
-        --config config.yaml --scaler scaler.pkl --csv flows.csv --out result.json
+        --config config.yaml --scaler scaler.pkl --csv flows.csv --out result.json \
+        [--db flows.db] [--test-split --seed 24 --dataset NF-UNSW-NB15-v2]
+
+--db stores every scored flow (all CSV columns + score and verdict) in SQLite for
+the web UI's session explorer.
 
 Progress is printed as "PROGRESS: <phase>|<percent>" lines for the web UI.
 """
@@ -18,6 +26,7 @@ import json
 import math
 import os
 import pickle
+import sqlite3
 import sys
 import time
 import warnings
@@ -39,6 +48,84 @@ def clean(v):
     return v
 
 
+def read_test_split(path, cfg, name, seed):
+    """The rows of main.py's test split, without loading the whole CSV into RAM.
+
+    The repo's split depends only on row order, Attack and (for v3) the start
+    time, so pick the rows from those columns, then read just those rows.
+    """
+    import pandas as pd
+    from utils.dataloaders import NetFlowDataset
+
+    split = NetFlowDataset.__new__(NetFlowDataset)
+    split.name = name
+    split.seed = seed
+    split.split_mode = cfg.get("split_mode", "stratified")
+    split.distribution_segment = cfg.get("distribution_segment", "pre_shift")
+    keys = pd.read_csv(path, usecols=lambda c: c in ("Attack", split.TIMESTAMP_COL))
+    if cfg.get("fraction") is not None:
+        keys = keys.groupby(by="Attack").sample(frac=cfg["fraction"], random_state=seed)
+    order = split._split_dataframe(keys)[2].index
+    del keys
+    wanted = order.sort_values()
+    parts = [c.loc[c.index.intersection(wanted)] for c in pd.read_csv(path, chunksize=500_000)]
+    return pd.concat(parts).loc[order]
+
+
+def write_db(path, flows):
+    tmp = path + ".tmp"
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    con = sqlite3.connect(tmp)
+    flows.to_sql("flows", con, index=False, chunksize=50_000)
+    for col in ["id", "score", "flagged", "IPV4_SRC_ADDR", "IPV4_DST_ADDR"]:
+        con.execute(f'CREATE INDEX "ix_{col}" ON flows ("{col}")')
+    con.commit()
+    con.close()
+    os.replace(tmp, path)
+
+
+def analytics(flows):
+    """Aggregates for the analyst overview. `flows` has one row per scored flow."""
+    size = sum(flows[c] for c in ["IN_BYTES", "OUT_BYTES"] if c in flows.columns)
+    f = flows.assign(_bytes=size)
+    bad = f[f["flagged"] == 1]
+
+    def ranked(col, n=10):
+        if col not in f.columns:
+            return []
+        g = bad.groupby(col).agg(flagged=("flagged", "size"), bytes=("_bytes", "sum"))
+        g = g.sort_values("flagged", ascending=False).head(n)
+        total = f.loc[f[col].isin(g.index), col].value_counts()
+        return [
+            {"name": str(k), "flagged": int(r.flagged), "total": int(total[k]), "bytes": int(r.bytes)}
+            for k, r in g.iterrows()
+        ]
+
+    out = {
+        "totalBytes": int(f["_bytes"].sum()) if "IN_BYTES" in f.columns else 0,
+        "flaggedBytes": int(bad["_bytes"].sum()) if "IN_BYTES" in f.columns else 0,
+        "sourceHosts": int(bad["IPV4_SRC_ADDR"].nunique()),
+        "destinationHosts": int(bad["IPV4_DST_ADDR"].nunique()),
+        "sources": ranked("IPV4_SRC_ADDR"),
+        "destinations": ranked("IPV4_DST_ADDR"),
+        "ports": ranked("L4_DST_PORT"),
+        "protocols": ranked("PROTOCOL", 6),
+        "timeline": [],
+    }
+    # Only v3 data has timestamps.
+    if "FLOW_START_MILLISECONDS" in f.columns:
+        t = f["FLOW_START_MILLISECONDS"]
+        lo, hi = int(t.min()), int(t.max())
+        step = max(1, (hi - lo) // 48 + 1)
+        g = f.groupby((t - lo) // step)["flagged"].agg(["size", "sum"])
+        out["timeline"] = [
+            {"start": lo + int(k) * step, "total": int(r["size"]), "flagged": int(r["sum"])}
+            for k, r in g.iterrows()
+        ]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, help="GraphIDS project directory")
@@ -48,6 +135,11 @@ def main():
     ap.add_argument("--csv", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--top", type=int, default=50)
+    ap.add_argument("--db", help="write every scored flow to this SQLite file")
+    ap.add_argument("--test-split", action="store_true", help="score only the held-out split")
+    ap.add_argument("--dataset", help="dataset name (with --test-split)")
+    ap.add_argument("--seed", type=int, default=24)
+    ap.add_argument("--sample", type=float, default=100, help="percent of the rows to score")
     a = ap.parse_args()
 
     # Import the unmodified GraphIDS code.
@@ -61,7 +153,6 @@ def main():
     import pandas as pd
     import torch
     import yaml
-    from sklearn.metrics import average_precision_score, f1_score
     from torch.utils.data import DataLoader
     from torch_geometric.data import Data
     from torch_geometric.loader import LinkNeighborLoader
@@ -87,7 +178,20 @@ def main():
 
     # ---- read + preprocess exactly like NetFlowDataset._process ----
     progress("Reading CSV", 5)
-    df = pd.read_csv(a.csv)
+    torch.manual_seed(a.seed)
+    if a.test_split:
+        # Same rows as main.py --test: reuse the repo's own split code. The split
+        # needs Attack only to pick those rows; it is dropped below.
+        progress("Reading the test split", 10)
+        df = read_test_split(a.csv, cfg, a.dataset, a.seed)
+    else:
+        df = pd.read_csv(a.csv)
+    df = df.drop(columns=["Label", "Attack"], errors="ignore")
+    if a.sample < 100 and len(df):
+        # Random rows, kept in their original order (v3 splits are sorted by time).
+        keep = max(1, round(len(df) * a.sample / 100))
+        rows = np.random.default_rng(a.seed).choice(len(df), size=keep, replace=False)
+        df = df.iloc[np.sort(rows)]
     need = features + ["IPV4_SRC_ADDR", "IPV4_DST_ADDR"]
     missing = [c for c in need if c not in df.columns]
     if missing:
@@ -95,9 +199,6 @@ def main():
     n = len(df)
     if n == 0:
         fail("the CSV has no rows")
-
-    labeled = "Label" in df.columns
-    y = df["Label"].astype(int).to_numpy() if labeled else np.zeros(n, dtype=int)
 
     progress("Scaling features", 15)
     x = df[features].replace([np.inf, -np.inf], np.nan).fillna(0)
@@ -111,7 +212,7 @@ def main():
         x=torch.ones(num_nodes, n_features, dtype=torch.float),
         edge_index=torch.tensor(np.array([src, dst]), dtype=torch.long),
         edge_attr=torch.tensor(x, dtype=torch.float),
-        edge_labels=torch.tensor(y, dtype=torch.long),
+        edge_labels=torch.zeros(n, dtype=torch.long),  # unused; the loader wants one
         num_nodes=num_nodes,
     )
 
@@ -197,7 +298,6 @@ def main():
         "threshold": clean(float(threshold)),
         "predictedBenign": int((pred == 0).sum()),
         "predictedMalicious": int((pred == 1).sum()),
-        "labeled": bool(labeled),
         "errorStats": {
             "min": clean(float(err.min())),
             "median": clean(float(np.median(err))),
@@ -208,20 +308,16 @@ def main():
         "seconds": round(time.perf_counter() - started, 2),
     }
 
-    if labeled:
-        yt = y[idx]
-        m = {
-            "tp": int(((pred == 1) & (yt == 1)).sum()),
-            "fp": int(((pred == 1) & (yt == 0)).sum()),
-            "tn": int(((pred == 0) & (yt == 0)).sum()),
-            "fn": int(((pred == 0) & (yt == 1)).sum()),
-            "f1": clean(float(f1_score(yt, pred, average="macro", zero_division=0))),
-        }
-        # PR-AUC is only defined when both classes are present.
-        m["prAuc"] = (
-            clean(float(average_precision_score(yt, err))) if len(set(yt.tolist())) > 1 else None
-        )
-        result["metrics"] = m
+    # One record per scored flow: the original columns plus the verdict.
+    flows = df.iloc[idx].copy()
+    flows.insert(0, "id", range(1, len(idx) + 1))
+    flows.insert(1, "csv_row", flows.index + 2)
+    flows["score"] = err.astype(float)
+    flows["flagged"] = pred
+    result["analytics"] = analytics(flows)
+    if a.db:
+        progress("Saving sessions", 98)
+        write_db(a.db, flows)
 
     # Most anomalous flows and the hosts involved in the most flagged flows.
     cols = [
@@ -234,7 +330,6 @@ def main():
             "PROTOCOL",
             "IN_BYTES",
             "OUT_BYTES",
-            "Attack",
         ]
         if c in df.columns
     ]
@@ -242,12 +337,10 @@ def main():
     top = []
     for k in order:
         row = int(idx[k])
-        rec = {"row": row + 2, "error": clean(float(err[k])), "flagged": bool(pred[k])}
+        rec = {"row": int(df.index[row]) + 2, "error": clean(float(err[k])), "flagged": bool(pred[k])}
         for c in cols:
             v = df.iloc[row][c]
             rec[c] = v.item() if hasattr(v, "item") else v
-        if labeled:
-            rec["label"] = int(y[row])
         top.append(rec)
     result["top"] = top
 

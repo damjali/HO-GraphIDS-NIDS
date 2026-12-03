@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
-import { RunPanel, fmtNum } from "@/components/graphids/run-panel";
+import { RunPanel, fmtInt, fmtNum } from "@/components/graphids/run-panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -58,6 +58,7 @@ function Testing() {
   const [modelId, setModelId] = useState<string | null>(params.get("model"));
   const [uploadId, setUploadId] = useState<string | null>(null);
   const [tab, setTab] = useState("builtin");
+  const [samplePct, setSamplePct] = useState(100);
   const [runId, setRunId] = useState<string | null>(params.get("run"));
   const [reload, setReload] = useState(0);
   const [starting, setStarting] = useState(false);
@@ -107,6 +108,7 @@ function Testing() {
           modelRunId: model.id,
           target: tab === "upload" ? "upload" : "builtin",
           uploadName: tab === "upload" ? uploadId : undefined,
+          samplePct,
         }),
       });
       const b = await r.json();
@@ -130,12 +132,12 @@ function Testing() {
     !!model && !running && !starting && (tab === "builtin" || (!!uploadId && model.canScoreUploads));
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Test a model</h1>
         <p className="text-sm text-muted-foreground">
-          Re-use a model you trained before. Test it on its own held-out split, or score a CSV
-          you uploaded.
+          Run a trained model over network traffic to detect intrusions. Labels are never used
+          here; model accuracy is reported on the training page.
         </p>
       </div>
 
@@ -196,14 +198,14 @@ function Testing() {
           <CardContent>
             <Tabs value={tab} onValueChange={setTab} className="gap-4">
               <TabsList>
-                <TabsTrigger value="builtin">Its own test split</TabsTrigger>
+                <TabsTrigger value="builtin">Held-out traffic</TabsTrigger>
                 <TabsTrigger value="upload">Uploaded CSV</TabsTrigger>
               </TabsList>
               <TabsContent value="builtin">
                 <p className="text-sm text-muted-foreground">
-                  Evaluates the model on the 10% of {model?.dataset.label ?? "the dataset"} that
-                  was held out when it was trained. It uses the same seed, so the split is the
-                  same one. Gives macro F1 and PR-AUC.
+                  Inspects the sessions in the 10% of {model?.dataset.label ?? "the dataset"} that
+                  was held out when it was trained, with the label columns removed. The model
+                  has never trained on these sessions.
                 </p>
               </TabsContent>
               <TabsContent value="upload" className="flex flex-col gap-3">
@@ -236,7 +238,7 @@ function Testing() {
                 <p className="text-xs text-muted-foreground">
                   The file must contain every feature column the model was trained on. Every flow
                   gets an anomaly score and is flagged if it is above the model&apos;s threshold.
-                  If the file has a Label column you also get F1 and PR-AUC.
+                  Any Label or Attack columns are ignored.
                 </p>
                 {model && !model.canScoreUploads && (
                   <p className="text-sm text-destructive">
@@ -245,6 +247,41 @@ function Testing() {
                 )}
               </TabsContent>
             </Tabs>
+
+            <div className="mt-4 flex flex-col gap-2 border-t pt-4">
+              <label htmlFor="sample" className="text-sm font-medium">
+                How much of the traffic to test
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <input
+                  id="sample"
+                  type="range"
+                  min={1}
+                  max={100}
+                  value={samplePct}
+                  onChange={(e) => setSamplePct(Number(e.target.value))}
+                  disabled={running}
+                  className="min-w-40 flex-1"
+                />
+                <span className="w-12 text-right text-sm tabular-nums">{samplePct}%</span>
+                {[1, 10, 50, 100].map((v) => (
+                  <Button
+                    key={v}
+                    size="sm"
+                    variant={samplePct === v ? "default" : "outline"}
+                    onClick={() => setSamplePct(v)}
+                    disabled={running}
+                  >
+                    {v}%
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                A random {samplePct}% of the {tab === "upload" ? "uploaded file" : "held-out traffic"}.
+                Less is faster, but sessions are judged alongside fewer neighbours, so some
+                verdicts can differ from a 100% run.
+              </p>
+            </div>
           </CardContent>
           <CardFooter className="flex flex-wrap items-center gap-2">
             <Button onClick={start} disabled={!canStart}>
@@ -270,8 +307,7 @@ function Testing() {
                   <TableHead>Model</TableHead>
                   <TableHead>Tested on</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">F1</TableHead>
-                  <TableHead className="text-right">PR-AUC</TableHead>
+                  <TableHead className="text-right">Flagged sessions</TableHead>
                   <TableHead />
                 </TableRow>
               </TableHeader>
@@ -283,10 +319,12 @@ function Testing() {
                       {h.modelType === "HO-GraphIDS" ? `HO-GraphIDS ${h.numHops} hops (${h.hopMode})` : "GraphIDS"} ·{" "}
                       {h.dataset.label}
                     </TableCell>
-                    <TableCell>{h.target === "upload" ? h.uploadName : "Own test split"}</TableCell>
+                    <TableCell>{h.target === "upload" ? h.uploadName : "Held-out traffic"}
+                      {h.samplePct !== undefined && h.samplePct < 100 ? ` (${h.samplePct}%)` : ""}</TableCell>
                     <TableCell>{h.status}</TableCell>
-                    <TableCell className="text-right tabular-nums">{fmtNum(h.metrics?.f1)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{fmtNum(h.metrics?.prAuc)}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {fmtInt(h.metrics?.malicious)}
+                    </TableCell>
                     <TableCell className="text-right">
                       <Button size="sm" variant="outline" onClick={() => setRunId(h.id)}>
                         View

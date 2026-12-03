@@ -36,9 +36,6 @@ export type DatasetInfo = {
   labeled?: boolean;
 };
 
-const CSE_REASON =
-  "The Python loader reads the whole CSV into RAM, and this machine has about 7 GB. Run the UNSW datasets first.";
-
 export const BUILT_IN: DatasetInfo[] = [
   {
     id: "nf-unsw-nb15-v2",
@@ -61,8 +58,7 @@ export const BUILT_IN: DatasetInfo[] = [
     pyName: "NF-CSE-CIC-IDS2018-v2",
     label: "NF-CSE-CIC-IDS2018-v2",
     source: "builtin",
-    enabled: false,
-    reason: CSE_REASON,
+    enabled: true,
     version: "v2",
   },
   {
@@ -70,10 +66,7 @@ export const BUILT_IN: DatasetInfo[] = [
     pyName: "NF-CSE-CIC-IDS2018-v3",
     label: "NF-CSE-CIC-IDS2018-v3",
     source: "builtin",
-    enabled: false,
-    reason:
-      CSE_REASON +
-      " Also, the file is named NF-CICIDS2018-v3.csv but the Python loader expects NF-CSE-CIC-IDS2018-v3.csv.",
+    enabled: true,
     version: "v3",
   },
 ];

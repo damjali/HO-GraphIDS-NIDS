@@ -73,6 +73,9 @@ export type RunMeta = {
   metrics?: Metrics;
   hasCheckpoint?: boolean;
   hasResult?: boolean;
+  scorer?: boolean; // test run done by backend/score_flows.py
+  samplePct?: number; // share of the test traffic that was inspected
+  hasFlows?: boolean; // flows.db exists, so every session can be browsed
   error?: string;
   logOffset: number;
 };
@@ -87,6 +90,7 @@ const configPath = (id: string) => path.join(runDir(id), "config.yaml");
 const ckptPath = (id: string) => path.join(runDir(id), "model.ckpt");
 const scalerPath = (id: string) => path.join(runDir(id), "scaler.pkl");
 const resultPath = (id: string) => path.join(runDir(id), "result.json");
+export const flowsDbPath = (id: string) => path.join(runDir(id), "flows.db");
 
 // ---------- meta.json (small, read/written synchronously) ----------
 function readMeta(id: string): RunMeta | null {
@@ -136,25 +140,27 @@ function parseLine(meta: RunMeta, line: string) {
   if ((m = l.match(/Test PR-AUC\/AP:\s*([\d.]+)/))) meta.metrics.prAuc = num(m[1]);
   if ((m = l.match(/Test prediction time:\s*([\d.]+)/))) meta.metrics.predictionSeconds = num(m[1]);
 
-  // tqdm line: "Epochs:  12%|███ | 12/100 [01:02<..., train_loss=…, val_loss=…, val_pr_auc=…]"
-  if (/Epochs/.test(l) && (m = l.match(/(\d+)\/(\d+)\s*\[/))) {
-    meta.progress.epoch = num(m[1]);
+  // One line per finished epoch, printed by utils/trainers.py:
+  // "EPOCH: 12/100|train_loss|val_loss|val_pr_auc"
+  if ((m = l.match(/^EPOCH:\s*(\d+)\/(\d+)\|([^|]+)\|([^|]+)\|([^|]+)$/))) {
+    const epoch = num(m[1]);
+    const point = { epoch, trainLoss: num(m[3]), valLoss: num(m[4]), valPrAuc: num(m[5]) };
+    const at = meta.history.findIndex((h) => h.epoch === epoch);
+    if (at >= 0) meta.history[at] = point;
+    else meta.history.push(point);
+    meta.progress.epoch = epoch;
     meta.progress.epochs = num(m[2]);
-    meta.progress.pct = Math.min(100, (num(m[1]) / Math.max(1, num(m[2]))) * 100);
-    const tl = l.match(/train_loss=([^,\]\s]+)/);
-    const vl = l.match(/val_loss=([^,\]\s]+)/);
-    const va = l.match(/val_pr_auc=([^,\]\s]+)/);
-    if (tl && vl && va) {
-      const p = { trainLoss: num(tl[1]), valLoss: num(vl[1]), valPrAuc: num(va[1]) };
-      const last = meta.history[meta.history.length - 1];
-      if (
-        !last ||
-        last.trainLoss !== p.trainLoss ||
-        last.valLoss !== p.valLoss ||
-        last.valPrAuc !== p.valPrAuc
-      ) {
-        meta.history.push({ epoch: meta.history.length + 1, ...p });
-      }
+    meta.progress.pct = Math.min(100, (epoch / Math.max(1, num(m[2]))) * 100);
+    return;
+  }
+
+  // tqdm bar, only used for the live percentage between epochs.
+  // Its counter is the number of epochs already finished.
+  if (/Epochs/.test(l) && (m = l.match(/(\d+)\/(\d+)\s*\[/))) {
+    meta.progress.epochs = num(m[2]);
+    if (num(m[1]) >= meta.progress.epoch) {
+      meta.progress.epoch = num(m[1]);
+      meta.progress.pct = Math.min(100, (num(m[1]) / Math.max(1, num(m[2]))) * 100);
     }
   }
 }
@@ -243,10 +249,11 @@ function finalize(meta: RunMeta) {
   parseNewLog(meta, true);
   const exited = meta.exitCode !== undefined && meta.exitCode !== null;
   const metricsOk = meta.metrics?.f1 !== undefined;
-  const scoreOk = meta.target === "upload" && fs.existsSync(resultPath(meta.id));
+  const scorer = meta.scorer || meta.target === "upload";
+  const scoreOk = scorer && fs.existsSync(resultPath(meta.id));
   // exitCode is unknown if the server restarted while Python was running; the
   // presence of the final results then decides.
-  const ok = (exited ? meta.exitCode === 0 : true) && (scoreOk || (meta.target !== "upload" && metricsOk));
+  const ok = (exited ? meta.exitCode === 0 : true) && (scorer ? scoreOk : metricsOk);
 
   if (ok) {
     meta.status = "completed";
@@ -261,12 +268,12 @@ function finalize(meta: RunMeta) {
       }
     }
     meta.hasResult = scoreOk;
+    meta.hasFlows = scoreOk && fs.existsSync(flowsDbPath(meta.id));
     if (scoreOk) {
       try {
         const r = JSON.parse(fs.readFileSync(resultPath(meta.id), "utf8"));
         meta.metrics = {
-          f1: r.metrics?.f1 ?? undefined,
-          prAuc: r.metrics?.prAuc ?? undefined,
+          features: meta.metrics?.features,
           benign: r.predictedBenign,
           malicious: r.predictedMalicious,
           predictionSeconds: r.seconds,
@@ -390,6 +397,11 @@ function launch(meta: RunMeta, args: string[]) {
       PYTHONIOENCODING: "utf-8",
       WANDB_MODE: "offline",
       WANDB_SILENT: "true",
+      // Windows spawns every DataLoader worker as a fresh torch+CUDA process, and
+      // main.py has four loaders; many workers exhaust memory (WinError 1455).
+      // Sample in the main process by default. Set GRAPHIDS_NUM_WORKERS to raise it.
+      GRAPHIDS_NUM_WORKERS:
+        process.env.GRAPHIDS_NUM_WORKERS ?? (process.platform === "win32" ? "0" : undefined),
     },
     stdio: ["ignore", fd, fd],
     detached: true,
@@ -510,6 +522,7 @@ export type TestInput = {
   modelRunId: string;
   target: "builtin" | "upload";
   uploadName?: string;
+  samplePct?: number; // 1-100, default 100
 };
 
 export async function startTest(input: TestInput): Promise<RunMeta> {
@@ -518,10 +531,49 @@ export async function startTest(input: TestInput): Promise<RunMeta> {
     throw new RunError("Pick a finished training run that has a saved model");
   const ds = findDataset(model.dataset.id);
   if (!ds) throw new RunError("The dataset this model was trained on no longer exists");
+  const samplePct = input.samplePct ?? 100;
+  if (!(samplePct >= 1 && samplePct <= 100))
+    throw new RunError("The share of traffic to test must be between 1 and 100%");
   assertReady();
 
   const id = newId("test");
   const config = model.config;
+
+  // Runs backend/score_flows.py, which keeps a verdict for every session.
+  const score = (meta: RunMeta, csv: string, extra: string[]) => {
+    meta.scorer = true;
+    meta.samplePct = samplePct;
+    meta.phase = "Starting";
+    writeMeta(meta);
+    launch(meta, [
+      path.join(BACKEND_DIR, "score_flows.py"),
+      "--root",
+      GRAPHIDS_ROOT,
+      "--checkpoint",
+      ckptPath(model.id),
+      "--config",
+      configPath(id),
+      "--scaler",
+      scalerPath(model.id),
+      "--csv",
+      csv,
+      "--out",
+      resultPath(id),
+      "--db",
+      flowsDbPath(id),
+      "--seed",
+      String(model.seed),
+      "--top",
+      "50",
+      "--sample",
+      String(samplePct),
+      ...extra,
+    ]);
+    return readMeta(id)!;
+  };
+
+  if (!fs.existsSync(scalerPath(model.id)))
+    throw new RunError("This model has no saved scaler, so it cannot be tested. Retrain it.");
 
   if (input.target === "builtin") {
     if (!fs.existsSync(csvFor(ds.pyName))) throw new RunError(`CSV not found: ${csvFor(ds.pyName)}`);
@@ -530,28 +582,12 @@ export async function startTest(input: TestInput): Promise<RunMeta> {
     const meta = baseMeta(id, "test", ds, config, model.seed);
     meta.modelRunId = model.id;
     meta.target = "builtin";
-    meta.phase = "Loading checkpoint";
-    writeMeta(meta);
-    launch(meta, [
-      "main.py",
-      "--data_dir",
-      DATA_DIR,
-      "--config",
-      configPath(id),
-      "--checkpoint",
-      ckptPath(model.id),
-      "--test",
-      "--seed",
-      String(model.seed),
-    ]);
-    return readMeta(id)!;
+    return score(meta, csvFor(ds.pyName), ["--test-split", "--dataset", ds.pyName]);
   }
 
-  // Uploaded CSV, scored by backend/score_flows.py
+  // Uploaded CSV
   const up = input.uploadName ? getUpload(input.uploadName) : null;
   if (!up) throw new RunError("Unknown upload");
-  if (!fs.existsSync(scalerPath(model.id)))
-    throw new RunError("This model has no saved scaler, so it cannot score new data. Retrain it.");
   const header = await readCsvHeader(csvFor(up.name));
   const check = checkSchemaMatch(header, model.featureColumns ?? []);
   if (!check.ok)
@@ -565,26 +601,7 @@ export async function startTest(input: TestInput): Promise<RunMeta> {
   meta.modelRunId = model.id;
   meta.target = "upload";
   meta.uploadName = up.name;
-  meta.phase = "Starting";
-  writeMeta(meta);
-  launch(meta, [
-    path.join(BACKEND_DIR, "score_flows.py"),
-    "--root",
-    GRAPHIDS_ROOT,
-    "--checkpoint",
-    ckptPath(model.id),
-    "--config",
-    configPath(id),
-    "--scaler",
-    scalerPath(model.id),
-    "--csv",
-    csvFor(up.name),
-    "--out",
-    resultPath(id),
-    "--top",
-    "50",
-  ]);
-  return readMeta(id)!;
+  return score(meta, csvFor(up.name), []);
 }
 
 export function listModels() {

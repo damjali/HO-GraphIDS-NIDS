@@ -190,6 +190,11 @@ def main(run):
         torch.cuda.reset_peak_memory_stats()
     cpu_count = os.cpu_count()
     recommended_workers = min(cpu_count, 6) if cpu_count is not None else 0
+    # Each persistent worker re-imports torch (and the CUDA DLLs on Windows), and
+    # there are four loaders. Let the caller cap this (WinError 1455 otherwise).
+    if os.environ.get("GRAPHIDS_NUM_WORKERS") is not None:
+        recommended_workers = int(os.environ["GRAPHIDS_NUM_WORKERS"])
+    persistent = recommended_workers > 0
     if start_epoch >= config.num_epochs or config.test:
         print("Model already trained")
         test_loader = LinkNeighborLoader(
@@ -201,7 +206,7 @@ def main(run):
             shuffle=shuffle,
             num_workers=recommended_workers,
             pin_memory=True,
-            persistent_workers=True,
+            persistent_workers=persistent,
             drop_last=False,
         )
     else:
@@ -214,7 +219,7 @@ def main(run):
             shuffle=shuffle,
             num_workers=recommended_workers,
             pin_memory=True,
-            persistent_workers=True,
+            persistent_workers=persistent,
             drop_last=True,
         )
         val_loader = LinkNeighborLoader(
@@ -226,7 +231,7 @@ def main(run):
             shuffle=shuffle,
             num_workers=recommended_workers,
             pin_memory=True,
-            persistent_workers=True,
+            persistent_workers=persistent,
             drop_last=True,
         )
         test_loader = LinkNeighborLoader(
@@ -238,7 +243,7 @@ def main(run):
             shuffle=shuffle,
             num_workers=recommended_workers,
             pin_memory=True,
-            persistent_workers=True,
+            persistent_workers=persistent,
             drop_last=False,
         )
         print("Starting training...")

@@ -1,0 +1,16 @@
+PROGRESS: Loading model|2
+PROGRESS: Reading CSV|5
+PROGRESS: Reading the test split|10
+PROGRESS: Scaling features|15
+PROGRESS: Building graph|25
+PROGRESS: Scoring flows|38
+PROGRESS: Scoring flows|46
+PROGRESS: Scoring flows|54
+PROGRESS: Scoring flows|62
+PROGRESS: Scoring flows|70
+PROGRESS: Scoring flows|78
+PROGRESS: Scoring flows|86
+PROGRESS: Scoring flows|95
+PROGRESS: Summarising|96
+PROGRESS: Saving sessions|98
+PROGRESS: Done|100

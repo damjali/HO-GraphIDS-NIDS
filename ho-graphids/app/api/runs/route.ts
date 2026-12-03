@@ -8,7 +8,7 @@ export async function GET(req: Request) {
 
 // Body:
 //  { mode: "train", dataset, numHops?, hopMode?, overrides?, seed? }
-//  { mode: "test", modelRunId, target: "builtin" | "upload", uploadName? }
+//  { mode: "test", modelRunId, target: "builtin" | "upload", uploadName?, samplePct? }
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -33,6 +33,7 @@ export async function POST(req: Request) {
         modelRunId: String(body.modelRunId ?? ""),
         target,
         uploadName: typeof body.uploadName === "string" ? body.uploadName : undefined,
+        samplePct: body.samplePct === undefined ? undefined : Number(body.samplePct),
       });
       return Response.json({ run }, { status: 201 });
     }

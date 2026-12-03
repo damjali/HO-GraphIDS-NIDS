@@ -2,6 +2,7 @@
 
 import { Line, LineChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
+import { SessionExplorer } from "@/components/graphids/session-explorer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -110,7 +111,7 @@ export function RunPanel({
         </CardContent>
       </Card>
 
-      {m && (m.f1 !== undefined || m.prAuc !== undefined) && (
+      {isTrain && m && (m.f1 !== undefined || m.prAuc !== undefined) && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <Stat label="Macro F1" value={fmtNum(m.f1)} />
           <Stat label="PR-AUC" value={fmtNum(m.prAuc)} />
@@ -158,7 +159,52 @@ export function RunPanel({
         </div>
       )}
 
-      {run.result && <ScoreResultView result={run.result} />}
+      {isTrain && run.history.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Epoch results</CardTitle>
+            <CardDescription>
+              {run.history.length} of {run.progress.epochs || "?"} epochs finished. Best
+              validation PR-AUC so far:{" "}
+              {fmtNum(Math.max(...run.history.map((h) => h.valPrAuc)))}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="max-h-64 overflow-auto">
+              <table className="w-full text-sm tabular-nums">
+                <thead className="sticky top-0 bg-card text-left text-muted-foreground">
+                  <tr>
+                    <th className="py-1 pr-4 font-medium">Epoch</th>
+                    <th className="py-1 pr-4 font-medium">Train loss</th>
+                    <th className="py-1 pr-4 font-medium">Val loss</th>
+                    <th className="py-1 font-medium">Val PR-AUC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...run.history].reverse().map((h) => (
+                    <tr key={h.epoch} className="border-t">
+                      <td className="py-1 pr-4">{h.epoch}</td>
+                      <td className="py-1 pr-4">{fmtNum(h.trainLoss)}</td>
+                      <td className="py-1 pr-4">{fmtNum(h.valLoss)}</td>
+                      <td className="py-1">{fmtNum(h.valPrAuc)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {run.result && (
+        <ScoreResultView result={run.result} runId={run.hasFlows ? run.id : undefined} />
+      )}
+
+      {!isTrain && run.status === "completed" && !run.hasFlows && (
+        <p className="text-sm text-muted-foreground">
+          This test was run before sessions were saved. Run it again to browse every session.
+        </p>
+      )}
 
       <details className="rounded-md border">
         <summary className="cursor-pointer px-3 py-2 text-sm text-muted-foreground">
@@ -172,7 +218,8 @@ export function RunPanel({
   );
 }
 
-export function ScoreResultView({ result: r }: { result: ScoreResult }) {
+export function ScoreResultView({ result: r, runId }: { result: ScoreResult; runId?: string }) {
+  const explorer = runId && r.analytics;
   const flaggedPct = r.scoredFlows ? (r.predictedMalicious / r.scoredFlows) * 100 : 0;
   return (
     <div className="flex flex-col gap-4">
@@ -183,41 +230,16 @@ export function ScoreResultView({ result: r }: { result: ScoreResult }) {
         <Stat label="Threshold" value={fmtNum(r.threshold, 5)} />
       </div>
 
-      {r.metrics && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Against the labels in your file</CardTitle>
-            <CardDescription>
-              Macro F1 {fmtNum(r.metrics.f1)} · PR-AUC {fmtNum(r.metrics.prAuc)}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead />
-                  <TableHead className="text-right">Predicted benign</TableHead>
-                  <TableHead className="text-right">Predicted malicious</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>Actually benign</TableCell>
-                  <TableCell className="text-right tabular-nums">{fmtInt(r.metrics.tn)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{fmtInt(r.metrics.fp)}</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>Actually malicious</TableCell>
-                  <TableCell className="text-right tabular-nums">{fmtInt(r.metrics.fn)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{fmtInt(r.metrics.tp)}</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+      {explorer && (
+        <SessionExplorer
+          key={runId}
+          runId={runId}
+          analytics={r.analytics!}
+          threshold={r.threshold ?? 1}
+        />
       )}
 
-      {r.topHosts.length > 0 && (
+      {!explorer && r.topHosts.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle>Hosts involved in the most flagged flows</CardTitle>
@@ -245,6 +267,7 @@ export function ScoreResultView({ result: r }: { result: ScoreResult }) {
         </Card>
       )}
 
+      {!explorer && (
       <Card>
         <CardHeader>
           <CardTitle>Most anomalous flows</CardTitle>
@@ -261,7 +284,6 @@ export function ScoreResultView({ result: r }: { result: ScoreResult }) {
                 <TableHead>Destination</TableHead>
                 <TableHead className="text-right">Error</TableHead>
                 <TableHead>Result</TableHead>
-                {r.labeled && <TableHead>Actual</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -284,15 +306,13 @@ export function ScoreResultView({ result: r }: { result: ScoreResult }) {
                       <Badge variant="secondary">Benign</Badge>
                     )}
                   </TableCell>
-                  {r.labeled && (
-                    <TableCell>{f.Attack ? String(f.Attack) : f.label ? "Attack" : "Benign"}</TableCell>
-                  )}
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </CardContent>
       </Card>
+      )}
     </div>
   );
 }
