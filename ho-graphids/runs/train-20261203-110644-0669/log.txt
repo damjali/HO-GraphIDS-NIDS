@@ -1,12 +1,0 @@
-Number of features: 41
-Starting training...
-Epochs:   0%|          | 0/1 [00:00<?, ?it/s]Epochs:   0%|          | 0/1 [01:33<?, ?it/s, train_loss=0.284, val_loss=0.0382, val_pr_auc=0.901]
-EPOCH: 1/1|0.284196|0.0381948|0.901422
-Epochs: 100%|██████████| 1/1 [01:33<00:00, 93.73s/it, train_loss=0.284, val_loss=0.0382, val_pr_auc=0.901]Epochs: 100%|██████████| 1/1 [01:33<00:00, 93.73s/it, train_loss=0.284, val_loss=0.0382, val_pr_auc=0.901]
-Evaluating on test set...
-Detected Benign: 330500
-Detected Malicious: 47375
-Test macro F1-score: 0.9165
-Test PR-AUC/AP: 0.9040
-Test prediction time: 2.5174 seconds
-Peak GPU memory usage: 1119.56 MB

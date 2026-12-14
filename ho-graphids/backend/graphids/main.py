@@ -195,6 +195,9 @@ def main(run):
     if os.environ.get("GRAPHIDS_NUM_WORKERS") is not None:
         recommended_workers = int(os.environ["GRAPHIDS_NUM_WORKERS"])
     persistent = recommended_workers > 0
+    # Pinned (page-locked) host memory only pays off when worker processes prepare
+    # batches in the background. With none it is a wasted copy and ~0.6 GB of RAM.
+    pin_memory = recommended_workers > 0
     if start_epoch >= config.num_epochs or config.test:
         print("Model already trained")
         test_loader = LinkNeighborLoader(
@@ -205,7 +208,7 @@ def main(run):
             batch_size=config.batch_size,
             shuffle=shuffle,
             num_workers=recommended_workers,
-            pin_memory=True,
+            pin_memory=pin_memory,
             persistent_workers=persistent,
             drop_last=False,
         )
@@ -218,7 +221,7 @@ def main(run):
             batch_size=config.batch_size,
             shuffle=shuffle,
             num_workers=recommended_workers,
-            pin_memory=True,
+            pin_memory=pin_memory,
             persistent_workers=persistent,
             drop_last=True,
         )
@@ -230,7 +233,7 @@ def main(run):
             batch_size=config.batch_size,
             shuffle=shuffle,
             num_workers=recommended_workers,
-            pin_memory=True,
+            pin_memory=pin_memory,
             persistent_workers=persistent,
             drop_last=True,
         )
@@ -242,7 +245,7 @@ def main(run):
             batch_size=config.batch_size,
             shuffle=shuffle,
             num_workers=recommended_workers,
-            pin_memory=True,
+            pin_memory=pin_memory,
             persistent_workers=persistent,
             drop_last=False,
         )

@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "dataset": "NF-CSE-CIC-IDS2018-v2",
+  "config": "h3-edge",
+  "numHops": 3,
+  "hopMode": "edge",
+  "seed": 24,
+  "status": "completed",
+  "failureKind": null,
+  "error": null,
+  "exitCode": 0,
+  "startedAt": "2026-12-10T04:29:55.387107+00:00",
+  "finishedAt": "2026-12-10T04:58:13.938882+00:00",
+  "wallSeconds": 1698.5,
+  "trainSeconds": 1679.6,
+  "epochs": 21,
+  "maxEpochs": 100,
+  "bestEpoch": 1,
+  "earlyStopped": true,
+  "secPerEpoch": 79.97,
+  "peakGpuMb": 1203.45,
+  "peakRamMb": 4154.6,
+  "features": 41,
+  "test": {
+    "prAuc": 0.9274,
+    "f1": 0.9359,
+    "benign": 335844,
+    "malicious": 42031,
+    "predictionSeconds": 2.1306
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.302789,
+      "valLoss": 0.031986,
+      "valPrAuc": 0.92212,
+      "seconds": 82.53
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.084248,
+      "valLoss": 0.0131946,
+      "valPrAuc": 0.914943,
+      "seconds": 81.39
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.0431209,
+      "valLoss": 0.00844862,
+      "valPrAuc": 0.914892,
+      "seconds": 80.36
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.0259019,
+      "valLoss": 0.00606741,
+      "valPrAuc": 0.911756,
+      "seconds": 80.5
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.0178328,
+      "valLoss": 0.0048144,
+      "valPrAuc": 0.909902,
+      "seconds": 80.31
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.0132575,
+      "valLoss": 0.00396267,
+      "valPrAuc": 0.908012,
+      "seconds": 79.84
+    },
+    {
+      "epoch": 7,
+      "trainLoss": 0.0102622,
+      "valLoss": 0.00312785,
+      "valPrAuc": 0.905687,
+      "seconds": 79.81
+    },
+    {
+      "epoch": 8,
+      "trainLoss": 0.00816437,
+      "valLoss": 0.00260332,
+      "valPrAuc": 0.898389,
+      "seconds": 79.55
+    },
+    {
+      "epoch": 9,
+      "trainLoss": 0.00659917,
+      "valLoss": 0.00218688,
+      "valPrAuc": 0.895537,
+      "seconds": 79.83
+    },
+    {
+      "epoch": 10,
+      "trainLoss": 0.00539574,
+      "valLoss": 0.00203145,
+      "valPrAuc": 0.890096,
+      "seconds": 79.77
+    },
+    {
+      "epoch": 11,
+      "trainLoss": 0.00446246,
+      "valLoss": 0.00189362,
+      "valPrAuc": 0.884215,
+      "seconds": 79.64
+    },
+    {
+      "epoch": 12,
+      "trainLoss": 0.00372809,
+      "valLoss": 0.00169114,
+      "valPrAuc": 0.885832,
+      "seconds": 79.45
+    },
+    {
+      "epoch": 13,
+      "trainLoss": 0.00314621,
+      "valLoss": 0.00164231,
+      "valPrAuc": 0.874374,
+      "seconds": 79.66
+    },
+    {
+      "epoch": 14,
+      "trainLoss": 0.00266993,
+      "valLoss": 0.00145217,
+      "valPrAuc": 0.875475,
+      "seconds": 79.52
+    },
+    {
+      "epoch": 15,
+      "trainLoss": 0.00227576,
+      "valLoss": 0.00119094,
+      "valPrAuc": 0.876436,
+      "seconds": 79.48
+    },
+    {
+      "epoch": 16,
+      "trainLoss": 0.00193378,
+      "valLoss": 0.000999951,
+      "valPrAuc": 0.883274,
+      "seconds": 79.7
+    },
+    {
+      "epoch": 17,
+      "trainLoss": 0.0016496,
+      "valLoss": 0.000924415,
+      "valPrAuc": 0.885145,
+      "seconds": 79.78
+    },
+    {
+      "epoch": 18,
+      "trainLoss": 0.00139807,
+      "valLoss": 0.000855701,
+      "valPrAuc": 0.890966,
+      "seconds": 79.69
+    },
+    {
+      "epoch": 19,
+      "trainLoss": 0.00118314,
+      "valLoss": 0.000754433,
+      "valPrAuc": 0.896281,
+      "seconds": 79.51
+    },
+    {
+      "epoch": 20,
+      "trainLoss": 0.000991338,
+      "valLoss": 0.000636834,
+      "valPrAuc": 0.904435,
+      "seconds": 79.52
+    },
+    {
+      "epoch": 21,
+      "trainLoss": 0.000822345,
+      "valLoss": 0.000590823,
+      "valPrAuc": 0.908481,
+      "seconds": 79.61
+    }
+  ],
+  "attacks": {
+    "Benign": {
+      "total": 332712,
+      "flagged": 3364
+    },
+    "Bot": {
+      "total": 2862,
+      "flagged": 0
+    },
+    "Brute Force -Web": {
+      "total": 43,
+      "flagged": 43
+    },
+    "Brute Force -XSS": {
+      "total": 18,
+      "flagged": 18
+    },
+    "DDOS attack-HOIC": {
+      "total": 21618,
+      "flagged": 21618
+    },
+    "DDOS attack-LOIC-UDP": {
+      "total": 42,
+      "flagged": 42
+    },
+    "DDoS attacks-LOIC-HTTP": {
+      "total": 6146,
+      "flagged": 6146
+    },
+    "DoS attacks-GoldenEye": {
+      "total": 555,
+      "flagged": 555
+    },
+    "DoS attacks-Hulk": {
+      "total": 8653,
+      "flagged": 8653
+    },
+    "DoS attacks-SlowHTTPTest": {
+      "total": 282,
+      "flagged": 282
+    },
+    "DoS attacks-Slowloris": {
+      "total": 190,
+      "flagged": 190
+    },
+    "FTP-BruteForce": {
+      "total": 518,
+      "flagged": 518
+    },
+    "Infilteration": {
+      "total": 2328,
+      "flagged": 23
+    },
+    "SQL Injection": {
+      "total": 8,
+      "flagged": 8
+    },
+    "SSH-Bruteforce": {
+      "total": 1900,
+      "flagged": 519
+    }
+  },
+  "config_values": {
+    "data_type": "benign",
+    "dataset": "NF-CSE-CIC-IDS2018-v2",
+    "num_epochs": 100,
+    "learning_rate": 7.423525164428174e-05,
+    "weight_decay": 0.6,
+    "ae_weight_decay": 0.011263928281120002,
+    "edim_out": 64,
+    "batch_size": 16384,
+    "fanout": 32768,
+    "agg_type": "mean",
+    "num_layers": 2,
+    "mask_ratio": 0.15,
+    "patience": 20,
+    "ae_batch_size": 64,
+    "window_size": 512,
+    "step_percent": 1.0,
+    "ae_embedding_dim": 32,
+    "ae_dropout": 0.2,
+    "dropout": 0.5,
+    "positional_encoding": "None",
+    "fraction": 0.2,
+    "num_hops": 3,
+    "hop_mode": "edge"
+  },
+  "command": [
+    "C:\\Users\\Adam Razali\\Desktop\\HO-GraphIDS-NIDS\\ho-graphids\\backend\\graphids\\.venv\\Scripts\\python.exe",
+    "main.py",
+    "--data_dir",
+    "C:/graphids-data",
+    "--config",
+    "C:\\Users\\Adam Razali\\Desktop\\HO-GraphIDS-NIDS\\ho-graphids\\benchmark\\runs\\NF-CSE-CIC-IDS2018-v2\\h3-edge\\seed-24\\config.yaml",
+    "--checkpoint",
+    "C:\\Users\\Adam Razali\\Desktop\\HO-GraphIDS-NIDS\\ho-graphids\\benchmark\\runs\\NF-CSE-CIC-IDS2018-v2\\h3-edge\\seed-24\\model.ckpt",
+    "--seed",
+    "24"
+  ],
+  "evalCheck": {
+    "threshold": 0.04918641969561577,
+    "f1": 0.9357148944015634,
+    "prAuc": 0.9275153603332411
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "dataset": "FORTIGATE-INJECTED-v3",
+  "config": "h3-node",
+  "numHops": 3,
+  "hopMode": "node",
+  "seed": 25,
+  "status": "completed",
+  "failureKind": null,
+  "error": null,
+  "exitCode": 0,
+  "startedAt": "2026-12-13T17:18:31.057211+00:00",
+  "finishedAt": "2026-12-13T17:19:25.660223+00:00",
+  "wallSeconds": 54.6,
+  "trainSeconds": 41.4,
+  "epochs": 21,
+  "maxEpochs": 100,
+  "bestEpoch": 1,
+  "earlyStopped": true,
+  "secPerEpoch": 1.97,
+  "peakGpuMb": 54.56,
+  "peakRamMb": 1695.5,
+  "features": 18,
+  "test": {
+    "prAuc": 0.0778,
+    "f1": 0.5543,
+    "benign": 4273,
+    "malicious": 797,
+    "predictionSeconds": 0.0534
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.45953,
+      "valLoss": 0.165352,
+      "valPrAuc": 0.0568965,
+      "seconds": 2.5
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.161207,
+      "valLoss": 0.0514902,
+      "valPrAuc": 0.0313567,
+      "seconds": 1.86
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.0701526,
+      "valLoss": 0.0170273,
+      "valPrAuc": 0.0395205,
+      "seconds": 1.81
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.0386145,
+      "valLoss": 0.00566872,
+      "valPrAuc": 0.0546883,
+      "seconds": 1.94
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.0261787,
+      "valLoss": 0.00200065,
+      "valPrAuc": 0.0546474,
+      "seconds": 1.92
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.0205202,
+      "valLoss": 0.000925962,
+      "valPrAuc": 0.0536129,
+      "seconds": 1.94
+    },
+    {
+      "epoch": 7,
+      "trainLoss": 0.0173234,
+      "valLoss": 0.000593526,
+      "valPrAuc": 0.0564237,
+      "seconds": 1.91
+    },
+    {
+      "epoch": 8,
+      "trainLoss": 0.015094,
+      "valLoss": 0.000482123,
+      "valPrAuc": 0.0495016,
+      "seconds": 2.0
+    },
+    {
+      "epoch": 9,
+      "trainLoss": 0.0132769,
+      "valLoss": 0.000407302,
+      "valPrAuc": 0.0507207,
+      "seconds": 2.0
+    },
+    {
+      "epoch": 10,
+      "trainLoss": 0.0116825,
+      "valLoss": 0.000351608,
+      "valPrAuc": 0.0484464,
+      "seconds": 2.03
+    },
+    {
+      "epoch": 11,
+      "trainLoss": 0.0102389,
+      "valLoss": 0.000332954,
+      "valPrAuc": 0.0507329,
+      "seconds": 1.88
+    },
+    {
+      "epoch": 12,
+      "trainLoss": 0.00893553,
+      "valLoss": 0.000306628,
+      "valPrAuc": 0.0464462,
+      "seconds": 1.89
+    },
+    {
+      "epoch": 13,
+      "trainLoss": 0.00775516,
+      "valLoss": 0.000290057,
+      "valPrAuc": 0.0423172,
+      "seconds": 1.94
+    },
+    {
+      "epoch": 14,
+      "trainLoss": 0.00673325,
+      "valLoss": 0.000277459,
+      "valPrAuc": 0.0405509,
+      "seconds": 1.91
+    },
+    {
+      "epoch": 15,
+      "trainLoss": 0.00577822,
+      "valLoss": 0.00027874,
+      "valPrAuc": 0.0388349,
+      "seconds": 2.08
+    },
+    {
+      "epoch": 16,
+      "trainLoss": 0.00483724,
+      "valLoss": 0.000252074,
+      "valPrAuc": 0.0384171,
+      "seconds": 1.97
+    },
+    {
+      "epoch": 17,
+      "trainLoss": 0.00399969,
+      "valLoss": 0.000233659,
+      "valPrAuc": 0.0465798,
+      "seconds": 1.98
+    },
+    {
+      "epoch": 18,
+      "trainLoss": 0.00329447,
+      "valLoss": 0.000212617,
+      "valPrAuc": 0.0480461,
+      "seconds": 2.08
+    },
+    {
+      "epoch": 19,
+      "trainLoss": 0.00271642,
+      "valLoss": 0.000195425,
+      "valPrAuc": 0.0462778,
+      "seconds": 1.97
+    },
+    {
+      "epoch": 20,
+      "trainLoss": 0.00222913,
+      "valLoss": 0.000176849,
+      "valPrAuc": 0.0475271,
+      "seconds": 1.84
+    },
+    {
+      "epoch": 21,
+      "trainLoss": 0.00181816,
+      "valLoss": 0.000156104,
+      "valPrAuc": 0.0524396,
+      "seconds": 1.84
+    }
+  ],
+  "attacks": {
+    "Beaconing": {
+      "total": 18,
+      "flagged": 0
+    },
+    "Benign": {
+      "total": 4822,
+      "flagged": 687
+    },
+    "BruteForce": {
+      "total": 30,
+      "flagged": 0
+    },
+    "DDoS": {
+      "total": 50,
+      "flagged": 50
+    },
+    "Exfiltration": {
+      "total": 6,
+      "flagged": 0
+    },
+    "PortScan": {
+      "total": 40,
+      "flagged": 40
+    },
+    "Unverified-Suspicious": {
+      "total": 104,
+      "flagged": 28
+    }
+  },
+  "config_values": {
+    "data_type": "benign",
+    "dataset": "FORTIGATE-INJECTED-v3",
+    "num_epochs": 100,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.6,
+    "ae_weight_decay": 0.04,
+    "edim_out": 96,
+    "batch_size": 1024,
+    "fanout": 32768,
+    "agg_type": "mean",
+    "num_layers": 1,
+    "mask_ratio": 0.15,
+    "patience": 20,
+    "ae_batch_size": 64,
+    "window_size": 512,
+    "step_percent": 1,
+    "ae_embedding_dim": 48,
+    "ae_dropout": 0,
+    "dropout": 0.6,
+    "positional_encoding": "None",
+    "fraction": null,
+    "num_hops": 3,
+    "hop_mode": "node"
+  },
+  "command": [
+    "C:\\Users\\Adam Razali\\Desktop\\HO-GraphIDS-NIDS\\ho-graphids\\backend\\graphids\\.venv\\Scripts\\python.exe",
+    "main.py",
+    "--data_dir",
+    "C:/graphids-data",
+    "--config",
+    "C:\\Users\\Adam Razali\\Desktop\\HO-GraphIDS-NIDS\\ho-graphids\\benchmark\\runs\\FORTIGATE-INJECTED-v3\\h3-node\\seed-25\\config.yaml",
+    "--checkpoint",
+    "C:\\Users\\Adam Razali\\Desktop\\HO-GraphIDS-NIDS\\ho-graphids\\benchmark\\runs\\FORTIGATE-INJECTED-v3\\h3-node\\seed-25\\model.ckpt",
+    "--seed",
+    "25"
+  ],
+  "evalCheck": {
+    "threshold": 0.16814957559108734,
+    "f1": 0.5530022669585941,
+    "prAuc": 0.07779503482646734
+  }
+}

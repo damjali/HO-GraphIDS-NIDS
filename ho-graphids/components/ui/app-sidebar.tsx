@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Cpu, FlaskConical, Home, Network, UploadCloud } from "lucide-react"
+import { BarChart3, Cpu, FlaskConical, Home, Network, UploadCloud } from "lucide-react"
 
 import {
     Sidebar,
@@ -22,6 +22,7 @@ const navItems = [
     { title: "Network Explorer", url: "/explorer", icon: Network },
     { title: "Train", url: "/training", icon: Cpu },
     { title: "Test", url: "/testing", icon: FlaskConical },
+    { title: "Results", url: "/results", icon: BarChart3 },
 ]
 
 export function AppSidebar() {

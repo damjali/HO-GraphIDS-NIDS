@@ -1,0 +1,6717 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-13T17:33:18.706821+00:00",
+  "plan": {
+    "datasets": [
+      "FORTIGATE-INJECTED-v3"
+    ],
+    "configs": [
+      {
+        "id": "h1",
+        "numHops": 1,
+        "hopMode": "edge"
+      },
+      {
+        "id": "h2-edge",
+        "numHops": 2,
+        "hopMode": "edge"
+      },
+      {
+        "id": "h2-node",
+        "numHops": 2,
+        "hopMode": "node"
+      },
+      {
+        "id": "h3-edge",
+        "numHops": 3,
+        "hopMode": "edge"
+      },
+      {
+        "id": "h3-node",
+        "numHops": 3,
+        "hopMode": "node"
+      }
+    ],
+    "seeds": [
+      24,
+      25,
+      26
+    ],
+    "total": 15,
+    "maxEpochs": null
+  },
+  "counts": {
+    "completed": 75,
+    "failed": 0,
+    "planned": 15
+  },
+  "datasets": [
+    {
+      "name": "NF-UNSW-NB15-v2",
+      "baseline": "h1",
+      "best": {
+        "prAuc": "h2-node",
+        "f1": "h2-node"
+      },
+      "verdict": {
+        "baseline": "h1",
+        "bestVsBaseline": {
+          "delta": 0.02946666666666653,
+          "rangesOverlap": true,
+          "wins": 1,
+          "pairs": 3,
+          "p": 0.37609524508448683,
+          "verdict": "within-noise"
+        },
+        "bestVsRunnerUp": {
+          "delta": 0.02946666666666653,
+          "rangesOverlap": true,
+          "wins": 1,
+          "pairs": 3,
+          "p": 0.37609524508448683,
+          "verdict": "within-noise"
+        },
+        "runnerUp": "h1"
+      },
+      "configs": [
+        {
+          "id": "h1",
+          "numHops": 1,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8217333333333334,
+              "std": 0.044856474820624666,
+              "min": 0.7711,
+              "max": 0.8565,
+              "values": [
+                0.8376,
+                0.8565,
+                0.7711
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9233666666666668,
+              "std": 0.037748156687887904,
+              "min": 0.8804,
+              "max": 0.9512,
+              "values": [
+                0.9512,
+                0.9385,
+                0.8804
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 55.666666666666664,
+              "std": 6.8068592855540455,
+              "min": 48.0,
+              "max": 61.0,
+              "values": [
+                58.0,
+                48.0,
+                61.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1344.5,
+              "std": 170.45002200058534,
+              "min": 1148.6,
+              "max": 1458.9,
+              "values": [
+                1426.0,
+                1148.6,
+                1458.9
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 24.143333333333334,
+              "std": 0.38695391629150533,
+              "min": 23.91,
+              "max": 24.59,
+              "values": [
+                24.59,
+                23.93,
+                23.91
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 940.7999999999998,
+              "std": 1.3923737144427707e-13,
+              "min": 940.8,
+              "max": 940.8,
+              "values": [
+                940.8,
+                940.8,
+                940.8
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2343.566666666667,
+              "std": 10.473458518241806,
+              "min": 2335.9,
+              "max": 2355.5,
+              "values": [
+                2339.3,
+                2355.5,
+                2335.9
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 230,
+              "n": 3,
+              "mean": 0.8652173913043478,
+              "std": 0.22596150365541368,
+              "min": 0.6043478260869565,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 217,
+              "n": 3,
+              "mean": 0.858678955453149,
+              "std": 0.2368382657106978,
+              "min": 0.5852534562211982,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 229522,
+              "n": 3,
+              "mean": 0.0077625093309864265,
+              "std": 0.0011424530223864138,
+              "min": 0.006448183616385357,
+              "max": 0.008517702006779307
+            },
+            "DoS": {
+              "total": 580,
+              "n": 3,
+              "mean": 0.8660919540229886,
+              "std": 0.19858546542704061,
+              "min": 0.6379310344827587,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 3155,
+              "n": 3,
+              "mean": 0.8788166930797675,
+              "std": 0.15655130242157395,
+              "min": 0.7020602218700476,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 2231,
+              "n": 3,
+              "mean": 0.8810697743911549,
+              "std": 0.1555306825432643,
+              "min": 0.7050649932765576,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1656,
+              "n": 3,
+              "mean": 0.9528985507246377,
+              "std": 0.06941030456763775,
+              "min": 0.8731884057971014,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1278,
+              "n": 3,
+              "mean": 0.8750652060511216,
+              "std": 0.1581995020556437,
+              "min": 0.6971830985915493,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 143,
+              "n": 3,
+              "mean": 0.8927738927738927,
+              "std": 0.15085025349523015,
+              "min": 0.7202797202797203,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.875,
+              "std": 0.21650635094610965,
+              "min": 0.625,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": null
+        },
+        {
+          "id": "h2-edge",
+          "numHops": 2,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8037000000000001,
+              "std": 0.05544835434888938,
+              "min": 0.7409,
+              "max": 0.8459,
+              "values": [
+                0.8459,
+                0.7409,
+                0.8243
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9331666666666667,
+              "std": 0.018104511408301896,
+              "min": 0.9153,
+              "max": 0.9515,
+              "values": [
+                0.9515,
+                0.9153,
+                0.9327
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 26.333333333333332,
+              "std": 7.571877794400365,
+              "min": 21.0,
+              "max": 35.0,
+              "values": [
+                35.0,
+                23.0,
+                21.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 652.0333333333333,
+              "std": 172.2463449055838,
+              "min": 549.8,
+              "max": 850.9,
+              "values": [
+                850.9,
+                555.4,
+                549.8
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 24.876666666666665,
+              "std": 1.1319157801414967,
+              "min": 24.14,
+              "max": 26.18,
+              "values": [
+                24.31,
+                24.14,
+                26.18
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 940.87,
+              "std": 0.0,
+              "min": 940.87,
+              "max": 940.87,
+              "values": [
+                940.87,
+                940.87,
+                940.87
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2350.1666666666665,
+              "std": 6.312949653952105,
+              "min": 2342.9,
+              "max": 2354.3,
+              "values": [
+                2353.3,
+                2354.3,
+                2342.9
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 230,
+              "n": 3,
+              "mean": 0.9550724637681159,
+              "std": 0.0633550521576649,
+              "min": 0.8826086956521739,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 217,
+              "n": 3,
+              "mean": 0.9416282642089094,
+              "std": 0.0749231852427478,
+              "min": 0.8571428571428571,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 229522,
+              "n": 3,
+              "mean": 0.00933243872047124,
+              "std": 0.002273344262189981,
+              "min": 0.007620184557471615,
+              "max": 0.011911712167025383
+            },
+            "DoS": {
+              "total": 580,
+              "n": 3,
+              "mean": 0.9448275862068966,
+              "std": 0.05353163688365525,
+              "min": 0.8931034482758621,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 3155,
+              "n": 3,
+              "mean": 0.9398837823560485,
+              "std": 0.053776658289672395,
+              "min": 0.8963549920760697,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 2231,
+              "n": 3,
+              "mean": 0.9387419692215747,
+              "std": 0.06140798589852572,
+              "min": 0.8771851187808157,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1656,
+              "n": 3,
+              "mean": 0.9806763285024154,
+              "std": 0.017418122103690786,
+              "min": 0.966183574879227,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1278,
+              "n": 3,
+              "mean": 0.9447052686489306,
+              "std": 0.04789303445994013,
+              "min": 0.9162754303599374,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 143,
+              "n": 3,
+              "mean": 0.9440559440559441,
+              "std": 0.05042729056592992,
+              "min": 0.9020979020979021,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.875,
+              "std": 0.21650635094610965,
+              "min": 0.625,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.018033333333333346,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.6849685147141309,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.00979999999999992,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.7134339332382195,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h2-node",
+          "numHops": 2,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8512,
+              "std": 0.0157901868260005,
+              "min": 0.8348,
+              "max": 0.8663,
+              "values": [
+                0.8348,
+                0.8525,
+                0.8663
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9435333333333333,
+              "std": 0.016337788508036615,
+              "min": 0.9247,
+              "max": 0.9539,
+              "values": [
+                0.952,
+                0.9247,
+                0.9539
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 27.333333333333332,
+              "std": 5.507570547286102,
+              "min": 21.0,
+              "max": 31.0,
+              "values": [
+                21.0,
+                31.0,
+                30.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 675.6,
+              "std": 156.47533351937614,
+              "min": 496.0,
+              "max": 782.5,
+              "values": [
+                496.0,
+                748.3,
+                782.5
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 24.613333333333333,
+              "std": 1.2965081308396524,
+              "min": 23.62,
+              "max": 26.08,
+              "values": [
+                23.62,
+                24.14,
+                26.08
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 940.39,
+              "std": 0.0,
+              "min": 940.39,
+              "max": 940.39,
+              "values": [
+                940.39,
+                940.39,
+                940.39
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2307.766666666667,
+              "std": 72.4798132815845,
+              "min": 2224.1,
+              "max": 2351.4,
+              "values": [
+                2347.8,
+                2224.1,
+                2351.4
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 230,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 217,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 229522,
+              "n": 3,
+              "mean": 0.010090535983478708,
+              "std": 0.003299177340745049,
+              "min": 0.00800359006979723,
+              "max": 0.013894092940981692
+            },
+            "DoS": {
+              "total": 580,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 3155,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 2231,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1656,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1278,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 143,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.02946666666666653,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.37609524508448683,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.020166666666666555,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.46386094925753524,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-edge",
+          "numHops": 3,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8102666666666667,
+              "std": 0.03599574048874858,
+              "min": 0.769,
+              "max": 0.8352,
+              "values": [
+                0.769,
+                0.8352,
+                0.8266
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9360666666666667,
+              "std": 0.017663616088823234,
+              "min": 0.9157,
+              "max": 0.9472,
+              "values": [
+                0.9157,
+                0.9472,
+                0.9453
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 66.33333333333333,
+              "std": 32.50128202599604,
+              "min": 34.0,
+              "max": 99.0,
+              "values": [
+                99.0,
+                34.0,
+                66.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1589.0,
+              "std": 805.7851636757777,
+              "min": 805.9,
+              "max": 2415.7,
+              "values": [
+                2415.7,
+                805.9,
+                1545.4
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 23.836666666666662,
+              "std": 0.5089531740085059,
+              "min": 23.41,
+              "max": 24.4,
+              "values": [
+                24.4,
+                23.7,
+                23.41
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 940.93,
+              "std": 0.0,
+              "min": 940.93,
+              "max": 940.93,
+              "values": [
+                940.93,
+                940.93,
+                940.93
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2348.133333333333,
+              "std": 1.1676186592092135,
+              "min": 2347.1,
+              "max": 2349.4,
+              "values": [
+                2347.1,
+                2349.4,
+                2347.9
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 230,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 217,
+              "n": 3,
+              "mean": 0.9984639016897082,
+              "std": 0.0026606003188461903,
+              "min": 0.9953917050691244,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 229522,
+              "n": 3,
+              "mean": 0.011002576368859339,
+              "std": 0.00421999238766613,
+              "min": 0.00789466804925018,
+              "max": 0.01580676362178789
+            },
+            "DoS": {
+              "total": 580,
+              "n": 3,
+              "mean": 0.9873563218390805,
+              "std": 0.01761098097246503,
+              "min": 0.9672413793103448,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 3155,
+              "n": 3,
+              "mean": 0.9852086634970946,
+              "std": 0.02292924924903405,
+              "min": 0.9587955625990491,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 2231,
+              "n": 3,
+              "mean": 0.9847601972209771,
+              "std": 0.023730778111966038,
+              "min": 0.9574181981174361,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1656,
+              "n": 3,
+              "mean": 0.9973832528180354,
+              "std": 0.004532339069725343,
+              "min": 0.9921497584541062,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1278,
+              "n": 3,
+              "mean": 0.9809598330725091,
+              "std": 0.029007826302111607,
+              "min": 0.9475743348982786,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 143,
+              "n": 3,
+              "mean": 0.9906759906759907,
+              "std": 0.01614965787943012,
+              "min": 0.972027972027972,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.011466666666666736,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.748018055818207,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.012699999999999934,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.6361285170082138,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-node",
+          "numHops": 3,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8037333333333333,
+              "std": 0.06375024182960665,
+              "min": 0.7448,
+              "max": 0.8714,
+              "values": [
+                0.795,
+                0.8714,
+                0.7448
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9154,
+              "std": 0.03277300718579243,
+              "min": 0.8803,
+              "max": 0.9452,
+              "values": [
+                0.9207,
+                0.9452,
+                0.8803
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 49.333333333333336,
+              "std": 31.56474826976026,
+              "min": 25.0,
+              "max": 85.0,
+              "values": [
+                25.0,
+                38.0,
+                85.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1177.4333333333334,
+              "std": 732.5364450546698,
+              "min": 607.2,
+              "max": 2003.6,
+              "values": [
+                607.2,
+                921.5,
+                2003.6
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 24.03333333333333,
+              "std": 0.40203648258999164,
+              "min": 23.57,
+              "max": 24.29,
+              "values": [
+                24.29,
+                24.24,
+                23.57
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 940.4533333333334,
+              "std": 0.005773502691891007,
+              "min": 940.45,
+              "max": 940.46,
+              "values": [
+                940.45,
+                940.45,
+                940.46
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2341.5,
+              "std": 21.070595625183476,
+              "min": 2328.3,
+              "max": 2365.8,
+              "values": [
+                2365.8,
+                2328.3,
+                2330.4
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 230,
+              "n": 3,
+              "mean": 0.9159420289855073,
+              "std": 0.07395565694013376,
+              "min": 0.8608695652173913,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 217,
+              "n": 3,
+              "mean": 0.890937019969278,
+              "std": 0.09670101834431423,
+              "min": 0.815668202764977,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 229522,
+              "n": 3,
+              "mean": 0.01103162224100522,
+              "std": 0.0015316713520858263,
+              "min": 0.009689702947865564,
+              "max": 0.012700307595786026
+            },
+            "DoS": {
+              "total": 580,
+              "n": 3,
+              "mean": 0.904022988505747,
+              "std": 0.10967378574042454,
+              "min": 0.7844827586206896,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 3155,
+              "n": 3,
+              "mean": 0.9135763338615953,
+              "std": 0.12326389451800612,
+              "min": 0.7724247226624406,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 2231,
+              "n": 3,
+              "mean": 0.9187210518452114,
+              "std": 0.12261951152052265,
+              "min": 0.7776781712236666,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1656,
+              "n": 3,
+              "mean": 0.9323671497584541,
+              "std": 0.0964993983855454,
+              "min": 0.8218599033816425,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1278,
+              "n": 3,
+              "mean": 0.9147104851330203,
+              "std": 0.11253196751224705,
+              "min": 0.7871674491392802,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 143,
+              "n": 3,
+              "mean": 0.9184149184149183,
+              "std": 0.11791738806472482,
+              "min": 0.7832167832167832,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.875,
+              "std": 0.21650635094610965,
+              "min": 0.625,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.018000000000000127,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.7118211020241351,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.007966666666666788,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.796455866765263,
+              "verdict": "within-noise"
+            }
+          }
+        }
+      ],
+      "attackOrder": [
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Reconnaissance",
+        "DoS",
+        "Analysis",
+        "Backdoor",
+        "Shellcode",
+        "Worms"
+      ],
+      "runs": [
+        {
+          "config": "h1",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8376,
+          "f1": 0.9512,
+          "epochs": 58,
+          "trainSeconds": 1426.0,
+          "secPerEpoch": 24.59,
+          "peakGpuMb": 940.8,
+          "peakRamMb": 2339.3,
+          "bestEpoch": 38,
+          "earlyStopped": true,
+          "wallSeconds": 1446.8,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8565,
+          "f1": 0.9385,
+          "epochs": 48,
+          "trainSeconds": 1148.6,
+          "secPerEpoch": 23.93,
+          "peakGpuMb": 940.8,
+          "peakRamMb": 2355.5,
+          "bestEpoch": 28,
+          "earlyStopped": true,
+          "wallSeconds": 1163.2,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.7711,
+          "f1": 0.8804,
+          "epochs": 61,
+          "trainSeconds": 1458.9,
+          "secPerEpoch": 23.91,
+          "peakGpuMb": 940.8,
+          "peakRamMb": 2335.9,
+          "bestEpoch": 41,
+          "earlyStopped": true,
+          "wallSeconds": 1474.4,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8459,
+          "f1": 0.9515,
+          "epochs": 35,
+          "trainSeconds": 850.9,
+          "secPerEpoch": 24.31,
+          "peakGpuMb": 940.87,
+          "peakRamMb": 2353.3,
+          "bestEpoch": 15,
+          "earlyStopped": true,
+          "wallSeconds": 865.3,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.7409,
+          "f1": 0.9153,
+          "epochs": 23,
+          "trainSeconds": 555.4,
+          "secPerEpoch": 24.14,
+          "peakGpuMb": 940.87,
+          "peakRamMb": 2354.3,
+          "bestEpoch": 3,
+          "earlyStopped": true,
+          "wallSeconds": 569.5,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8243,
+          "f1": 0.9327,
+          "epochs": 21,
+          "trainSeconds": 549.8,
+          "secPerEpoch": 26.18,
+          "peakGpuMb": 940.87,
+          "peakRamMb": 2342.9,
+          "bestEpoch": 1,
+          "earlyStopped": true,
+          "wallSeconds": 564.8,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8348,
+          "f1": 0.952,
+          "epochs": 21,
+          "trainSeconds": 496.0,
+          "secPerEpoch": 23.62,
+          "peakGpuMb": 940.39,
+          "peakRamMb": 2347.8,
+          "bestEpoch": 1,
+          "earlyStopped": true,
+          "wallSeconds": 509.8,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8525,
+          "f1": 0.9247,
+          "epochs": 31,
+          "trainSeconds": 748.3,
+          "secPerEpoch": 24.14,
+          "peakGpuMb": 940.39,
+          "peakRamMb": 2224.1,
+          "bestEpoch": 11,
+          "earlyStopped": true,
+          "wallSeconds": 762.3,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8663,
+          "f1": 0.9539,
+          "epochs": 30,
+          "trainSeconds": 782.5,
+          "secPerEpoch": 26.08,
+          "peakGpuMb": 940.39,
+          "peakRamMb": 2351.4,
+          "bestEpoch": 10,
+          "earlyStopped": true,
+          "wallSeconds": 798.4,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.769,
+          "f1": 0.9157,
+          "epochs": 99,
+          "trainSeconds": 2415.7,
+          "secPerEpoch": 24.4,
+          "peakGpuMb": 940.93,
+          "peakRamMb": 2347.1,
+          "bestEpoch": 79,
+          "earlyStopped": true,
+          "wallSeconds": 2430.3,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8352,
+          "f1": 0.9472,
+          "epochs": 34,
+          "trainSeconds": 805.9,
+          "secPerEpoch": 23.7,
+          "peakGpuMb": 940.93,
+          "peakRamMb": 2349.4,
+          "bestEpoch": 14,
+          "earlyStopped": true,
+          "wallSeconds": 820.1,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8266,
+          "f1": 0.9453,
+          "epochs": 66,
+          "trainSeconds": 1545.4,
+          "secPerEpoch": 23.41,
+          "peakGpuMb": 940.93,
+          "peakRamMb": 2347.9,
+          "bestEpoch": 46,
+          "earlyStopped": true,
+          "wallSeconds": 1561.1,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.795,
+          "f1": 0.9207,
+          "epochs": 25,
+          "trainSeconds": 607.2,
+          "secPerEpoch": 24.29,
+          "peakGpuMb": 940.45,
+          "peakRamMb": 2365.8,
+          "bestEpoch": 5,
+          "earlyStopped": true,
+          "wallSeconds": 621.2,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8714,
+          "f1": 0.9452,
+          "epochs": 38,
+          "trainSeconds": 921.5,
+          "secPerEpoch": 24.24,
+          "peakGpuMb": 940.45,
+          "peakRamMb": 2328.3,
+          "bestEpoch": 18,
+          "earlyStopped": true,
+          "wallSeconds": 936.1,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.7448,
+          "f1": 0.8803,
+          "epochs": 85,
+          "trainSeconds": 2003.6,
+          "secPerEpoch": 23.57,
+          "peakGpuMb": 940.46,
+          "peakRamMb": 2330.4,
+          "bestEpoch": 65,
+          "earlyStopped": true,
+          "wallSeconds": 2018.2,
+          "attacksError": null
+        }
+      ]
+    },
+    {
+      "name": "NF-UNSW-NB15-v3",
+      "baseline": "h1",
+      "best": {
+        "prAuc": "h2-edge",
+        "f1": "h1"
+      },
+      "verdict": {
+        "baseline": "h1",
+        "bestVsBaseline": {
+          "delta": 0.002966666666666673,
+          "rangesOverlap": false,
+          "wins": 3,
+          "pairs": 3,
+          "p": 0.1644481023687475,
+          "verdict": "better"
+        },
+        "bestVsRunnerUp": {
+          "delta": 0.002966666666666673,
+          "rangesOverlap": false,
+          "wins": 3,
+          "pairs": 3,
+          "p": 0.1644481023687475,
+          "verdict": "better"
+        },
+        "runnerUp": "h1"
+      },
+      "configs": [
+        {
+          "id": "h1",
+          "numHops": 1,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9969,
+              "std": 0.0023999999999999577,
+              "min": 0.9945,
+              "max": 0.9993,
+              "values": [
+                0.9945,
+                0.9993,
+                0.9969
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9996666666666667,
+              "std": 0.00023094010767588897,
+              "min": 0.9994,
+              "max": 0.9998,
+              "values": [
+                0.9994,
+                0.9998,
+                0.9998
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 46.333333333333336,
+              "std": 35.23256069793016,
+              "min": 25.0,
+              "max": 87.0,
+              "values": [
+                27.0,
+                87.0,
+                25.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1460.9333333333332,
+              "std": 1133.0769185423085,
+              "min": 772.8,
+              "max": 2768.7,
+              "values": [
+                841.3,
+                2768.7,
+                772.8
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 31.296666666666667,
+              "std": 0.4701418225741392,
+              "min": 30.91,
+              "max": 31.82,
+              "values": [
+                31.16,
+                31.82,
+                30.91
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 533.98,
+              "std": 0.0,
+              "min": 533.98,
+              "max": 533.98,
+              "values": [
+                533.98,
+                533.98,
+                533.98
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2826.9666666666667,
+              "std": 3.7072002014099206,
+              "min": 2823.4,
+              "max": 2830.8,
+              "values": [
+                2826.7,
+                2830.8,
+                2823.4
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 122,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 466,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 223773,
+              "n": 3,
+              "mean": 7.596984444057147e-05,
+              "std": 4.53535125555461e-05,
+              "min": 3.575051503085716e-05,
+              "max": 0.00012512680260800006
+            },
+            "DoS": {
+              "total": 598,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 4275,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 3382,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1965,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1708,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 238,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": null
+        },
+        {
+          "id": "h2-edge",
+          "numHops": 2,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9998666666666667,
+              "std": 0.0002309401076758249,
+              "min": 0.9996,
+              "max": 1.0,
+              "values": [
+                0.9996,
+                1.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9963000000000001,
+              "std": 0.006148983655857311,
+              "min": 0.9892,
+              "max": 0.9999,
+              "values": [
+                0.9892,
+                0.9998,
+                0.9999
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 54.333333333333336,
+              "std": 14.6401275039985,
+              "min": 41.0,
+              "max": 70.0,
+              "values": [
+                41.0,
+                70.0,
+                52.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1699.5666666666666,
+              "std": 463.8188691001406,
+              "min": 1277.3,
+              "max": 2196.0,
+              "values": [
+                1277.3,
+                2196.0,
+                1625.4
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 31.26,
+              "std": 0.11000000000000121,
+              "min": 31.15,
+              "max": 31.37,
+              "values": [
+                31.15,
+                31.37,
+                31.26
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 534.0566666666666,
+              "std": 0.005773502691891007,
+              "min": 534.05,
+              "max": 534.06,
+              "values": [
+                534.06,
+                534.06,
+                534.05
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2827.2333333333336,
+              "std": 3.365016097039393,
+              "min": 2823.7,
+              "max": 2830.4,
+              "values": [
+                2830.4,
+                2823.7,
+                2827.6
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 122,
+              "n": 3,
+              "mean": 0.9890710382513661,
+              "std": 0.0189295170226107,
+              "min": 0.9672131147540983,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 466,
+              "n": 3,
+              "mean": 0.9835479256080114,
+              "std": 0.028495828736827024,
+              "min": 0.9506437768240343,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 223773,
+              "n": 3,
+              "mean": 3.426091023790478e-05,
+              "std": 1.1246269560776248e-05,
+              "min": 2.2344071894285726e-05,
+              "max": 4.468814378857145e-05
+            },
+            "DoS": {
+              "total": 598,
+              "n": 3,
+              "mean": 0.9832775919732443,
+              "std": 0.02896406032723873,
+              "min": 0.9498327759197325,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 4275,
+              "n": 3,
+              "mean": 0.9860428849902534,
+              "std": 0.024174432323963255,
+              "min": 0.9581286549707603,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 3382,
+              "n": 3,
+              "mean": 0.9830475064064657,
+              "std": 0.029362580218987445,
+              "min": 0.9491425192193969,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1965,
+              "n": 3,
+              "mean": 0.9954198473282444,
+              "std": 0.007933057133903229,
+              "min": 0.9862595419847329,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1708,
+              "n": 3,
+              "mean": 0.9871194379391101,
+              "std": 0.02230978791950547,
+              "min": 0.9613583138173302,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 238,
+              "n": 3,
+              "mean": 0.9929971988795518,
+              "std": 0.012129207335916528,
+              "min": 0.9789915966386554,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.9791666666666666,
+              "std": 0.03608439182435161,
+              "min": 0.9375,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.002966666666666673,
+              "rangesOverlap": false,
+              "wins": 3,
+              "pairs": 3,
+              "p": 0.1644481023687475,
+              "verdict": "better"
+            },
+            "f1": {
+              "delta": -0.003366666666666629,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.44308840458685916,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h2-node",
+          "numHops": 2,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.952,
+              "std": 0.05245950819441599,
+              "min": 0.896,
+              "max": 1.0,
+              "values": [
+                1.0,
+                0.96,
+                0.896
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9414000000000001,
+              "std": 0.025117921888563946,
+              "min": 0.9189,
+              "max": 0.9685,
+              "values": [
+                0.9685,
+                0.9368,
+                0.9189
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 44.0,
+              "std": 19.672315572906,
+              "min": 23.0,
+              "max": 62.0,
+              "values": [
+                62.0,
+                47.0,
+                23.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1385.0333333333335,
+              "std": 614.5479422578302,
+              "min": 730.5,
+              "max": 1949.7,
+              "values": [
+                1949.7,
+                1474.9,
+                730.5
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 31.526666666666667,
+              "std": 0.20428737928059515,
+              "min": 31.38,
+              "max": 31.76,
+              "values": [
+                31.44,
+                31.38,
+                31.76
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 534.27,
+              "std": 0.0,
+              "min": 534.27,
+              "max": 534.27,
+              "values": [
+                534.27,
+                534.27,
+                534.27
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2835.3000000000006,
+              "std": 9.367496997597597,
+              "min": 2827.8,
+              "max": 2845.8,
+              "values": [
+                2845.8,
+                2827.8,
+                2832.3
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 122,
+              "n": 3,
+              "mean": 0.9398907103825137,
+              "std": 0.052056171812179364,
+              "min": 0.9098360655737705,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 466,
+              "n": 3,
+              "mean": 0.9091559370529327,
+              "std": 0.08541563287884396,
+              "min": 0.8304721030042919,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 223773,
+              "n": 3,
+              "mean": 0.005827333950029718,
+              "std": 0.0052198564008486366,
+              "min": 4.021932940971431e-05,
+              "max": 0.010179959155036578
+            },
+            "DoS": {
+              "total": 598,
+              "n": 3,
+              "mean": 0.8801560758082497,
+              "std": 0.11715635204561704,
+              "min": 0.7658862876254181,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 4275,
+              "n": 3,
+              "mean": 0.8704093567251462,
+              "std": 0.12177028282107646,
+              "min": 0.7583625730994152,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 3382,
+              "n": 3,
+              "mean": 0.8533412182140744,
+              "std": 0.13295909374690704,
+              "min": 0.7406859846244825,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1965,
+              "n": 3,
+              "mean": 0.9657336726039016,
+              "std": 0.03137243952201177,
+              "min": 0.9384223918575063,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1708,
+              "n": 3,
+              "mean": 0.8723653395784542,
+              "std": 0.12122124627249055,
+              "min": 0.7587822014051522,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 238,
+              "n": 3,
+              "mean": 0.8935574229691877,
+              "std": 0.10130611383767575,
+              "min": 0.7983193277310925,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.7708333333333334,
+              "std": 0.295363476640788,
+              "min": 0.4375,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.04490000000000005,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.27630188767695596,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.05826666666666658,
+              "rangesOverlap": false,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.05671391390801929,
+              "verdict": "worse"
+            }
+          }
+        },
+        {
+          "id": "h3-edge",
+          "numHops": 3,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9820666666666668,
+              "std": 0.029343199098485016,
+              "min": 0.9482,
+              "max": 0.9999,
+              "values": [
+                0.9981,
+                0.9482,
+                0.9999
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9757666666666668,
+              "std": 0.025452373825113693,
+              "min": 0.9491,
+              "max": 0.9998,
+              "values": [
+                0.9784,
+                0.9491,
+                0.9998
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 39.666666666666664,
+              "std": 11.372481406154654,
+              "min": 27.0,
+              "max": 49.0,
+              "values": [
+                43.0,
+                27.0,
+                49.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 1239.0333333333333,
+              "std": 354.1064999874096,
+              "min": 844.5,
+              "max": 1529.3,
+              "values": [
+                1343.3,
+                844.5,
+                1529.3
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 31.243333333333336,
+              "std": 0.03511884584284273,
+              "min": 31.21,
+              "max": 31.28,
+              "values": [
+                31.24,
+                31.28,
+                31.21
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 534.14,
+              "std": 0.0,
+              "min": 534.14,
+              "max": 534.14,
+              "values": [
+                534.14,
+                534.14,
+                534.14
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2782.2999999999997,
+              "std": 80.14480644433537,
+              "min": 2689.8,
+              "max": 2831.0,
+              "values": [
+                2831.0,
+                2689.8,
+                2826.1
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 122,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 466,
+              "n": 3,
+              "mean": 0.9735336194563663,
+              "std": 0.04584111579402611,
+              "min": 0.9206008583690987,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 223773,
+              "n": 3,
+              "mean": 0.004102371599790859,
+              "std": 0.006935474661359462,
+              "min": 4.021932940971431e-05,
+              "max": 0.012110486966702864
+            },
+            "DoS": {
+              "total": 598,
+              "n": 3,
+              "mean": 0.9682274247491639,
+              "std": 0.05503171462175365,
+              "min": 0.9046822742474916,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 4275,
+              "n": 3,
+              "mean": 0.9688888888888889,
+              "std": 0.0538860251243651,
+              "min": 0.9066666666666666,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 3382,
+              "n": 3,
+              "mean": 0.9746698206189631,
+              "std": 0.04387315765278944,
+              "min": 0.9240094618568894,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1965,
+              "n": 3,
+              "mean": 0.9940627650551314,
+              "std": 0.010283592580985696,
+              "min": 0.9821882951653944,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1708,
+              "n": 3,
+              "mean": 0.9687743950039032,
+              "std": 0.054084334350316225,
+              "min": 0.9063231850117096,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 238,
+              "n": 3,
+              "mean": 0.9747899159663866,
+              "std": 0.0436651464092994,
+              "min": 0.9243697478991597,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.875,
+              "std": 0.21650635094610965,
+              "min": 0.625,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.014833333333333254,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.4738192465222605,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.02389999999999992,
+              "rangesOverlap": true,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.2453746350468697,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-node",
+          "numHops": 3,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9831333333333333,
+              "std": 0.027920303245726672,
+              "min": 0.9509,
+              "max": 0.9998,
+              "values": [
+                0.9998,
+                0.9987,
+                0.9509
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9595333333333333,
+              "std": 0.06212023288215631,
+              "min": 0.888,
+              "max": 0.9999,
+              "values": [
+                0.9907,
+                0.9999,
+                0.888
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 27.0,
+              "std": 10.392304845413264,
+              "min": 21.0,
+              "max": 39.0,
+              "values": [
+                39.0,
+                21.0,
+                21.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 884.6,
+              "std": 369.7062482566395,
+              "min": 671.1,
+              "max": 1311.5,
+              "values": [
+                1311.5,
+                671.2,
+                671.1
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 32.513333333333335,
+              "std": 0.9670746265585383,
+              "min": 31.95,
+              "max": 33.63,
+              "values": [
+                33.63,
+                31.96,
+                31.95
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 534.35,
+              "std": 0.0,
+              "min": 534.35,
+              "max": 534.35,
+              "values": [
+                534.35,
+                534.35,
+                534.35
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 2782.2000000000003,
+              "std": 83.57936348166346,
+              "min": 2685.7,
+              "max": 2831.6,
+              "values": [
+                2831.6,
+                2685.7,
+                2829.3
+              ]
+            }
+          },
+          "attacks": {
+            "Analysis": {
+              "total": 122,
+              "n": 3,
+              "mean": 0.9699453551912569,
+              "std": 0.052056171812179364,
+              "min": 0.9098360655737705,
+              "max": 1.0
+            },
+            "Backdoor": {
+              "total": 466,
+              "n": 3,
+              "mean": 0.9356223175965664,
+              "std": 0.0918244330271874,
+              "min": 0.8304721030042919,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 223773,
+              "n": 3,
+              "mean": 0.003993630449905336,
+              "std": 0.006866868545955734,
+              "min": 1.787525751542858e-05,
+              "max": 0.011922796762790865
+            },
+            "DoS": {
+              "total": 598,
+              "n": 3,
+              "mean": 0.9130434782608696,
+              "std": 0.12814210074025428,
+              "min": 0.7658862876254181,
+              "max": 1.0
+            },
+            "Exploits": {
+              "total": 4275,
+              "n": 3,
+              "mean": 0.9071345029239767,
+              "std": 0.13015878163529326,
+              "min": 0.7583625730994152,
+              "max": 1.0
+            },
+            "Fuzzers": {
+              "total": 3382,
+              "n": 3,
+              "mean": 0.9002562586240884,
+              "std": 0.139625750300129,
+              "min": 0.7406859846244825,
+              "max": 1.0
+            },
+            "Generic": {
+              "total": 1965,
+              "n": 3,
+              "mean": 0.9748939779474131,
+              "std": 0.03232386874358389,
+              "min": 0.9384223918575063,
+              "max": 1.0
+            },
+            "Reconnaissance": {
+              "total": 1708,
+              "n": 3,
+              "mean": 0.9053473848555815,
+              "std": 0.12871554937469998,
+              "min": 0.7587822014051522,
+              "max": 1.0
+            },
+            "Shellcode": {
+              "total": 238,
+              "n": 3,
+              "mean": 0.9243697478991596,
+              "std": 0.10988820866068921,
+              "min": 0.7983193277310925,
+              "max": 1.0
+            },
+            "Worms": {
+              "total": 16,
+              "n": 3,
+              "mean": 0.8125,
+              "std": 0.3247595264191645,
+              "min": 0.4375,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.013766666666666705,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.4833271040846494,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.040133333333333354,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.37949427026975985,
+              "verdict": "within-noise"
+            }
+          }
+        }
+      ],
+      "attackOrder": [
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Reconnaissance",
+        "DoS",
+        "Backdoor",
+        "Shellcode",
+        "Analysis",
+        "Worms"
+      ],
+      "runs": [
+        {
+          "config": "h1",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9945,
+          "f1": 0.9994,
+          "epochs": 27,
+          "trainSeconds": 841.3,
+          "secPerEpoch": 31.16,
+          "peakGpuMb": 533.98,
+          "peakRamMb": 2826.7,
+          "bestEpoch": 7,
+          "earlyStopped": true,
+          "wallSeconds": 856.4,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9993,
+          "f1": 0.9998,
+          "epochs": 87,
+          "trainSeconds": 2768.7,
+          "secPerEpoch": 31.82,
+          "peakGpuMb": 533.98,
+          "peakRamMb": 2830.8,
+          "bestEpoch": 67,
+          "earlyStopped": true,
+          "wallSeconds": 2784.1,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9969,
+          "f1": 0.9998,
+          "epochs": 25,
+          "trainSeconds": 772.8,
+          "secPerEpoch": 30.91,
+          "peakGpuMb": 533.98,
+          "peakRamMb": 2823.4,
+          "bestEpoch": 5,
+          "earlyStopped": true,
+          "wallSeconds": 786.8,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9996,
+          "f1": 0.9892,
+          "epochs": 41,
+          "trainSeconds": 1277.3,
+          "secPerEpoch": 31.15,
+          "peakGpuMb": 534.06,
+          "peakRamMb": 2830.4,
+          "bestEpoch": 21,
+          "earlyStopped": true,
+          "wallSeconds": 1291.8,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 1.0,
+          "f1": 0.9998,
+          "epochs": 70,
+          "trainSeconds": 2196.0,
+          "secPerEpoch": 31.37,
+          "peakGpuMb": 534.06,
+          "peakRamMb": 2823.7,
+          "bestEpoch": 54,
+          "earlyStopped": true,
+          "wallSeconds": 2211.0,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 1.0,
+          "f1": 0.9999,
+          "epochs": 52,
+          "trainSeconds": 1625.4,
+          "secPerEpoch": 31.26,
+          "peakGpuMb": 534.05,
+          "peakRamMb": 2827.6,
+          "bestEpoch": 32,
+          "earlyStopped": true,
+          "wallSeconds": 1639.4,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 1.0,
+          "f1": 0.9685,
+          "epochs": 62,
+          "trainSeconds": 1949.7,
+          "secPerEpoch": 31.44,
+          "peakGpuMb": 534.27,
+          "peakRamMb": 2845.8,
+          "bestEpoch": 48,
+          "earlyStopped": true,
+          "wallSeconds": 1964.4,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.96,
+          "f1": 0.9368,
+          "epochs": 47,
+          "trainSeconds": 1474.9,
+          "secPerEpoch": 31.38,
+          "peakGpuMb": 534.27,
+          "peakRamMb": 2827.8,
+          "bestEpoch": 27,
+          "earlyStopped": true,
+          "wallSeconds": 1488.9,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.896,
+          "f1": 0.9189,
+          "epochs": 23,
+          "trainSeconds": 730.5,
+          "secPerEpoch": 31.76,
+          "peakGpuMb": 534.27,
+          "peakRamMb": 2832.3,
+          "bestEpoch": 3,
+          "earlyStopped": true,
+          "wallSeconds": 744.4,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9981,
+          "f1": 0.9784,
+          "epochs": 43,
+          "trainSeconds": 1343.3,
+          "secPerEpoch": 31.24,
+          "peakGpuMb": 534.14,
+          "peakRamMb": 2831.0,
+          "bestEpoch": 23,
+          "earlyStopped": true,
+          "wallSeconds": 1358.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9482,
+          "f1": 0.9491,
+          "epochs": 27,
+          "trainSeconds": 844.5,
+          "secPerEpoch": 31.28,
+          "peakGpuMb": 534.14,
+          "peakRamMb": 2689.8,
+          "bestEpoch": 7,
+          "earlyStopped": true,
+          "wallSeconds": 858.5,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9999,
+          "f1": 0.9998,
+          "epochs": 49,
+          "trainSeconds": 1529.3,
+          "secPerEpoch": 31.21,
+          "peakGpuMb": 534.14,
+          "peakRamMb": 2826.1,
+          "bestEpoch": 37,
+          "earlyStopped": true,
+          "wallSeconds": 1543.5,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9998,
+          "f1": 0.9907,
+          "epochs": 39,
+          "trainSeconds": 1311.5,
+          "secPerEpoch": 33.63,
+          "peakGpuMb": 534.35,
+          "peakRamMb": 2831.6,
+          "bestEpoch": 19,
+          "earlyStopped": true,
+          "wallSeconds": 1326.4,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9987,
+          "f1": 0.9999,
+          "epochs": 21,
+          "trainSeconds": 671.2,
+          "secPerEpoch": 31.96,
+          "peakGpuMb": 534.35,
+          "peakRamMb": 2685.7,
+          "bestEpoch": 1,
+          "earlyStopped": true,
+          "wallSeconds": 685.8,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9509,
+          "f1": 0.888,
+          "epochs": 21,
+          "trainSeconds": 671.1,
+          "secPerEpoch": 31.95,
+          "peakGpuMb": 534.35,
+          "peakRamMb": 2829.3,
+          "bestEpoch": 1,
+          "earlyStopped": true,
+          "wallSeconds": 685.7,
+          "attacksError": null
+        }
+      ]
+    },
+    {
+      "name": "NF-CSE-CIC-IDS2018-v2",
+      "baseline": "h1",
+      "best": {
+        "prAuc": "h2-node",
+        "f1": "h2-node"
+      },
+      "verdict": {
+        "baseline": "h1",
+        "bestVsBaseline": {
+          "delta": 0.03160000000000007,
+          "rangesOverlap": false,
+          "wins": 3,
+          "pairs": 3,
+          "p": 0.0027819864167981205,
+          "verdict": "better"
+        },
+        "bestVsRunnerUp": {
+          "delta": 0.006166666666666765,
+          "rangesOverlap": true,
+          "wins": 2,
+          "pairs": 3,
+          "p": 0.4580999323841509,
+          "verdict": "within-noise"
+        },
+        "runnerUp": "h3-node"
+      },
+      "configs": [
+        {
+          "id": "h1",
+          "numHops": 1,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9315333333333333,
+              "std": 0.006087144924620541,
+              "min": 0.9268,
+              "max": 0.9384,
+              "values": [
+                0.9268,
+                0.9294,
+                0.9384
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9449333333333333,
+              "std": 0.0013316656236959015,
+              "min": 0.9438,
+              "max": 0.9464,
+              "values": [
+                0.9446,
+                0.9438,
+                0.9464
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 32.333333333333336,
+              "std": 10.115993936995679,
+              "min": 26.0,
+              "max": 44.0,
+              "values": [
+                26.0,
+                44.0,
+                27.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 2558.6,
+              "std": 831.0575671997698,
+              "min": 2061.0,
+              "max": 3518.0,
+              "values": [
+                2061.0,
+                3518.0,
+                2096.8
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 78.96,
+              "std": 1.176052719906725,
+              "min": 77.66,
+              "max": 79.95,
+              "values": [
+                79.27,
+                79.95,
+                77.66
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 1119.7366666666667,
+              "std": 0.08504900548107647,
+              "min": 1119.65,
+              "max": 1119.82,
+              "values": [
+                1119.74,
+                1119.82,
+                1119.65
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4153.766666666666,
+              "std": 7.788666980513052,
+              "min": 4148.4,
+              "max": 4162.7,
+              "values": [
+                4150.2,
+                4148.4,
+                4162.7
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 332712,
+              "n": 3,
+              "mean": 0.00966000625165308,
+              "std": 0.0009710328898900685,
+              "min": 0.008626079011277021,
+              "max": 0.01055267017721032
+            },
+            "Bot": {
+              "total": 2862,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Brute Force -Web": {
+              "total": 43,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute Force -XSS": {
+              "total": 18,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-HOIC": {
+              "total": 21618,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-LOIC-UDP": {
+              "total": 42,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS attacks-LOIC-HTTP": {
+              "total": 6146,
+              "n": 3,
+              "mean": 0.9779802581624906,
+              "std": 0.015448070786074327,
+              "min": 0.9679466319557436,
+              "max": 0.9957696062479662
+            },
+            "DoS attacks-GoldenEye": {
+              "total": 555,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-Hulk": {
+              "total": 8653,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "total": 282,
+              "n": 3,
+              "mean": 0.9456264775413712,
+              "std": 0.03922141849417744,
+              "min": 0.9042553191489362,
+              "max": 0.9822695035460993
+            },
+            "DoS attacks-Slowloris": {
+              "total": 190,
+              "n": 3,
+              "mean": 0.9385964912280702,
+              "std": 0.03696720615036049,
+              "min": 0.9,
+              "max": 0.9736842105263158
+            },
+            "FTP-BruteForce": {
+              "total": 518,
+              "n": 3,
+              "mean": 0.9478764478764479,
+              "std": 0.03480261848903464,
+              "min": 0.918918918918919,
+              "max": 0.9864864864864865
+            },
+            "Infilteration": {
+              "total": 2328,
+              "n": 3,
+              "mean": 0.006156930126002291,
+              "std": 0.0013808205556977314,
+              "min": 0.005154639175257732,
+              "max": 0.007731958762886598
+            },
+            "SQL Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 1900,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": null
+        },
+        {
+          "id": "h2-edge",
+          "numHops": 2,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9301666666666666,
+              "std": 0.017591001487502984,
+              "min": 0.914,
+              "max": 0.9489,
+              "values": [
+                0.9489,
+                0.9276,
+                0.914
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9370333333333334,
+              "std": 0.00963811876526395,
+              "min": 0.9261,
+              "max": 0.9443,
+              "values": [
+                0.9443,
+                0.9407,
+                0.9261
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 41.0,
+              "std": 23.302360395462088,
+              "min": 22.0,
+              "max": 67.0,
+              "values": [
+                67.0,
+                22.0,
+                34.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 3269.5,
+              "std": 1883.8278769569156,
+              "min": 1769.2,
+              "max": 5383.7,
+              "values": [
+                5383.7,
+                1769.2,
+                2655.6
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 79.61999999999999,
+              "std": 1.3167004215082494,
+              "min": 78.1,
+              "max": 80.41,
+              "values": [
+                80.35,
+                80.41,
+                78.1
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 1162.2366666666667,
+              "std": 0.3407834111769386,
+              "min": 1162.03,
+              "max": 1162.63,
+              "values": [
+                1162.63,
+                1162.05,
+                1162.03
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4156.233333333334,
+              "std": 3.4588051886935727,
+              "min": 4152.3,
+              "max": 4158.8,
+              "values": [
+                4158.8,
+                4157.6,
+                4152.3
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 332712,
+              "n": 3,
+              "mean": 0.015041036492021126,
+              "std": 0.005831826373703542,
+              "min": 0.011517468561398446,
+              "max": 0.021772584096756354
+            },
+            "Bot": {
+              "total": 2862,
+              "n": 3,
+              "mean": 0.11250873515024458,
+              "std": 0.19487084557553408,
+              "min": 0.0,
+              "max": 0.33752620545073375
+            },
+            "Brute Force -Web": {
+              "total": 43,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute Force -XSS": {
+              "total": 18,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-HOIC": {
+              "total": 21618,
+              "n": 3,
+              "mean": 0.9840410768803775,
+              "std": 0.027641665677271863,
+              "min": 0.9521232306411324,
+              "max": 1.0
+            },
+            "DDOS attack-LOIC-UDP": {
+              "total": 42,
+              "n": 3,
+              "mean": 0.9761904761904763,
+              "std": 0.041239304942116105,
+              "min": 0.9285714285714286,
+              "max": 1.0
+            },
+            "DDoS attacks-LOIC-HTTP": {
+              "total": 6146,
+              "n": 3,
+              "mean": 0.9887189499945764,
+              "std": 0.009781862315177092,
+              "min": 0.9825903026358607,
+              "max": 1.0
+            },
+            "DoS attacks-GoldenEye": {
+              "total": 555,
+              "n": 3,
+              "mean": 0.990990990990991,
+              "std": 0.015604061329449314,
+              "min": 0.972972972972973,
+              "max": 1.0
+            },
+            "DoS attacks-Hulk": {
+              "total": 8653,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "total": 282,
+              "n": 3,
+              "mean": 0.9739952718676124,
+              "std": 0.022520755181155615,
+              "min": 0.9609929078014184,
+              "max": 1.0
+            },
+            "DoS attacks-Slowloris": {
+              "total": 190,
+              "n": 3,
+              "mean": 0.9719298245614034,
+              "std": 0.024872713822382164,
+              "min": 0.9526315789473684,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 518,
+              "n": 3,
+              "mean": 0.9794079794079794,
+              "std": 0.020277929545159255,
+              "min": 0.9594594594594594,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 2328,
+              "n": 3,
+              "mean": 0.12786368843069876,
+              "std": 0.10329334490553643,
+              "min": 0.00859106529209622,
+              "max": 0.1877147766323024
+            },
+            "SQL Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 1900,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.0013666666666667382,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.908422819791429,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.007899999999999907,
+              "rangesOverlap": true,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.2906086892826937,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h2-node",
+          "numHops": 2,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9631333333333334,
+              "std": 0.004221768981521011,
+              "min": 0.9583,
+              "max": 0.9661,
+              "values": [
+                0.9583,
+                0.9661,
+                0.965
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9570666666666666,
+              "std": 0.00932165936587119,
+              "min": 0.947,
+              "max": 0.9654,
+              "values": [
+                0.947,
+                0.9654,
+                0.9588
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 44.0,
+              "std": 6.928203230275509,
+              "min": 36.0,
+              "max": 48.0,
+              "values": [
+                48.0,
+                36.0,
+                48.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 3559.933333333333,
+              "std": 550.289027087887,
+              "min": 2924.8,
+              "max": 3894.0,
+              "values": [
+                3861.0,
+                2924.8,
+                3894.0
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 80.93333333333334,
+              "std": 0.43143172499635873,
+              "min": 80.44,
+              "max": 81.24,
+              "values": [
+                80.44,
+                81.24,
+                81.12
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 1162.5633333333333,
+              "std": 0.33501243758008636,
+              "min": 1162.36,
+              "max": 1162.95,
+              "values": [
+                1162.36,
+                1162.95,
+                1162.38
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4166.333333333333,
+              "std": 19.457731967866643,
+              "min": 4154.9,
+              "max": 4188.8,
+              "values": [
+                4188.8,
+                4154.9,
+                4155.3
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 332712,
+              "n": 3,
+              "mean": 0.006880825859401925,
+              "std": 0.0022372876320086196,
+              "min": 0.005130563370121907,
+              "max": 0.009401524441559067
+            },
+            "Bot": {
+              "total": 2862,
+              "n": 3,
+              "mean": 0.2610062893081761,
+              "std": 0.3210474678345594,
+              "min": 0.0,
+              "max": 0.6194968553459119
+            },
+            "Brute Force -Web": {
+              "total": 43,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute Force -XSS": {
+              "total": 18,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-HOIC": {
+              "total": 21618,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-LOIC-UDP": {
+              "total": 42,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS attacks-LOIC-HTTP": {
+              "total": 6146,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-GoldenEye": {
+              "total": 555,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-Hulk": {
+              "total": 8653,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "total": 282,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-Slowloris": {
+              "total": 190,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 518,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 2328,
+              "n": 3,
+              "mean": 0.013745704467353952,
+              "std": 0.008623221606479695,
+              "min": 0.003865979381443299,
+              "max": 0.019759450171821305
+            },
+            "SQL Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 1900,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.03160000000000007,
+              "rangesOverlap": false,
+              "wins": 3,
+              "pairs": 3,
+              "p": 0.0027819864167981205,
+              "verdict": "better"
+            },
+            "f1": {
+              "delta": 0.01213333333333333,
+              "rangesOverlap": false,
+              "wins": 3,
+              "pairs": 3,
+              "p": 0.1503158510212596,
+              "verdict": "better"
+            }
+          }
+        },
+        {
+          "id": "h3-edge",
+          "numHops": 3,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9189333333333334,
+              "std": 0.01414826255528691,
+              "min": 0.9026,
+              "max": 0.9274,
+              "values": [
+                0.9274,
+                0.9268,
+                0.9026
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.8931999999999999,
+              "std": 0.05569730693669125,
+              "min": 0.8302,
+              "max": 0.9359,
+              "values": [
+                0.9359,
+                0.9135,
+                0.8302
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 34.0,
+              "std": 18.35755975068582,
+              "min": 21.0,
+              "max": 55.0,
+              "values": [
+                21.0,
+                55.0,
+                26.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 2689.4,
+              "std": 1448.4833861663724,
+              "min": 1679.6,
+              "max": 4349.0,
+              "values": [
+                1679.6,
+                4349.0,
+                2039.6
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 79.16,
+              "std": 0.7689603370785787,
+              "min": 78.44,
+              "max": 79.97,
+              "values": [
+                79.97,
+                79.07,
+                78.44
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 1203.48,
+              "std": 0.029999999999972715,
+              "min": 1203.45,
+              "max": 1203.51,
+              "values": [
+                1203.45,
+                1203.51,
+                1203.48
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4112.333333333333,
+              "std": 79.70253028187587,
+              "min": 4020.4,
+              "max": 4162.0,
+              "values": [
+                4154.6,
+                4020.4,
+                4162.0
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 332712,
+              "n": 3,
+              "mean": 0.00841468497278928,
+              "std": 0.002278465386730913,
+              "min": 0.005824857534444204,
+              "max": 0.010110846618096131
+            },
+            "Bot": {
+              "total": 2862,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Brute Force -Web": {
+              "total": 43,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute Force -XSS": {
+              "total": 18,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-HOIC": {
+              "total": 21618,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS attack-LOIC-UDP": {
+              "total": 42,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS attacks-LOIC-HTTP": {
+              "total": 6146,
+              "n": 3,
+              "mean": 0.6336370539104025,
+              "std": 0.32022894778775707,
+              "min": 0.40709404490725676,
+              "max": 1.0
+            },
+            "DoS attacks-GoldenEye": {
+              "total": 555,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS attacks-Hulk": {
+              "total": 8653,
+              "n": 3,
+              "mean": 0.6949035016757193,
+              "std": 0.5284426363090068,
+              "min": 0.08471050502715821,
+              "max": 1.0
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "total": 282,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS attacks-Slowloris": {
+              "total": 190,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 518,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 2328,
+              "n": 3,
+              "mean": 0.013602520045819015,
+              "std": 0.014537273936422743,
+              "min": 0.001288659793814433,
+              "max": 0.029639175257731958
+            },
+            "SQL Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 1900,
+              "n": 3,
+              "mean": 0.4243859649122807,
+              "std": 0.5168679201756872,
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.012599999999999945,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.26037977400624257,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.05173333333333341,
+              "rangesOverlap": false,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.2488900745175191,
+              "verdict": "worse"
+            }
+          }
+        },
+        {
+          "id": "h3-node",
+          "numHops": 3,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.9569666666666666,
+              "std": 0.011500144926623011,
+              "min": 0.9437,
+              "max": 0.9641,
+              "values": [
+                0.9641,
+                0.9631,
+                0.9437
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9101333333333333,
+              "std": 0.055380893215380124,
+              "min": 0.8462,
+              "max": 0.9433,
+              "values": [
+                0.8462,
+                0.9409,
+                0.9433
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 26.0,
+              "std": 5.291502622129181,
+              "min": 22.0,
+              "max": 32.0,
+              "values": [
+                32.0,
+                24.0,
+                22.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 2117.1,
+              "std": 465.70465962882537,
+              "min": 1758.0,
+              "max": 2643.3,
+              "values": [
+                2643.3,
+                1950.0,
+                1758.0
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 81.24666666666667,
+              "std": 1.3500123456225568,
+              "min": 79.9,
+              "max": 82.6,
+              "values": [
+                82.6,
+                81.24,
+                79.9
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 1204.2666666666667,
+              "std": 0.118462370959338,
+              "min": 1204.13,
+              "max": 1204.34,
+              "values": [
+                1204.34,
+                1204.13,
+                1204.33
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4127.566666666667,
+              "std": 63.95203932114538,
+              "min": 4055.0,
+              "max": 4175.7,
+              "values": [
+                4152.0,
+                4055.0,
+                4175.7
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 332712,
+              "n": 3,
+              "mean": 0.0009487685044923738,
+              "std": 0.0006942768157509004,
+              "min": 0.0001472745197047296,
+              "max": 0.0013645435091009643
+            },
+            "Bot": {
+              "total": 2862,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Brute Force -Web": {
+              "total": 43,
+              "n": 3,
+              "mean": 0.9767441860465116,
+              "std": 0.04028025133881111,
+              "min": 0.9302325581395349,
+              "max": 1.0
+            },
+            "Brute Force -XSS": {
+              "total": 18,
+              "n": 3,
+              "mean": 0.9814814814814815,
+              "std": 0.03207501495497923,
+              "min": 0.9444444444444444,
+              "max": 1.0
+            },
+            "DDOS attack-HOIC": {
+              "total": 21618,
+              "n": 3,
+              "mean": 0.8375736269158418,
+              "std": 0.2813307306709001,
+              "min": 0.5127208807475252,
+              "max": 1.0
+            },
+            "DDOS attack-LOIC-UDP": {
+              "total": 42,
+              "n": 3,
+              "mean": 0.8253968253968255,
+              "std": 0.30242156957551825,
+              "min": 0.47619047619047616,
+              "max": 1.0
+            },
+            "DDoS attacks-LOIC-HTTP": {
+              "total": 6146,
+              "n": 3,
+              "mean": 0.6762121705174097,
+              "std": 0.17555365001263873,
+              "min": 0.5164334526521315,
+              "max": 0.8641392775789131
+            },
+            "DoS attacks-GoldenEye": {
+              "total": 555,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-Hulk": {
+              "total": 8653,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "total": 282,
+              "n": 3,
+              "mean": 0.34397163120567376,
+              "std": 0.49747867890391617,
+              "min": 0.0035460992907801418,
+              "max": 0.9148936170212766
+            },
+            "DoS attacks-Slowloris": {
+              "total": 190,
+              "n": 3,
+              "mean": 0.343859649122807,
+              "std": 0.5023582429377075,
+              "min": 0.005263157894736842,
+              "max": 0.9210526315789473
+            },
+            "FTP-BruteForce": {
+              "total": 518,
+              "n": 3,
+              "mean": 0.3481338481338481,
+              "std": 0.48004069741289845,
+              "min": 0.0,
+              "max": 0.8957528957528957
+            },
+            "Infilteration": {
+              "total": 2328,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "SQL Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 1900,
+              "n": 3,
+              "mean": 0.6828070175438596,
+              "std": 0.5493943614183386,
+              "min": 0.04842105263157895,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.025433333333333308,
+              "rangesOverlap": false,
+              "wins": 3,
+              "pairs": 3,
+              "p": 0.04208690778968486,
+              "verdict": "better"
+            },
+            "f1": {
+              "delta": -0.03479999999999994,
+              "rangesOverlap": false,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.39010445515621966,
+              "verdict": "worse"
+            }
+          }
+        }
+      ],
+      "attackOrder": [
+        "DDOS attack-HOIC",
+        "DoS attacks-Hulk",
+        "DDoS attacks-LOIC-HTTP",
+        "Bot",
+        "Infilteration",
+        "SSH-Bruteforce",
+        "DoS attacks-GoldenEye",
+        "FTP-BruteForce",
+        "DoS attacks-SlowHTTPTest",
+        "DoS attacks-Slowloris",
+        "Brute Force -Web",
+        "DDOS attack-LOIC-UDP",
+        "Brute Force -XSS",
+        "SQL Injection"
+      ],
+      "runs": [
+        {
+          "config": "h1",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9268,
+          "f1": 0.9446,
+          "epochs": 26,
+          "trainSeconds": 2061.0,
+          "secPerEpoch": 79.27,
+          "peakGpuMb": 1119.74,
+          "peakRamMb": 4150.2,
+          "bestEpoch": 6,
+          "earlyStopped": true,
+          "wallSeconds": 2077.1,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9294,
+          "f1": 0.9438,
+          "epochs": 44,
+          "trainSeconds": 3518.0,
+          "secPerEpoch": 79.95,
+          "peakGpuMb": 1119.82,
+          "peakRamMb": 4148.4,
+          "bestEpoch": 24,
+          "earlyStopped": true,
+          "wallSeconds": 3535.2,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9384,
+          "f1": 0.9464,
+          "epochs": 27,
+          "trainSeconds": 2096.8,
+          "secPerEpoch": 77.66,
+          "peakGpuMb": 1119.65,
+          "peakRamMb": 4162.7,
+          "bestEpoch": 7,
+          "earlyStopped": true,
+          "wallSeconds": 2111.7,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9489,
+          "f1": 0.9443,
+          "epochs": 67,
+          "trainSeconds": 5383.7,
+          "secPerEpoch": 80.35,
+          "peakGpuMb": 1162.63,
+          "peakRamMb": 4158.8,
+          "bestEpoch": 47,
+          "earlyStopped": true,
+          "wallSeconds": 5402.3,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9276,
+          "f1": 0.9407,
+          "epochs": 22,
+          "trainSeconds": 1769.2,
+          "secPerEpoch": 80.41,
+          "peakGpuMb": 1162.05,
+          "peakRamMb": 4157.6,
+          "bestEpoch": 2,
+          "earlyStopped": true,
+          "wallSeconds": 1787.7,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.914,
+          "f1": 0.9261,
+          "epochs": 34,
+          "trainSeconds": 2655.6,
+          "secPerEpoch": 78.1,
+          "peakGpuMb": 1162.03,
+          "peakRamMb": 4152.3,
+          "bestEpoch": 14,
+          "earlyStopped": true,
+          "wallSeconds": 2670.8,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9583,
+          "f1": 0.947,
+          "epochs": 48,
+          "trainSeconds": 3861.0,
+          "secPerEpoch": 80.44,
+          "peakGpuMb": 1162.36,
+          "peakRamMb": 4188.8,
+          "bestEpoch": 28,
+          "earlyStopped": true,
+          "wallSeconds": 3878.7,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9661,
+          "f1": 0.9654,
+          "epochs": 36,
+          "trainSeconds": 2924.8,
+          "secPerEpoch": 81.24,
+          "peakGpuMb": 1162.95,
+          "peakRamMb": 4154.9,
+          "bestEpoch": 16,
+          "earlyStopped": true,
+          "wallSeconds": 2942.2,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.965,
+          "f1": 0.9588,
+          "epochs": 48,
+          "trainSeconds": 3894.0,
+          "secPerEpoch": 81.12,
+          "peakGpuMb": 1162.38,
+          "peakRamMb": 4155.3,
+          "bestEpoch": 28,
+          "earlyStopped": true,
+          "wallSeconds": 3909.4,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9274,
+          "f1": 0.9359,
+          "epochs": 21,
+          "trainSeconds": 1679.6,
+          "secPerEpoch": 79.97,
+          "peakGpuMb": 1203.45,
+          "peakRamMb": 4154.6,
+          "bestEpoch": 1,
+          "earlyStopped": true,
+          "wallSeconds": 1698.5,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9268,
+          "f1": 0.9135,
+          "epochs": 55,
+          "trainSeconds": 4349.0,
+          "secPerEpoch": 79.07,
+          "peakGpuMb": 1203.51,
+          "peakRamMb": 4020.4,
+          "bestEpoch": 35,
+          "earlyStopped": true,
+          "wallSeconds": 4365.8,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9026,
+          "f1": 0.8302,
+          "epochs": 26,
+          "trainSeconds": 2039.6,
+          "secPerEpoch": 78.44,
+          "peakGpuMb": 1203.48,
+          "peakRamMb": 4162.0,
+          "bestEpoch": 6,
+          "earlyStopped": true,
+          "wallSeconds": 2056.4,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9641,
+          "f1": 0.8462,
+          "epochs": 32,
+          "trainSeconds": 2643.3,
+          "secPerEpoch": 82.6,
+          "peakGpuMb": 1204.34,
+          "peakRamMb": 4152.0,
+          "bestEpoch": 12,
+          "earlyStopped": true,
+          "wallSeconds": 2661.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9631,
+          "f1": 0.9409,
+          "epochs": 24,
+          "trainSeconds": 1950.0,
+          "secPerEpoch": 81.24,
+          "peakGpuMb": 1204.13,
+          "peakRamMb": 4055.0,
+          "bestEpoch": 4,
+          "earlyStopped": true,
+          "wallSeconds": 1967.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9437,
+          "f1": 0.9433,
+          "epochs": 22,
+          "trainSeconds": 1758.0,
+          "secPerEpoch": 79.9,
+          "peakGpuMb": 1204.33,
+          "peakRamMb": 4175.7,
+          "bestEpoch": 2,
+          "earlyStopped": true,
+          "wallSeconds": 1773.0,
+          "attacksError": null
+        }
+      ]
+    },
+    {
+      "name": "NF-CSE-CIC-IDS2018-v3",
+      "baseline": "h1",
+      "best": {
+        "prAuc": "h3-edge",
+        "f1": "h3-edge"
+      },
+      "verdict": {
+        "baseline": "h1",
+        "bestVsBaseline": {
+          "delta": 0.08350000000000013,
+          "rangesOverlap": true,
+          "wins": 2,
+          "pairs": 3,
+          "p": 0.3997788032222592,
+          "verdict": "within-noise"
+        },
+        "bestVsRunnerUp": {
+          "delta": 0.0044333333333334,
+          "rangesOverlap": true,
+          "wins": 2,
+          "pairs": 3,
+          "p": 0.9352092235369174,
+          "verdict": "within-noise"
+        },
+        "runnerUp": "h2-node"
+      },
+      "configs": [
+        {
+          "id": "h1",
+          "numHops": 1,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.7979666666666666,
+              "std": 0.13516069448376378,
+              "min": 0.6419,
+              "max": 0.8769,
+              "values": [
+                0.8769,
+                0.6419,
+                0.8751
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.8906333333333333,
+              "std": 0.0951339231469686,
+              "min": 0.7832,
+              "max": 0.9642,
+              "values": [
+                0.9642,
+                0.7832,
+                0.9245
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 68.33333333333333,
+              "std": 35.47299442298794,
+              "min": 30.0,
+              "max": 100.0,
+              "values": [
+                100.0,
+                30.0,
+                75.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 6176.900000000001,
+              "std": 3174.6315738995604,
+              "min": 2739.8,
+              "max": 8999.1,
+              "values": [
+                8999.1,
+                2739.8,
+                6791.8
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 90.62666666666667,
+              "std": 0.6724829613702753,
+              "min": 89.99,
+              "max": 91.33,
+              "values": [
+                89.99,
+                91.33,
+                90.56
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 808.7633333333333,
+              "std": 0.005773502691891007,
+              "min": 808.76,
+              "max": 808.77,
+              "values": [
+                808.77,
+                808.76,
+                808.76
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4192.866666666667,
+              "std": 83.54018992876034,
+              "min": 4096.5,
+              "max": 4244.8,
+              "values": [
+                4237.3,
+                4244.8,
+                4096.5
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 350293,
+              "n": 3,
+              "mean": 0.05654885100948825,
+              "std": 0.07402384631523394,
+              "min": 0.009209433245882732,
+              "max": 0.14185267761559608
+            },
+            "Bot": {
+              "total": 4154,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Brute_Force_-Web": {
+              "total": 32,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute_Force_-XSS": {
+              "total": 9,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-HOIC": {
+              "total": 20646,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-LOIC-UDP": {
+              "total": 69,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS_attacks-LOIC-HTTP": {
+              "total": 5772,
+              "n": 3,
+              "mean": 0.9776507276507277,
+              "std": 0.02535082827080499,
+              "min": 0.9501039501039501,
+              "max": 1.0
+            },
+            "DoS_attacks-GoldenEye": {
+              "total": 1226,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Hulk": {
+              "total": 2002,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-SlowHTTPTest": {
+              "total": 2111,
+              "n": 3,
+              "mean": 0.9769461550607926,
+              "std": 0.028522378499758288,
+              "min": 0.9450497394599716,
+              "max": 1.0
+            },
+            "DoS_attacks-Slowloris": {
+              "total": 721,
+              "n": 3,
+              "mean": 0.9773462783171522,
+              "std": 0.028095265102613946,
+              "min": 0.9459084604715673,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 7735,
+              "n": 3,
+              "mean": 0.9774186597716009,
+              "std": 0.02629789160608779,
+              "min": 0.9485455720749838,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 3763,
+              "n": 3,
+              "mean": 0.26485959783860397,
+              "std": 0.0655084460494943,
+              "min": 0.22402338559659846,
+              "max": 0.3404198777571087
+            },
+            "SQL_Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 3770,
+              "n": 3,
+              "mean": 0.9784261715296197,
+              "std": 0.025244038008395416,
+              "min": 0.9506631299734748,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": null
+        },
+        {
+          "id": "h2-edge",
+          "numHops": 2,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8382333333333333,
+              "std": 0.06019903099995328,
+              "min": 0.7702,
+              "max": 0.8846,
+              "values": [
+                0.8599,
+                0.7702,
+                0.8846
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.8165,
+              "std": 0.17938715115637466,
+              "min": 0.614,
+              "max": 0.9555,
+              "values": [
+                0.614,
+                0.88,
+                0.9555
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 43.333333333333336,
+              "std": 11.930353445448853,
+              "min": 30.0,
+              "max": 53.0,
+              "values": [
+                53.0,
+                30.0,
+                47.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 3981.866666666667,
+              "std": 1089.2705372557057,
+              "min": 2763.5,
+              "max": 4861.6,
+              "values": [
+                4861.6,
+                2763.5,
+                4320.5
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 91.92333333333333,
+              "std": 0.1900876990584412,
+              "min": 91.73,
+              "max": 92.11,
+              "values": [
+                91.73,
+                92.11,
+                91.93
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 856.9033333333333,
+              "std": 0.6004442799571897,
+              "min": 856.21,
+              "max": 857.25,
+              "values": [
+                857.25,
+                856.21,
+                857.25
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4220.033333333334,
+              "std": 69.16244163802612,
+              "min": 4140.2,
+              "max": 4261.8,
+              "values": [
+                4258.1,
+                4140.2,
+                4261.8
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 350293,
+              "n": 3,
+              "mean": 0.02625611511886716,
+              "std": 0.03098472185012517,
+              "min": 0.003728307445481354,
+              "max": 0.061591296428989445
+            },
+            "Bot": {
+              "total": 4154,
+              "n": 3,
+              "mean": 0.9486438773872573,
+              "std": 0.08895141364500733,
+              "min": 0.8459316321617718,
+              "max": 1.0
+            },
+            "Brute_Force_-Web": {
+              "total": 32,
+              "n": 3,
+              "mean": 0.7708333333333334,
+              "std": 0.39692831006786766,
+              "min": 0.3125,
+              "max": 1.0
+            },
+            "Brute_Force_-XSS": {
+              "total": 9,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-HOIC": {
+              "total": 20646,
+              "n": 3,
+              "mean": 0.7000387484258451,
+              "std": 0.519548128028386,
+              "min": 0.1001162452775356,
+              "max": 1.0
+            },
+            "DDOS_attack-LOIC-UDP": {
+              "total": 69,
+              "n": 3,
+              "mean": 0.7246376811594203,
+              "std": 0.47694152672186474,
+              "min": 0.17391304347826086,
+              "max": 1.0
+            },
+            "DDoS_attacks-LOIC-HTTP": {
+              "total": 5772,
+              "n": 3,
+              "mean": 0.7002194502194502,
+              "std": 0.5192351433408433,
+              "min": 0.10065835065835066,
+              "max": 1.0
+            },
+            "DoS_attacks-GoldenEye": {
+              "total": 1226,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Hulk": {
+              "total": 2002,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS_attacks-SlowHTTPTest": {
+              "total": 2111,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Slowloris": {
+              "total": 721,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 7735,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 3763,
+              "n": 3,
+              "mean": 0.2004606253875454,
+              "std": 0.10069343606191777,
+              "min": 0.0914164230667021,
+              "max": 0.2899282487377093
+            },
+            "SQL_Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 0.9166666666666666,
+              "std": 0.14433756729740646,
+              "min": 0.75,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 3770,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.04026666666666667,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.67206836317064,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.07413333333333327,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.5714780446755715,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h2-node",
+          "numHops": 2,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8770333333333333,
+              "std": 0.07541991337394481,
+              "min": 0.7928,
+              "max": 0.9383,
+              "values": [
+                0.9,
+                0.9383,
+                0.7928
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.7806666666666667,
+              "std": 0.019100872580417212,
+              "min": 0.7631,
+              "max": 0.801,
+              "values": [
+                0.7779,
+                0.801,
+                0.7631
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 46.666666666666664,
+              "std": 19.55334583474995,
+              "min": 28.0,
+              "max": 67.0,
+              "values": [
+                45.0,
+                67.0,
+                28.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 4316.333333333333,
+              "std": 1816.3084824261914,
+              "min": 2572.2,
+              "max": 6197.1,
+              "values": [
+                4179.7,
+                6197.1,
+                2572.2
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 92.41000000000001,
+              "std": 0.5146843692983086,
+              "min": 91.86,
+              "max": 92.88,
+              "values": [
+                92.88,
+                92.49,
+                91.86
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 857.3133333333334,
+              "std": 0.5744852768638516,
+              "min": 856.65,
+              "max": 857.65,
+              "values": [
+                857.65,
+                856.65,
+                857.64
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4262.400000000001,
+              "std": 4.899999999999766,
+              "min": 4256.8,
+              "max": 4265.9,
+              "values": [
+                4265.9,
+                4264.5,
+                4256.8
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 350293,
+              "n": 3,
+              "mean": 0.01276074600405946,
+              "std": 0.014295988899655996,
+              "min": 0.004090861079153737,
+              "max": 0.02926121846568444
+            },
+            "Bot": {
+              "total": 4154,
+              "n": 3,
+              "mean": 0.05697319852351148,
+              "std": 0.09868047451243002,
+              "min": 0.0,
+              "max": 0.17091959557053443
+            },
+            "Brute_Force_-Web": {
+              "total": 32,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute_Force_-XSS": {
+              "total": 9,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-HOIC": {
+              "total": 20646,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-LOIC-UDP": {
+              "total": 69,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS_attacks-LOIC-HTTP": {
+              "total": 5772,
+              "n": 3,
+              "mean": 0.11913836913836913,
+              "std": 0.032008330932203795,
+              "min": 0.10065835065835066,
+              "max": 0.1560984060984061
+            },
+            "DoS_attacks-GoldenEye": {
+              "total": 1226,
+              "n": 3,
+              "mean": 0.8213703099510603,
+              "std": 0.30939569890504415,
+              "min": 0.4641109298531811,
+              "max": 1.0
+            },
+            "DoS_attacks-Hulk": {
+              "total": 2002,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS_attacks-SlowHTTPTest": {
+              "total": 2111,
+              "n": 3,
+              "mean": 0.021159008368861518,
+              "std": 0.03664847753264323,
+              "min": 0.0,
+              "max": 0.06347702510658455
+            },
+            "DoS_attacks-Slowloris": {
+              "total": 721,
+              "n": 3,
+              "mean": 0.023578363384188627,
+              "std": 0.040838923340736355,
+              "min": 0.0,
+              "max": 0.07073509015256588
+            },
+            "FTP-BruteForce": {
+              "total": 7735,
+              "n": 3,
+              "mean": 0.020297349709114416,
+              "std": 0.03515604095517953,
+              "min": 0.0,
+              "max": 0.060892049127343244
+            },
+            "Infilteration": {
+              "total": 3763,
+              "n": 3,
+              "mean": 0.049605810966427494,
+              "std": 0.04109556170663898,
+              "min": 0.01594472495349455,
+              "max": 0.09540260430507573
+            },
+            "SQL_Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 3770,
+              "n": 3,
+              "mean": 0.02113174182139699,
+              "std": 0.036601250487087685,
+              "min": 0.0,
+              "max": 0.06339522546419098
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.07906666666666673,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.43886246349032804,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.10996666666666655,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.17906740283616945,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-edge",
+          "numHops": 3,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.8814666666666667,
+              "std": 0.04432181554644769,
+              "min": 0.8303,
+              "max": 0.908,
+              "values": [
+                0.9061,
+                0.908,
+                0.8303
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.9458000000000001,
+              "std": 0.0006999999999999784,
+              "min": 0.9451,
+              "max": 0.9465,
+              "values": [
+                0.9458,
+                0.9451,
+                0.9465
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 50.0,
+              "std": 25.238858928247925,
+              "min": 27.0,
+              "max": 77.0,
+              "values": [
+                77.0,
+                27.0,
+                46.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 4657.3,
+              "std": 2354.958383921041,
+              "min": 2521.5,
+              "max": 7182.8,
+              "values": [
+                7182.8,
+                2521.5,
+                4267.6
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 93.14666666666666,
+              "std": 0.3308070938376853,
+              "min": 92.77,
+              "max": 93.39,
+              "values": [
+                93.28,
+                93.39,
+                92.77
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 899.3033333333333,
+              "std": 0.005773502691891007,
+              "min": 899.3,
+              "max": 899.31,
+              "values": [
+                899.31,
+                899.3,
+                899.3
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4265.533333333334,
+              "std": 11.751311983491028,
+              "min": 4253.2,
+              "max": 4276.6,
+              "values": [
+                4253.2,
+                4266.8,
+                4276.6
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 350293,
+              "n": 3,
+              "mean": 0.013276504716527783,
+              "std": 0.0068061295467035125,
+              "min": 0.006742926635702112,
+              "max": 0.02032584150982178
+            },
+            "Bot": {
+              "total": 4154,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Brute_Force_-Web": {
+              "total": 32,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute_Force_-XSS": {
+              "total": 9,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-HOIC": {
+              "total": 20646,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-LOIC-UDP": {
+              "total": 69,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS_attacks-LOIC-HTTP": {
+              "total": 5772,
+              "n": 3,
+              "mean": 0.9998844998844999,
+              "std": 0.00020005206832624694,
+              "min": 0.9996534996534997,
+              "max": 1.0
+            },
+            "DoS_attacks-GoldenEye": {
+              "total": 1226,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Hulk": {
+              "total": 2002,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS_attacks-SlowHTTPTest": {
+              "total": 2111,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Slowloris": {
+              "total": 721,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 7735,
+              "n": 3,
+              "mean": 0.9998707175177763,
+              "std": 0.00022392382773999626,
+              "min": 0.999612152553329,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 3763,
+              "n": 3,
+              "mean": 0.18433873682345647,
+              "std": 0.074175031350628,
+              "min": 0.09885729471166622,
+              "max": 0.23173000265745416
+            },
+            "SQL_Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 3770,
+              "n": 3,
+              "mean": 0.99973474801061,
+              "std": 0.0004594299224320392,
+              "min": 0.9992042440318303,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.08350000000000013,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.3997788032222592,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.05516666666666681,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.4209647259385065,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-node",
+          "numHops": 3,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.7936333333333333,
+              "std": 0.10129197072489672,
+              "min": 0.6827,
+              "max": 0.8812,
+              "values": [
+                0.8812,
+                0.6827,
+                0.817
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.8062666666666667,
+              "std": 0.1004272041497389,
+              "min": 0.7123,
+              "max": 0.9121,
+              "values": [
+                0.9121,
+                0.7123,
+                0.7944
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 36.333333333333336,
+              "std": 17.03917055884274,
+              "min": 26.0,
+              "max": 56.0,
+              "values": [
+                56.0,
+                27.0,
+                26.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 3419.7333333333336,
+              "std": 1591.6655249559606,
+              "min": 2440.9,
+              "max": 5256.3,
+              "values": [
+                5256.3,
+                2562.0,
+                2440.9
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 94.21,
+              "std": 0.5889821729050907,
+              "min": 93.86,
+              "max": 94.89,
+              "values": [
+                93.86,
+                94.89,
+                93.88
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 899.57,
+              "std": 0.4186884283091508,
+              "min": 899.09,
+              "max": 899.86,
+              "values": [
+                899.86,
+                899.76,
+                899.09
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 4269.366666666667,
+              "std": 6.296295206971368,
+              "min": 4262.1,
+              "max": 4273.2,
+              "values": [
+                4262.1,
+                4273.2,
+                4272.8
+              ]
+            }
+          },
+          "attacks": {
+            "Benign": {
+              "total": 350293,
+              "n": 3,
+              "mean": 0.052336187134770035,
+              "std": 0.04231027718947855,
+              "min": 0.020245908425232592,
+              "max": 0.10028461887619793
+            },
+            "Bot": {
+              "total": 4154,
+              "n": 3,
+              "mean": 0.8101428342160166,
+              "std": 0.22797600373751573,
+              "min": 0.5572941742898411,
+              "max": 1.0
+            },
+            "Brute_Force_-Web": {
+              "total": 32,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "Brute_Force_-XSS": {
+              "total": 9,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-HOIC": {
+              "total": 20646,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDOS_attack-LOIC-UDP": {
+              "total": 69,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DDoS_attacks-LOIC-HTTP": {
+              "total": 5772,
+              "n": 3,
+              "mean": 0.40043890043890046,
+              "std": 0.5192351433408433,
+              "min": 0.10065835065835066,
+              "max": 1.0
+            },
+            "DoS_attacks-GoldenEye": {
+              "total": 1226,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Hulk": {
+              "total": 2002,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "DoS_attacks-SlowHTTPTest": {
+              "total": 2111,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "DoS_attacks-Slowloris": {
+              "total": 721,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "FTP-BruteForce": {
+              "total": 7735,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Infilteration": {
+              "total": 3763,
+              "n": 3,
+              "mean": 0.13933917973248297,
+              "std": 0.11892228603783034,
+              "min": 0.020728142439542917,
+              "max": 0.25857028966250334
+            },
+            "SQL_Injection": {
+              "total": 8,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "SSH-Bruteforce": {
+              "total": 3770,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.0043333333333333,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.9668450173081083,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.08436666666666659,
+              "rangesOverlap": true,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.35054935974579415,
+              "verdict": "within-noise"
+            }
+          }
+        }
+      ],
+      "attackOrder": [
+        "DDOS_attack-HOIC",
+        "FTP-BruteForce",
+        "DDoS_attacks-LOIC-HTTP",
+        "Bot",
+        "SSH-Bruteforce",
+        "Infilteration",
+        "DoS_attacks-SlowHTTPTest",
+        "DoS_attacks-Hulk",
+        "DoS_attacks-GoldenEye",
+        "DoS_attacks-Slowloris",
+        "DDOS_attack-LOIC-UDP",
+        "Brute_Force_-Web",
+        "Brute_Force_-XSS",
+        "SQL_Injection"
+      ],
+      "runs": [
+        {
+          "config": "h1",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8769,
+          "f1": 0.9642,
+          "epochs": 100,
+          "trainSeconds": 8999.1,
+          "secPerEpoch": 89.99,
+          "peakGpuMb": 808.77,
+          "peakRamMb": 4237.3,
+          "bestEpoch": 86,
+          "earlyStopped": false,
+          "wallSeconds": 9015.3,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.6419,
+          "f1": 0.7832,
+          "epochs": 30,
+          "trainSeconds": 2739.8,
+          "secPerEpoch": 91.33,
+          "peakGpuMb": 808.76,
+          "peakRamMb": 4244.8,
+          "bestEpoch": 10,
+          "earlyStopped": true,
+          "wallSeconds": 2755.5,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8751,
+          "f1": 0.9245,
+          "epochs": 75,
+          "trainSeconds": 6791.8,
+          "secPerEpoch": 90.56,
+          "peakGpuMb": 808.76,
+          "peakRamMb": 4096.5,
+          "bestEpoch": 55,
+          "earlyStopped": true,
+          "wallSeconds": 6811.1,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8599,
+          "f1": 0.614,
+          "epochs": 53,
+          "trainSeconds": 4861.6,
+          "secPerEpoch": 91.73,
+          "peakGpuMb": 857.25,
+          "peakRamMb": 4258.1,
+          "bestEpoch": 33,
+          "earlyStopped": true,
+          "wallSeconds": 4877.9,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.7702,
+          "f1": 0.88,
+          "epochs": 30,
+          "trainSeconds": 2763.5,
+          "secPerEpoch": 92.11,
+          "peakGpuMb": 856.21,
+          "peakRamMb": 4140.2,
+          "bestEpoch": 10,
+          "earlyStopped": true,
+          "wallSeconds": 2780.0,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8846,
+          "f1": 0.9555,
+          "epochs": 47,
+          "trainSeconds": 4320.5,
+          "secPerEpoch": 91.93,
+          "peakGpuMb": 857.25,
+          "peakRamMb": 4261.8,
+          "bestEpoch": 27,
+          "earlyStopped": true,
+          "wallSeconds": 4336.7,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9,
+          "f1": 0.7779,
+          "epochs": 45,
+          "trainSeconds": 4179.7,
+          "secPerEpoch": 92.88,
+          "peakGpuMb": 857.65,
+          "peakRamMb": 4265.9,
+          "bestEpoch": 25,
+          "earlyStopped": true,
+          "wallSeconds": 4196.4,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9383,
+          "f1": 0.801,
+          "epochs": 67,
+          "trainSeconds": 6197.1,
+          "secPerEpoch": 92.49,
+          "peakGpuMb": 856.65,
+          "peakRamMb": 4264.5,
+          "bestEpoch": 47,
+          "earlyStopped": true,
+          "wallSeconds": 6213.4,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.7928,
+          "f1": 0.7631,
+          "epochs": 28,
+          "trainSeconds": 2572.2,
+          "secPerEpoch": 91.86,
+          "peakGpuMb": 857.64,
+          "peakRamMb": 4256.8,
+          "bestEpoch": 8,
+          "earlyStopped": true,
+          "wallSeconds": 2588.8,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.9061,
+          "f1": 0.9458,
+          "epochs": 77,
+          "trainSeconds": 7182.8,
+          "secPerEpoch": 93.28,
+          "peakGpuMb": 899.31,
+          "peakRamMb": 4253.2,
+          "bestEpoch": 57,
+          "earlyStopped": true,
+          "wallSeconds": 7201.3,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.908,
+          "f1": 0.9451,
+          "epochs": 27,
+          "trainSeconds": 2521.5,
+          "secPerEpoch": 93.39,
+          "peakGpuMb": 899.3,
+          "peakRamMb": 4266.8,
+          "bestEpoch": 7,
+          "earlyStopped": true,
+          "wallSeconds": 2541.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8303,
+          "f1": 0.9465,
+          "epochs": 46,
+          "trainSeconds": 4267.6,
+          "secPerEpoch": 92.77,
+          "peakGpuMb": 899.3,
+          "peakRamMb": 4276.6,
+          "bestEpoch": 26,
+          "earlyStopped": true,
+          "wallSeconds": 4285.3,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.8812,
+          "f1": 0.9121,
+          "epochs": 56,
+          "trainSeconds": 5256.3,
+          "secPerEpoch": 93.86,
+          "peakGpuMb": 899.86,
+          "peakRamMb": 4262.1,
+          "bestEpoch": 36,
+          "earlyStopped": true,
+          "wallSeconds": 5274.5,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.6827,
+          "f1": 0.7123,
+          "epochs": 27,
+          "trainSeconds": 2562.0,
+          "secPerEpoch": 94.89,
+          "peakGpuMb": 899.76,
+          "peakRamMb": 4273.2,
+          "bestEpoch": 7,
+          "earlyStopped": true,
+          "wallSeconds": 2578.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.817,
+          "f1": 0.7944,
+          "epochs": 26,
+          "trainSeconds": 2440.9,
+          "secPerEpoch": 93.88,
+          "peakGpuMb": 899.09,
+          "peakRamMb": 4272.8,
+          "bestEpoch": 6,
+          "earlyStopped": true,
+          "wallSeconds": 2463.1,
+          "attacksError": null
+        }
+      ]
+    },
+    {
+      "name": "FORTIGATE-INJECTED-v3",
+      "baseline": "h1",
+      "best": {
+        "prAuc": "h2-edge",
+        "f1": "h2-node"
+      },
+      "verdict": {
+        "baseline": "h1",
+        "bestVsBaseline": {
+          "delta": 0.00023333333333334927,
+          "rangesOverlap": true,
+          "wins": 2,
+          "pairs": 3,
+          "p": 0.9937664330730205,
+          "verdict": "within-noise"
+        },
+        "bestVsRunnerUp": {
+          "delta": 0.00023333333333334927,
+          "rangesOverlap": true,
+          "wins": 2,
+          "pairs": 3,
+          "p": 0.9937664330730205,
+          "verdict": "within-noise"
+        },
+        "runnerUp": "h1"
+      },
+      "configs": [
+        {
+          "id": "h1",
+          "numHops": 1,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.10993333333333333,
+              "std": 0.009872351965632782,
+              "min": 0.1035,
+              "max": 0.1213,
+              "values": [
+                0.105,
+                0.1213,
+                0.1035
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.5433666666666667,
+              "std": 0.021055719729644318,
+              "min": 0.5191,
+              "max": 0.5568,
+              "values": [
+                0.5542,
+                0.5568,
+                0.5191
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 97.33333333333333,
+              "std": 4.618802153517006,
+              "min": 92.0,
+              "max": 100.0,
+              "values": [
+                92.0,
+                100.0,
+                100.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 176.4,
+              "std": 9.073588044428726,
+              "min": 166.0,
+              "max": 182.7,
+              "values": [
+                166.0,
+                182.7,
+                180.5
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 1.8099999999999998,
+              "std": 0.01732050807568879,
+              "min": 1.8,
+              "max": 1.83,
+              "values": [
+                1.8,
+                1.83,
+                1.8
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 49.89666666666667,
+              "std": 0.011547005383790217,
+              "min": 49.89,
+              "max": 49.91,
+              "values": [
+                49.91,
+                49.89,
+                49.89
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 1697.7333333333333,
+              "std": 1.123981020005844,
+              "min": 1696.5,
+              "max": 1698.7,
+              "values": [
+                1698.0,
+                1698.7,
+                1696.5
+              ]
+            }
+          },
+          "attacks": {
+            "Beaconing": {
+              "total": 18,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Benign": {
+              "total": 4822,
+              "n": 3,
+              "mean": 0.0011060417530761786,
+              "std": 0.000666642524608942,
+              "min": 0.0006221484861053505,
+              "max": 0.0018664454583160513
+            },
+            "BruteForce": {
+              "total": 30,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "DDoS": {
+              "total": 50,
+              "n": 3,
+              "mean": 0.08,
+              "std": 0.0,
+              "min": 0.08,
+              "max": 0.08
+            },
+            "Exfiltration": {
+              "total": 6,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "PortScan": {
+              "total": 40,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Unverified-Suspicious": {
+              "total": 104,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          },
+          "vsBaseline": null
+        },
+        {
+          "id": "h2-edge",
+          "numHops": 2,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.11016666666666668,
+              "std": 0.045236416008933925,
+              "min": 0.0595,
+              "max": 0.1465,
+              "values": [
+                0.1245,
+                0.0595,
+                0.1465
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.5521666666666666,
+              "std": 0.029224704161604984,
+              "min": 0.529,
+              "max": 0.585,
+              "values": [
+                0.585,
+                0.529,
+                0.5425
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 74.33333333333333,
+              "std": 44.45597072760118,
+              "min": 23.0,
+              "max": 100.0,
+              "values": [
+                100.0,
+                23.0,
+                100.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 135.26666666666668,
+              "std": 80.60113729553282,
+              "min": 42.2,
+              "max": 182.5,
+              "values": [
+                181.1,
+                42.2,
+                182.5
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 1.8233333333333335,
+              "std": 0.011547005383792525,
+              "min": 1.81,
+              "max": 1.83,
+              "values": [
+                1.81,
+                1.83,
+                1.83
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 53.26666666666667,
+              "std": 0.005773502691899211,
+              "min": 53.26,
+              "max": 53.27,
+              "values": [
+                53.27,
+                53.26,
+                53.27
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 1699.3333333333333,
+              "std": 1.9655363983740637,
+              "min": 1698.1,
+              "max": 1701.6,
+              "values": [
+                1698.3,
+                1698.1,
+                1701.6
+              ]
+            }
+          },
+          "attacks": {
+            "Beaconing": {
+              "total": 18,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 4822,
+              "n": 3,
+              "mean": 0.040785289644684086,
+              "std": 0.025623601075899664,
+              "min": 0.011198672749896308,
+              "max": 0.05578598092077976
+            },
+            "BruteForce": {
+              "total": 30,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "DDoS": {
+              "total": 50,
+              "n": 3,
+              "mean": 0.06666666666666667,
+              "std": 0.023094010767585032,
+              "min": 0.04,
+              "max": 0.08
+            },
+            "Exfiltration": {
+              "total": 6,
+              "n": 3,
+              "mean": 1.0,
+              "std": 0.0,
+              "min": 1.0,
+              "max": 1.0
+            },
+            "PortScan": {
+              "total": 40,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Unverified-Suspicious": {
+              "total": 104,
+              "n": 3,
+              "mean": 0.07692307692307693,
+              "std": 0.07259456187760337,
+              "min": 0.009615384615384616,
+              "max": 0.15384615384615385
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": 0.00023333333333334927,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.9937664330730205,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.008799999999999919,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.6959965173007443,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h2-node",
+          "numHops": 2,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.08460000000000001,
+              "std": 0.021375453211569573,
+              "min": 0.0661,
+              "max": 0.108,
+              "values": [
+                0.0797,
+                0.0661,
+                0.108
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.5581666666666667,
+              "std": 0.024341185947552593,
+              "min": 0.5415,
+              "max": 0.5861,
+              "values": [
+                0.5415,
+                0.5861,
+                0.5469
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 68.33333333333333,
+              "std": 40.2781992315115,
+              "min": 23.0,
+              "max": 100.0,
+              "values": [
+                82.0,
+                23.0,
+                100.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 128.86666666666667,
+              "std": 74.87865739537091,
+              "min": 43.8,
+              "max": 184.8,
+              "values": [
+                158.0,
+                43.8,
+                184.8
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 1.8933333333333333,
+              "std": 0.04041451884327372,
+              "min": 1.85,
+              "max": 1.93,
+              "values": [
+                1.93,
+                1.9,
+                1.85
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 53.31333333333333,
+              "std": 0.01154700538379432,
+              "min": 53.3,
+              "max": 53.32,
+              "values": [
+                53.32,
+                53.3,
+                53.32
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 1713.5333333333335,
+              "std": 14.418853398704515,
+              "min": 1697.0,
+              "max": 1723.5,
+              "values": [
+                1697.0,
+                1720.1,
+                1723.5
+              ]
+            }
+          },
+          "attacks": {
+            "Beaconing": {
+              "total": 18,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Benign": {
+              "total": 4822,
+              "n": 3,
+              "mean": 0.09180146550532282,
+              "std": 0.03620855094736246,
+              "min": 0.05744504355039403,
+              "max": 0.1296142679386147
+            },
+            "BruteForce": {
+              "total": 30,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "DDoS": {
+              "total": 50,
+              "n": 3,
+              "mean": 0.38666666666666666,
+              "std": 0.5311622476544556,
+              "min": 0.08,
+              "max": 1.0
+            },
+            "Exfiltration": {
+              "total": 6,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "PortScan": {
+              "total": 40,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Unverified-Suspicious": {
+              "total": 104,
+              "n": 3,
+              "mean": 0.1282051282051282,
+              "std": 0.0923944570858947,
+              "min": 0.028846153846153848,
+              "max": 0.21153846153846154
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.02533333333333332,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.16523852905659717,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.014800000000000035,
+              "rangesOverlap": true,
+              "wins": 2,
+              "pairs": 3,
+              "p": 0.4712149099136441,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-edge",
+          "numHops": 3,
+          "hopMode": "edge",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.0804,
+              "std": 0.04584713731521303,
+              "min": 0.0458,
+              "max": 0.1324,
+              "values": [
+                0.1324,
+                0.063,
+                0.0458
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.5123000000000001,
+              "std": 0.01738993962036671,
+              "min": 0.4928,
+              "max": 0.5262,
+              "values": [
+                0.5262,
+                0.5179,
+                0.4928
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 51.0,
+              "std": 25.865034312755125,
+              "min": 23.0,
+              "max": 74.0,
+              "values": [
+                74.0,
+                56.0,
+                23.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 97.13333333333333,
+              "std": 50.532596740453904,
+              "min": 43.4,
+              "max": 143.7,
+              "values": [
+                143.7,
+                104.3,
+                43.4
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 1.8933333333333333,
+              "std": 0.041633319989322605,
+              "min": 1.86,
+              "max": 1.94,
+              "values": [
+                1.94,
+                1.86,
+                1.88
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 54.48666666666666,
+              "std": 0.01154700538379432,
+              "min": 54.48,
+              "max": 54.5,
+              "values": [
+                54.5,
+                54.48,
+                54.48
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 1697.1000000000001,
+              "std": 1.4525839046333262,
+              "min": 1695.7,
+              "max": 1698.6,
+              "values": [
+                1697.0,
+                1695.7,
+                1698.6
+              ]
+            }
+          },
+          "attacks": {
+            "Beaconing": {
+              "total": 18,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Benign": {
+              "total": 4822,
+              "n": 3,
+              "mean": 0.08799944697912347,
+              "std": 0.07621547025463983,
+              "min": 0.0,
+              "max": 0.13293239319784322
+            },
+            "BruteForce": {
+              "total": 30,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "DDoS": {
+              "total": 50,
+              "n": 3,
+              "mean": 0.36000000000000004,
+              "std": 0.5556977595779922,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Exfiltration": {
+              "total": 6,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "PortScan": {
+              "total": 40,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Unverified-Suspicious": {
+              "total": 104,
+              "n": 3,
+              "mean": 0.1217948717948718,
+              "std": 0.1072162095107547,
+              "min": 0.0,
+              "max": 0.20192307692307693
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.029533333333333328,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.38095177055837387,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": -0.031066666666666576,
+              "rangesOverlap": true,
+              "wins": 0,
+              "pairs": 3,
+              "p": 0.12263690532638204,
+              "verdict": "within-noise"
+            }
+          }
+        },
+        {
+          "id": "h3-node",
+          "numHops": 3,
+          "hopMode": "node",
+          "counts": {
+            "planned": 3,
+            "completed": 3,
+            "failed": 0
+          },
+          "metrics": {
+            "prAuc": {
+              "n": 3,
+              "mean": 0.1025,
+              "std": 0.05005127371006656,
+              "min": 0.0696,
+              "max": 0.1601,
+              "values": [
+                0.0696,
+                0.0778,
+                0.1601
+              ]
+            },
+            "f1": {
+              "n": 3,
+              "mean": 0.5482,
+              "std": 0.05440707674558525,
+              "min": 0.491,
+              "max": 0.5993,
+              "values": [
+                0.491,
+                0.5543,
+                0.5993
+              ]
+            },
+            "epochs": {
+              "n": 3,
+              "mean": 37.0,
+              "std": 24.331050121192877,
+              "min": 21.0,
+              "max": 65.0,
+              "values": [
+                25.0,
+                21.0,
+                65.0
+              ]
+            },
+            "trainSeconds": {
+              "n": 3,
+              "mean": 71.43333333333334,
+              "std": 46.09016525608617,
+              "min": 41.4,
+              "max": 124.5,
+              "values": [
+                48.4,
+                41.4,
+                124.5
+              ]
+            },
+            "secPerEpoch": {
+              "n": 3,
+              "mean": 1.9366666666666665,
+              "std": 0.03055050463303896,
+              "min": 1.91,
+              "max": 1.97,
+              "values": [
+                1.93,
+                1.97,
+                1.91
+              ]
+            },
+            "peakGpuMb": {
+              "n": 3,
+              "mean": 54.580000000000005,
+              "std": 0.062449979983982364,
+              "min": 54.53,
+              "max": 54.65,
+              "values": [
+                54.53,
+                54.56,
+                54.65
+              ]
+            },
+            "peakRamMb": {
+              "n": 3,
+              "mean": 1701.5666666666666,
+              "std": 8.357830659527195,
+              "min": 1695.5,
+              "max": 1711.1,
+              "values": [
+                1698.1,
+                1695.5,
+                1711.1
+              ]
+            }
+          },
+          "attacks": {
+            "Beaconing": {
+              "total": 18,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "Benign": {
+              "total": 4822,
+              "n": 3,
+              "mean": 0.07479607355177657,
+              "std": 0.05912277981232417,
+              "min": 0.03318125259228536,
+              "max": 0.14247200331812526
+            },
+            "BruteForce": {
+              "total": 30,
+              "n": 3,
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "DDoS": {
+              "total": 50,
+              "n": 3,
+              "mean": 0.37333333333333335,
+              "std": 0.5430776494511014,
+              "min": 0.04,
+              "max": 1.0
+            },
+            "Exfiltration": {
+              "total": 6,
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "PortScan": {
+              "total": 40,
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896258,
+              "min": 0.0,
+              "max": 1.0
+            },
+            "Unverified-Suspicious": {
+              "total": 104,
+              "n": 3,
+              "mean": 0.10897435897435898,
+              "std": 0.1391188103475045,
+              "min": 0.019230769230769232,
+              "max": 0.2692307692307692
+            }
+          },
+          "vsBaseline": {
+            "prAuc": {
+              "delta": -0.0074333333333333335,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.8228030353701685,
+              "verdict": "within-noise"
+            },
+            "f1": {
+              "delta": 0.004833333333333356,
+              "rangesOverlap": true,
+              "wins": 1,
+              "pairs": 3,
+              "p": 0.8963303827339486,
+              "verdict": "within-noise"
+            }
+          }
+        }
+      ],
+      "attackOrder": [
+        "Unverified-Suspicious",
+        "DDoS",
+        "PortScan",
+        "BruteForce",
+        "Beaconing",
+        "Exfiltration"
+      ],
+      "runs": [
+        {
+          "config": "h1",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.105,
+          "f1": 0.5542,
+          "epochs": 92,
+          "trainSeconds": 166.0,
+          "secPerEpoch": 1.8,
+          "peakGpuMb": 49.91,
+          "peakRamMb": 1698.0,
+          "bestEpoch": 72,
+          "earlyStopped": true,
+          "wallSeconds": 179.0,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.1213,
+          "f1": 0.5568,
+          "epochs": 100,
+          "trainSeconds": 182.7,
+          "secPerEpoch": 1.83,
+          "peakGpuMb": 49.89,
+          "peakRamMb": 1698.7,
+          "bestEpoch": 81,
+          "earlyStopped": false,
+          "wallSeconds": 195.5,
+          "attacksError": null
+        },
+        {
+          "config": "h1",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.1035,
+          "f1": 0.5191,
+          "epochs": 100,
+          "trainSeconds": 180.5,
+          "secPerEpoch": 1.8,
+          "peakGpuMb": 49.89,
+          "peakRamMb": 1696.5,
+          "bestEpoch": 81,
+          "earlyStopped": false,
+          "wallSeconds": 193.1,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.1245,
+          "f1": 0.585,
+          "epochs": 100,
+          "trainSeconds": 181.1,
+          "secPerEpoch": 1.81,
+          "peakGpuMb": 53.27,
+          "peakRamMb": 1698.3,
+          "bestEpoch": 92,
+          "earlyStopped": false,
+          "wallSeconds": 194.1,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.0595,
+          "f1": 0.529,
+          "epochs": 23,
+          "trainSeconds": 42.2,
+          "secPerEpoch": 1.83,
+          "peakGpuMb": 53.26,
+          "peakRamMb": 1698.1,
+          "bestEpoch": 3,
+          "earlyStopped": true,
+          "wallSeconds": 54.7,
+          "attacksError": null
+        },
+        {
+          "config": "h2-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.1465,
+          "f1": 0.5425,
+          "epochs": 100,
+          "trainSeconds": 182.5,
+          "secPerEpoch": 1.83,
+          "peakGpuMb": 53.27,
+          "peakRamMb": 1701.6,
+          "bestEpoch": 95,
+          "earlyStopped": false,
+          "wallSeconds": 195.0,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.0797,
+          "f1": 0.5415,
+          "epochs": 82,
+          "trainSeconds": 158.0,
+          "secPerEpoch": 1.93,
+          "peakGpuMb": 53.32,
+          "peakRamMb": 1697.0,
+          "bestEpoch": 62,
+          "earlyStopped": true,
+          "wallSeconds": 170.9,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.0661,
+          "f1": 0.5861,
+          "epochs": 23,
+          "trainSeconds": 43.8,
+          "secPerEpoch": 1.9,
+          "peakGpuMb": 53.3,
+          "peakRamMb": 1720.1,
+          "bestEpoch": 3,
+          "earlyStopped": true,
+          "wallSeconds": 56.6,
+          "attacksError": null
+        },
+        {
+          "config": "h2-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.108,
+          "f1": 0.5469,
+          "epochs": 100,
+          "trainSeconds": 184.8,
+          "secPerEpoch": 1.85,
+          "peakGpuMb": 53.32,
+          "peakRamMb": 1723.5,
+          "bestEpoch": 99,
+          "earlyStopped": false,
+          "wallSeconds": 198.1,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.1324,
+          "f1": 0.5262,
+          "epochs": 74,
+          "trainSeconds": 143.7,
+          "secPerEpoch": 1.94,
+          "peakGpuMb": 54.5,
+          "peakRamMb": 1697.0,
+          "bestEpoch": 54,
+          "earlyStopped": true,
+          "wallSeconds": 156.8,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.063,
+          "f1": 0.5179,
+          "epochs": 56,
+          "trainSeconds": 104.3,
+          "secPerEpoch": 1.86,
+          "peakGpuMb": 54.48,
+          "peakRamMb": 1695.7,
+          "bestEpoch": 36,
+          "earlyStopped": true,
+          "wallSeconds": 117.2,
+          "attacksError": null
+        },
+        {
+          "config": "h3-edge",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.0458,
+          "f1": 0.4928,
+          "epochs": 23,
+          "trainSeconds": 43.4,
+          "secPerEpoch": 1.88,
+          "peakGpuMb": 54.48,
+          "peakRamMb": 1698.6,
+          "bestEpoch": 3,
+          "earlyStopped": true,
+          "wallSeconds": 56.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 24,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.0696,
+          "f1": 0.491,
+          "epochs": 25,
+          "trainSeconds": 48.4,
+          "secPerEpoch": 1.93,
+          "peakGpuMb": 54.53,
+          "peakRamMb": 1698.1,
+          "bestEpoch": 5,
+          "earlyStopped": true,
+          "wallSeconds": 61.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 25,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.0778,
+          "f1": 0.5543,
+          "epochs": 21,
+          "trainSeconds": 41.4,
+          "secPerEpoch": 1.97,
+          "peakGpuMb": 54.56,
+          "peakRamMb": 1695.5,
+          "bestEpoch": 1,
+          "earlyStopped": true,
+          "wallSeconds": 54.6,
+          "attacksError": null
+        },
+        {
+          "config": "h3-node",
+          "seed": 26,
+          "status": "completed",
+          "failureKind": null,
+          "error": null,
+          "prAuc": 0.1601,
+          "f1": 0.5993,
+          "epochs": 65,
+          "trainSeconds": 124.5,
+          "secPerEpoch": 1.91,
+          "peakGpuMb": 54.65,
+          "peakRamMb": 1711.1,
+          "bestEpoch": 45,
+          "earlyStopped": true,
+          "wallSeconds": 137.5,
+          "attacksError": null
+        }
+      ]
+    }
+  ]
+}

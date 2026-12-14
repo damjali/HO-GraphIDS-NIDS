@@ -22,6 +22,10 @@ export const DATA_DIR =
   process.env.GRAPHIDS_DATA_DIR ?? path.join(process.cwd(), "data");
 
 export const RUNS_DIR = path.join(process.cwd(), "runs");
+
+// Where backend/benchmark/run_benchmark.py writes status.json and summary.json.
+export const BENCHMARK_DIR =
+  process.env.GRAPHIDS_BENCHMARK_DIR ?? path.join(process.cwd(), "benchmark");
 export const BACKEND_DIR = path.join(process.cwd(), "backend");
 
 export type DatasetInfo = {

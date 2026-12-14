@@ -1,0 +1,147 @@
+Warning: Cached data was created with seed=24, but current seed=25
+Run with --reload_dataset to recreate data with the new seed
+Number of features: 49
+Starting training...
+Epochs:   0%|          | 0/100 [00:00<?, ?it/s]Epochs:   0%|          | 0/100 [01:35<?, ?it/s, train_loss=0.236, val_loss=0.0136, val_pr_auc=0.395]
+EPOCH: 1/100|0.23627|0.0135956|0.394528
+Epochs:   1%|          | 1/100 [01:35<2:36:52, 95.07s/it, train_loss=0.236, val_loss=0.0136, val_pr_auc=0.395]Epochs:   1%|          | 1/100 [03:08<2:36:52, 95.07s/it, train_loss=0.0621, val_loss=0.00384, val_pr_auc=0.458]
+EPOCH: 2/100|0.0620677|0.00384443|0.45795
+Epochs:   2%|▏         | 2/100 [03:08<2:33:38, 94.07s/it, train_loss=0.0621, val_loss=0.00384, val_pr_auc=0.458]Epochs:   2%|▏         | 2/100 [04:41<2:33:38, 94.07s/it, train_loss=0.0329, val_loss=0.00252, val_pr_auc=0.495]
+EPOCH: 3/100|0.0329198|0.00251543|0.494778
+Epochs:   3%|▎         | 3/100 [04:41<2:31:00, 93.40s/it, train_loss=0.0329, val_loss=0.00252, val_pr_auc=0.495]Epochs:   3%|▎         | 3/100 [06:13<2:31:00, 93.40s/it, train_loss=0.0199, val_loss=0.00179, val_pr_auc=0.533]
+EPOCH: 4/100|0.0199275|0.00178646|0.53271
+Epochs:   4%|▍         | 4/100 [06:13<2:28:54, 93.07s/it, train_loss=0.0199, val_loss=0.00179, val_pr_auc=0.533]Epochs:   4%|▍         | 4/100 [07:46<2:28:54, 93.07s/it, train_loss=0.0132, val_loss=0.00146, val_pr_auc=0.575]
+EPOCH: 5/100|0.0132093|0.00145753|0.574763
+Epochs:   5%|▌         | 5/100 [07:46<2:27:25, 93.11s/it, train_loss=0.0132, val_loss=0.00146, val_pr_auc=0.575]Epochs:   5%|▌         | 5/100 [09:18<2:27:25, 93.11s/it, train_loss=0.00907, val_loss=0.00123, val_pr_auc=0.597]
+EPOCH: 6/100|0.009072|0.00122704|0.59689
+Epochs:   6%|▌         | 6/100 [09:18<2:25:21, 92.78s/it, train_loss=0.00907, val_loss=0.00123, val_pr_auc=0.597]Epochs:   6%|▌         | 6/100 [10:51<2:25:21, 92.78s/it, train_loss=0.00617, val_loss=0.00114, val_pr_auc=0.61] 
+EPOCH: 7/100|0.00616836|0.00114021|0.610187
+Epochs:   7%|▋         | 7/100 [10:51<2:23:32, 92.60s/it, train_loss=0.00617, val_loss=0.00114, val_pr_auc=0.61]Epochs:   7%|▋         | 7/100 [12:23<2:23:32, 92.60s/it, train_loss=0.00394, val_loss=0.000922, val_pr_auc=0.721]
+EPOCH: 8/100|0.00394094|0.000921961|0.721
+Epochs:   8%|▊         | 8/100 [12:23<2:21:59, 92.60s/it, train_loss=0.00394, val_loss=0.000922, val_pr_auc=0.721]Epochs:   8%|▊         | 8/100 [13:56<2:21:59, 92.60s/it, train_loss=0.00236, val_loss=0.000878, val_pr_auc=0.791]
+EPOCH: 9/100|0.00235549|0.000877965|0.790752
+Epochs:   9%|▉         | 9/100 [13:56<2:20:23, 92.57s/it, train_loss=0.00236, val_loss=0.000878, val_pr_auc=0.791]Epochs:   9%|▉         | 9/100 [15:28<2:20:23, 92.57s/it, train_loss=0.00143, val_loss=0.000799, val_pr_auc=0.833]
+EPOCH: 10/100|0.00143267|0.000798558|0.833479
+Epochs:  10%|█         | 10/100 [15:28<2:18:50, 92.56s/it, train_loss=0.00143, val_loss=0.000799, val_pr_auc=0.833]Epochs:  10%|█         | 10/100 [17:00<2:18:50, 92.56s/it, train_loss=0.000952, val_loss=0.000756, val_pr_auc=0.864]
+EPOCH: 11/100|0.000951683|0.000755826|0.864472
+Epochs:  11%|█         | 11/100 [17:00<2:17:05, 92.42s/it, train_loss=0.000952, val_loss=0.000756, val_pr_auc=0.864]Epochs:  11%|█         | 11/100 [18:32<2:17:05, 92.42s/it, train_loss=0.000669, val_loss=0.000715, val_pr_auc=0.887]
+EPOCH: 12/100|0.000668977|0.000714877|0.887113
+Epochs:  12%|█▏        | 12/100 [18:32<2:15:23, 92.31s/it, train_loss=0.000669, val_loss=0.000715, val_pr_auc=0.887]Epochs:  12%|█▏        | 12/100 [20:05<2:15:23, 92.31s/it, train_loss=0.000482, val_loss=0.000672, val_pr_auc=0.905]
+EPOCH: 13/100|0.00048204|0.000672453|0.904589
+Epochs:  13%|█▎        | 13/100 [20:05<2:13:51, 92.31s/it, train_loss=0.000482, val_loss=0.000672, val_pr_auc=0.905]Epochs:  13%|█▎        | 13/100 [21:37<2:13:51, 92.31s/it, train_loss=0.000368, val_loss=0.000641, val_pr_auc=0.909]
+EPOCH: 14/100|0.000367958|0.000640574|0.909038
+Epochs:  14%|█▍        | 14/100 [21:37<2:12:16, 92.29s/it, train_loss=0.000368, val_loss=0.000641, val_pr_auc=0.909]Epochs:  14%|█▍        | 14/100 [23:10<2:12:16, 92.29s/it, train_loss=0.000294, val_loss=0.000585, val_pr_auc=0.913]
+EPOCH: 15/100|0.000293611|0.000585402|0.912763
+Epochs:  15%|█▌        | 15/100 [23:10<2:10:55, 92.42s/it, train_loss=0.000294, val_loss=0.000585, val_pr_auc=0.913]Epochs:  15%|█▌        | 15/100 [24:42<2:10:55, 92.42s/it, train_loss=0.000239, val_loss=0.000525, val_pr_auc=0.916]
+EPOCH: 16/100|0.000238916|0.000525473|0.916288
+Epochs:  16%|█▌        | 16/100 [24:42<2:09:10, 92.27s/it, train_loss=0.000239, val_loss=0.000525, val_pr_auc=0.916]Epochs:  16%|█▌        | 16/100 [26:14<2:09:10, 92.27s/it, train_loss=0.000198, val_loss=0.000469, val_pr_auc=0.921]
+EPOCH: 17/100|0.000197707|0.000469137|0.921452
+Epochs:  17%|█▋        | 17/100 [26:14<2:07:35, 92.24s/it, train_loss=0.000198, val_loss=0.000469, val_pr_auc=0.921]Epochs:  17%|█▋        | 17/100 [27:46<2:07:35, 92.24s/it, train_loss=0.000167, val_loss=0.000423, val_pr_auc=0.922]
+EPOCH: 18/100|0.000166502|0.000422719|0.922331
+Epochs:  18%|█▊        | 18/100 [27:46<2:06:04, 92.26s/it, train_loss=0.000167, val_loss=0.000423, val_pr_auc=0.922]Epochs:  18%|█▊        | 18/100 [29:18<2:06:04, 92.26s/it, train_loss=0.00014, val_loss=0.000384, val_pr_auc=0.925] 
+EPOCH: 19/100|0.000139764|0.000383919|0.924501
+Epochs:  19%|█▉        | 19/100 [29:18<2:04:35, 92.29s/it, train_loss=0.00014, val_loss=0.000384, val_pr_auc=0.925]Epochs:  19%|█▉        | 19/100 [30:51<2:04:35, 92.29s/it, train_loss=0.000116, val_loss=0.000349, val_pr_auc=0.926]
+EPOCH: 20/100|0.000116343|0.000348546|0.925553
+Epochs:  20%|██        | 20/100 [30:51<2:03:08, 92.36s/it, train_loss=0.000116, val_loss=0.000349, val_pr_auc=0.926]Epochs:  20%|██        | 20/100 [32:23<2:03:08, 92.36s/it, train_loss=0.0001, val_loss=0.000314, val_pr_auc=0.926]  
+EPOCH: 21/100|0.000100233|0.000314124|0.926496
+Epochs:  21%|██        | 21/100 [32:23<2:01:35, 92.35s/it, train_loss=0.0001, val_loss=0.000314, val_pr_auc=0.926]Epochs:  21%|██        | 21/100 [33:56<2:01:35, 92.35s/it, train_loss=8.77e-5, val_loss=0.000274, val_pr_auc=0.927]
+EPOCH: 22/100|8.77067e-05|0.000273709|0.927254
+Epochs:  22%|██▏       | 22/100 [33:56<2:00:04, 92.37s/it, train_loss=8.77e-5, val_loss=0.000274, val_pr_auc=0.927]Epochs:  22%|██▏       | 22/100 [35:28<2:00:04, 92.37s/it, train_loss=7.68e-5, val_loss=0.000246, val_pr_auc=0.928]
+EPOCH: 23/100|7.68202e-05|0.00024574|0.928359
+Epochs:  23%|██▎       | 23/100 [35:28<1:58:32, 92.37s/it, train_loss=7.68e-5, val_loss=0.000246, val_pr_auc=0.928]Epochs:  23%|██▎       | 23/100 [37:01<1:58:32, 92.37s/it, train_loss=6.78e-5, val_loss=0.000225, val_pr_auc=0.929]
+EPOCH: 24/100|6.78333e-05|0.000224773|0.929333
+Epochs:  24%|██▍       | 24/100 [37:01<1:57:05, 92.44s/it, train_loss=6.78e-5, val_loss=0.000225, val_pr_auc=0.929]Epochs:  24%|██▍       | 24/100 [38:33<1:57:05, 92.44s/it, train_loss=6.03e-5, val_loss=0.000207, val_pr_auc=0.929]
+EPOCH: 25/100|6.0296e-05|0.000206579|0.928607
+Epochs:  25%|██▌       | 25/100 [38:33<1:55:21, 92.28s/it, train_loss=6.03e-5, val_loss=0.000207, val_pr_auc=0.929]Epochs:  25%|██▌       | 25/100 [40:05<1:55:21, 92.28s/it, train_loss=5.39e-5, val_loss=0.000184, val_pr_auc=0.93] 
+EPOCH: 26/100|5.38876e-05|0.000184064|0.930386
+Epochs:  26%|██▌       | 26/100 [40:05<1:53:43, 92.21s/it, train_loss=5.39e-5, val_loss=0.000184, val_pr_auc=0.93]Epochs:  26%|██▌       | 26/100 [41:37<1:53:43, 92.21s/it, train_loss=4.89e-5, val_loss=0.000166, val_pr_auc=0.93]
+EPOCH: 27/100|4.89295e-05|0.000166047|0.929937
+Epochs:  27%|██▋       | 27/100 [41:37<1:52:10, 92.20s/it, train_loss=4.89e-5, val_loss=0.000166, val_pr_auc=0.93]Epochs:  27%|██▋       | 27/100 [43:09<1:52:10, 92.20s/it, train_loss=4.4e-5, val_loss=0.00015, val_pr_auc=0.93]  
+EPOCH: 28/100|4.40404e-05|0.000150296|0.929983
+Epochs:  28%|██▊       | 28/100 [43:09<1:50:44, 92.29s/it, train_loss=4.4e-5, val_loss=0.00015, val_pr_auc=0.93]Epochs:  28%|██▊       | 28/100 [44:42<1:50:44, 92.29s/it, train_loss=4.03e-5, val_loss=0.000139, val_pr_auc=0.929]
+EPOCH: 29/100|4.0286e-05|0.000138806|0.928532
+Epochs:  29%|██▉       | 29/100 [44:42<1:49:13, 92.30s/it, train_loss=4.03e-5, val_loss=0.000139, val_pr_auc=0.929]Epochs:  29%|██▉       | 29/100 [46:15<1:49:13, 92.30s/it, train_loss=3.64e-5, val_loss=0.000122, val_pr_auc=0.928]
+EPOCH: 30/100|3.64427e-05|0.000122305|0.928438
+Epochs:  30%|███       | 30/100 [46:15<1:48:07, 92.68s/it, train_loss=3.64e-5, val_loss=0.000122, val_pr_auc=0.928]Epochs:  30%|███       | 30/100 [47:48<1:48:07, 92.68s/it, train_loss=3.37e-5, val_loss=0.00011, val_pr_auc=0.929] 
+EPOCH: 31/100|3.37439e-05|0.000110491|0.929052
+Epochs:  31%|███       | 31/100 [47:48<1:46:26, 92.55s/it, train_loss=3.37e-5, val_loss=0.00011, val_pr_auc=0.929]Epochs:  31%|███       | 31/100 [49:19<1:46:26, 92.55s/it, train_loss=3.09e-5, val_loss=0.000104, val_pr_auc=0.927]
+EPOCH: 32/100|3.08529e-05|0.000103794|0.927478
+Epochs:  32%|███▏      | 32/100 [49:19<1:44:36, 92.31s/it, train_loss=3.09e-5, val_loss=0.000104, val_pr_auc=0.927]Epochs:  32%|███▏      | 32/100 [50:52<1:44:36, 92.31s/it, train_loss=2.87e-5, val_loss=9.23e-5, val_pr_auc=0.927] 
+EPOCH: 33/100|2.87296e-05|9.22773e-05|0.926891
+Epochs:  33%|███▎      | 33/100 [50:52<1:43:07, 92.35s/it, train_loss=2.87e-5, val_loss=9.23e-5, val_pr_auc=0.927]Epochs:  33%|███▎      | 33/100 [52:27<1:43:07, 92.35s/it, train_loss=2.68e-5, val_loss=8.49e-5, val_pr_auc=0.923]
+EPOCH: 34/100|2.68011e-05|8.48826e-05|0.923163
+Epochs:  34%|███▍      | 34/100 [52:27<1:42:34, 93.25s/it, train_loss=2.68e-5, val_loss=8.49e-5, val_pr_auc=0.923]Epochs:  34%|███▍      | 34/100 [54:00<1:42:34, 93.25s/it, train_loss=2.48e-5, val_loss=7.62e-5, val_pr_auc=0.93] 
+EPOCH: 35/100|2.4765e-05|7.62307e-05|0.929669
+Epochs:  35%|███▌      | 35/100 [54:00<1:40:47, 93.04s/it, train_loss=2.48e-5, val_loss=7.62e-5, val_pr_auc=0.93]Epochs:  35%|███▌      | 35/100 [55:32<1:40:47, 93.04s/it, train_loss=2.3e-5, val_loss=7.07e-5, val_pr_auc=0.924]
+EPOCH: 36/100|2.3034e-05|7.06951e-05|0.923606
+Epochs:  36%|███▌      | 36/100 [55:32<1:39:02, 92.85s/it, train_loss=2.3e-5, val_loss=7.07e-5, val_pr_auc=0.924]Epochs:  36%|███▌      | 36/100 [57:05<1:39:02, 92.85s/it, train_loss=2.15e-5, val_loss=6.23e-5, val_pr_auc=0.929]
+EPOCH: 37/100|2.15023e-05|6.23484e-05|0.929095
+Epochs:  37%|███▋      | 37/100 [57:05<1:37:25, 92.78s/it, train_loss=2.15e-5, val_loss=6.23e-5, val_pr_auc=0.929]Epochs:  37%|███▋      | 37/100 [58:37<1:37:25, 92.78s/it, train_loss=2.01e-5, val_loss=5.69e-5, val_pr_auc=0.929]
+EPOCH: 38/100|2.00569e-05|5.69023e-05|0.92938
+Epochs:  38%|███▊      | 38/100 [58:37<1:35:47, 92.71s/it, train_loss=2.01e-5, val_loss=5.69e-5, val_pr_auc=0.929]Epochs:  38%|███▊      | 38/100 [1:00:10<1:35:47, 92.71s/it, train_loss=1.86e-5, val_loss=5.02e-5, val_pr_auc=0.931]
+EPOCH: 39/100|1.86455e-05|5.01767e-05|0.930756
+Epochs:  39%|███▉      | 39/100 [1:00:10<1:34:16, 92.72s/it, train_loss=1.86e-5, val_loss=5.02e-5, val_pr_auc=0.931]Epochs:  39%|███▉      | 39/100 [1:01:42<1:34:16, 92.72s/it, train_loss=1.76e-5, val_loss=4.52e-5, val_pr_auc=0.93] 
+EPOCH: 40/100|1.75998e-05|4.52344e-05|0.929903
+Epochs:  40%|████      | 40/100 [1:01:42<1:32:26, 92.44s/it, train_loss=1.76e-5, val_loss=4.52e-5, val_pr_auc=0.93]Epochs:  40%|████      | 40/100 [1:03:15<1:32:26, 92.44s/it, train_loss=1.65e-5, val_loss=4.27e-5, val_pr_auc=0.933]
+EPOCH: 41/100|1.64634e-05|4.2722e-05|0.933428
+Epochs:  41%|████      | 41/100 [1:03:15<1:31:00, 92.55s/it, train_loss=1.65e-5, val_loss=4.27e-5, val_pr_auc=0.933]Epochs:  41%|████      | 41/100 [1:04:47<1:31:00, 92.55s/it, train_loss=1.56e-5, val_loss=3.92e-5, val_pr_auc=0.932]
+EPOCH: 42/100|1.56235e-05|3.91639e-05|0.931865
+Epochs:  42%|████▏     | 42/100 [1:04:47<1:29:24, 92.49s/it, train_loss=1.56e-5, val_loss=3.92e-5, val_pr_auc=0.932]Epochs:  42%|████▏     | 42/100 [1:06:19<1:29:24, 92.49s/it, train_loss=1.45e-5, val_loss=3.59e-5, val_pr_auc=0.932]
+EPOCH: 43/100|1.45229e-05|3.58858e-05|0.931807
+Epochs:  43%|████▎     | 43/100 [1:06:19<1:27:47, 92.42s/it, train_loss=1.45e-5, val_loss=3.59e-5, val_pr_auc=0.932]Epochs:  43%|████▎     | 43/100 [1:07:52<1:27:47, 92.42s/it, train_loss=1.35e-5, val_loss=3.39e-5, val_pr_auc=0.934]
+EPOCH: 44/100|1.35345e-05|3.38672e-05|0.933668
+Epochs:  44%|████▍     | 44/100 [1:07:52<1:26:19, 92.48s/it, train_loss=1.35e-5, val_loss=3.39e-5, val_pr_auc=0.934]Epochs:  44%|████▍     | 44/100 [1:09:24<1:26:19, 92.48s/it, train_loss=1.29e-5, val_loss=3.06e-5, val_pr_auc=0.932]
+EPOCH: 45/100|1.28631e-05|3.05999e-05|0.931657
+Epochs:  45%|████▌     | 45/100 [1:09:24<1:24:42, 92.40s/it, train_loss=1.29e-5, val_loss=3.06e-5, val_pr_auc=0.932]Epochs:  45%|████▌     | 45/100 [1:10:56<1:24:42, 92.40s/it, train_loss=1.22e-5, val_loss=2.74e-5, val_pr_auc=0.932]
+EPOCH: 46/100|1.22335e-05|2.73929e-05|0.93168
+Epochs:  46%|████▌     | 46/100 [1:10:56<1:23:01, 92.25s/it, train_loss=1.22e-5, val_loss=2.74e-5, val_pr_auc=0.932]Epochs:  46%|████▌     | 46/100 [1:12:29<1:23:01, 92.25s/it, train_loss=1.15e-5, val_loss=2.57e-5, val_pr_auc=0.936]
+EPOCH: 47/100|1.14727e-05|2.56965e-05|0.935965
+Epochs:  47%|████▋     | 47/100 [1:12:29<1:21:37, 92.41s/it, train_loss=1.15e-5, val_loss=2.57e-5, val_pr_auc=0.936]Epochs:  47%|████▋     | 47/100 [1:14:01<1:21:37, 92.41s/it, train_loss=1.08e-5, val_loss=2.38e-5, val_pr_auc=0.935]
+EPOCH: 48/100|1.08288e-05|2.37705e-05|0.934738
+Epochs:  48%|████▊     | 48/100 [1:14:01<1:20:08, 92.47s/it, train_loss=1.08e-5, val_loss=2.38e-5, val_pr_auc=0.935]Epochs:  48%|████▊     | 48/100 [1:15:34<1:20:08, 92.47s/it, train_loss=1.02e-5, val_loss=2.27e-5, val_pr_auc=0.929]
+EPOCH: 49/100|1.02491e-05|2.26519e-05|0.928661
+Epochs:  49%|████▉     | 49/100 [1:15:34<1:18:38, 92.52s/it, train_loss=1.02e-5, val_loss=2.27e-5, val_pr_auc=0.929]Epochs:  49%|████▉     | 49/100 [1:17:06<1:18:38, 92.52s/it, train_loss=9.7e-6, val_loss=2.15e-5, val_pr_auc=0.93]  
+EPOCH: 50/100|9.69663e-06|2.14768e-05|0.930468
+Epochs:  50%|█████     | 50/100 [1:17:06<1:17:02, 92.45s/it, train_loss=9.7e-6, val_loss=2.15e-5, val_pr_auc=0.93]Epochs:  50%|█████     | 50/100 [1:18:38<1:17:02, 92.45s/it, train_loss=9.13e-6, val_loss=1.89e-5, val_pr_auc=0.933]
+EPOCH: 51/100|9.13493e-06|1.8908e-05|0.932673
+Epochs:  51%|█████     | 51/100 [1:18:38<1:15:27, 92.40s/it, train_loss=9.13e-6, val_loss=1.89e-5, val_pr_auc=0.933]Epochs:  51%|█████     | 51/100 [1:20:11<1:15:27, 92.40s/it, train_loss=8.61e-6, val_loss=1.73e-5, val_pr_auc=0.924]
+EPOCH: 52/100|8.60688e-06|1.72647e-05|0.923959
+Epochs:  52%|█████▏    | 52/100 [1:20:11<1:13:52, 92.34s/it, train_loss=8.61e-6, val_loss=1.73e-5, val_pr_auc=0.924]Epochs:  52%|█████▏    | 52/100 [1:21:43<1:13:52, 92.34s/it, train_loss=8.21e-6, val_loss=1.69e-5, val_pr_auc=0.934]
+EPOCH: 53/100|8.20936e-06|1.69303e-05|0.93443
+Epochs:  53%|█████▎    | 53/100 [1:21:43<1:12:21, 92.37s/it, train_loss=8.21e-6, val_loss=1.69e-5, val_pr_auc=0.934]Epochs:  53%|█████▎    | 53/100 [1:23:15<1:12:21, 92.37s/it, train_loss=7.81e-6, val_loss=1.51e-5, val_pr_auc=0.931]
+EPOCH: 54/100|7.81133e-06|1.50604e-05|0.931002
+Epochs:  54%|█████▍    | 54/100 [1:23:15<1:10:46, 92.31s/it, train_loss=7.81e-6, val_loss=1.51e-5, val_pr_auc=0.931]Epochs:  54%|█████▍    | 54/100 [1:24:48<1:10:46, 92.31s/it, train_loss=7.29e-6, val_loss=1.43e-5, val_pr_auc=0.929]
+EPOCH: 55/100|7.29384e-06|1.43307e-05|0.929116
+Epochs:  55%|█████▌    | 55/100 [1:24:48<1:09:16, 92.36s/it, train_loss=7.29e-6, val_loss=1.43e-5, val_pr_auc=0.929]Epochs:  55%|█████▌    | 55/100 [1:26:20<1:09:16, 92.36s/it, train_loss=6.9e-6, val_loss=1.39e-5, val_pr_auc=0.929] 
+EPOCH: 56/100|6.90068e-06|1.38753e-05|0.929483
+Epochs:  56%|█████▌    | 56/100 [1:26:20<1:07:40, 92.28s/it, train_loss=6.9e-6, val_loss=1.39e-5, val_pr_auc=0.929]Epochs:  56%|█████▌    | 56/100 [1:27:52<1:07:40, 92.28s/it, train_loss=6.41e-6, val_loss=1.3e-5, val_pr_auc=0.931]
+EPOCH: 57/100|6.40964e-06|1.30189e-05|0.931086
+Epochs:  57%|█████▋    | 57/100 [1:27:52<1:06:11, 92.36s/it, train_loss=6.41e-6, val_loss=1.3e-5, val_pr_auc=0.931]Epochs:  57%|█████▋    | 57/100 [1:29:25<1:06:11, 92.36s/it, train_loss=6.27e-6, val_loss=1.27e-5, val_pr_auc=0.934]
+EPOCH: 58/100|6.27284e-06|1.27228e-05|0.93434
+Epochs:  58%|█████▊    | 58/100 [1:29:25<1:04:39, 92.36s/it, train_loss=6.27e-6, val_loss=1.27e-5, val_pr_auc=0.934]Epochs:  58%|█████▊    | 58/100 [1:30:57<1:04:39, 92.36s/it, train_loss=5.99e-6, val_loss=1.04e-5, val_pr_auc=0.926]
+EPOCH: 59/100|5.98871e-06|1.04269e-05|0.92626
+Epochs:  59%|█████▉    | 59/100 [1:30:57<1:03:05, 92.33s/it, train_loss=5.99e-6, val_loss=1.04e-5, val_pr_auc=0.926]Epochs:  59%|█████▉    | 59/100 [1:32:29<1:03:05, 92.33s/it, train_loss=5.62e-6, val_loss=9.88e-6, val_pr_auc=0.927]
+EPOCH: 60/100|5.6185e-06|9.87595e-06|0.927378
+Epochs:  60%|██████    | 60/100 [1:32:29<1:01:32, 92.31s/it, train_loss=5.62e-6, val_loss=9.88e-6, val_pr_auc=0.927]Epochs:  60%|██████    | 60/100 [1:34:02<1:01:32, 92.31s/it, train_loss=5.24e-6, val_loss=9.38e-6, val_pr_auc=0.926]
+EPOCH: 61/100|5.23794e-06|9.37836e-06|0.926241
+Epochs:  61%|██████    | 61/100 [1:34:02<1:00:05, 92.44s/it, train_loss=5.24e-6, val_loss=9.38e-6, val_pr_auc=0.926]Epochs:  61%|██████    | 61/100 [1:35:34<1:00:05, 92.44s/it, train_loss=4.99e-6, val_loss=9.33e-6, val_pr_auc=0.931]
+EPOCH: 62/100|4.98897e-06|9.33157e-06|0.930549
+Epochs:  62%|██████▏   | 62/100 [1:35:34<58:30, 92.38s/it, train_loss=4.99e-6, val_loss=9.33e-6, val_pr_auc=0.931]  Epochs:  62%|██████▏   | 62/100 [1:37:07<58:30, 92.38s/it, train_loss=4.66e-6, val_loss=8.47e-6, val_pr_auc=0.919]
+EPOCH: 63/100|4.65833e-06|8.46691e-06|0.918968
+Epochs:  63%|██████▎   | 63/100 [1:37:07<56:58, 92.40s/it, train_loss=4.66e-6, val_loss=8.47e-6, val_pr_auc=0.919]Epochs:  63%|██████▎   | 63/100 [1:38:39<56:58, 92.40s/it, train_loss=4.49e-6, val_loss=8.1e-6, val_pr_auc=0.924] 
+EPOCH: 64/100|4.49346e-06|8.10452e-06|0.92381
+Epochs:  64%|██████▍   | 64/100 [1:38:39<55:28, 92.47s/it, train_loss=4.49e-6, val_loss=8.1e-6, val_pr_auc=0.924]Epochs:  64%|██████▍   | 64/100 [1:40:12<55:28, 92.47s/it, train_loss=4.21e-6, val_loss=8.06e-6, val_pr_auc=0.933]
+EPOCH: 65/100|4.214e-06|8.0635e-06|0.933331
+Epochs:  65%|██████▌   | 65/100 [1:40:12<53:57, 92.50s/it, train_loss=4.21e-6, val_loss=8.06e-6, val_pr_auc=0.933]Epochs:  65%|██████▌   | 65/100 [1:41:44<53:57, 92.50s/it, train_loss=4.08e-6, val_loss=7.06e-6, val_pr_auc=0.928]
+EPOCH: 66/100|4.08178e-06|7.05722e-06|0.927585
+Epochs:  66%|██████▌   | 66/100 [1:41:44<52:18, 92.31s/it, train_loss=4.08e-6, val_loss=7.06e-6, val_pr_auc=0.928]Epochs:  66%|██████▌   | 66/100 [1:43:17<52:18, 92.31s/it, train_loss=3.79e-6, val_loss=7.43e-6, val_pr_auc=0.932]
+EPOCH: 67/100|3.79112e-06|7.43189e-06|0.931595
+Early stopping!
+Epochs:  66%|██████▌   | 66/100 [1:43:17<53:12, 93.89s/it, train_loss=3.79e-6, val_loss=7.43e-6, val_pr_auc=0.932]
+Evaluating on test set...
+Detected Benign: 375695
+Detected Malicious: 26616
+Test macro F1-score: 0.8010
+Test PR-AUC/AP: 0.9383
+Test prediction time: 2.5734 seconds
+Peak GPU memory usage: 856.65 MB

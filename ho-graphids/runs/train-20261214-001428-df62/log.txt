@@ -1,0 +1,20 @@
+Processing dataset UPLOAD-fortigate-graphids-4979-v3...
+Done!
+Number of features: 19
+Starting training...
+Epochs:   0%|          | 0/100 [00:00<?, ?it/s]Epochs:   0%|          | 0/100 [00:01<?, ?it/s]
+Traceback (most recent call last):
+  File "C:\Users\Adam Razali\Desktop\HO-GraphIDS-NIDS\ho-graphids\backend\graphids\main.py", line 337, in <module>
+    main(run)
+  File "C:\Users\Adam Razali\Desktop\HO-GraphIDS-NIDS\ho-graphids\backend\graphids\main.py", line 253, in main
+    model, threshold = train(
+                       ^^^^^^
+  File "C:\Users\Adam Razali\Desktop\HO-GraphIDS-NIDS\ho-graphids\backend\graphids\utils\trainers.py", line 73, in train
+    val_loss, val_errors, val_labels = validate(
+                                       ^^^^^^^^^
+  File "C:\Users\Adam Razali\Desktop\HO-GraphIDS-NIDS\ho-graphids\backend\graphids\utils\trainers.py", line 218, in validate
+    total_val_loss, errors, labels = _collect_errors_and_labels(
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Adam Razali\Desktop\HO-GraphIDS-NIDS\ho-graphids\backend\graphids\utils\trainers.py", line 211, in _collect_errors_and_labels
+    total_loss /= len(loader)
+ZeroDivisionError: division by zero

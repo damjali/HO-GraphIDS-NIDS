@@ -13,6 +13,7 @@ import {
   getUpload,
   type DatasetInfo,
 } from "./config";
+import { benchmarkRunning } from "./benchmark";
 import { checkSchemaMatch, edgeFeatureColumns, readCsvHeader } from "./schema";
 import {
   applyOverrides,
@@ -385,6 +386,11 @@ function assertReady() {
   const busy = activeRun();
   if (busy)
     throw new RunError(`Another run is in progress (${busy.id}). Wait for it or cancel it first.`, 409);
+  if (benchmarkRunning())
+    throw new RunError(
+      "The benchmark script is running and is using the GPU and RAM. Stop it (Ctrl+C in its terminal) or wait for it to finish.",
+      409,
+    );
 }
 
 function launch(meta: RunMeta, args: string[]) {
@@ -567,6 +573,8 @@ export async function startTest(input: TestInput): Promise<RunMeta> {
       "50",
       "--sample",
       String(samplePct),
+      "--data-dir",
+      DATA_DIR,
       ...extra,
     ]);
     return readMeta(id)!;

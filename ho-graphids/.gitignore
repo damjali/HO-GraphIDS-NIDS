@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 
 /data
+
+# benchmark outputs: models are large; smoke runs are throwaway
+/benchmark/**/model.ckpt
+/benchmark-smoke
+
+# python bytecode
+__pycache__/
+*.pyc

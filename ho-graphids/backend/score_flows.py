@@ -48,20 +48,39 @@ def clean(v):
     return v
 
 
-def read_test_split(path, cfg, name, seed):
+def setup_repo(root):
+    """Make the unmodified GraphIDS code importable (it also expects cwd = its root)."""
+    sys.path.insert(0, root)
+    os.chdir(root)
+    warnings.filterwarnings(
+        "ignore", message="The PyTorch API of nested tensors is in prototype stage"
+    )
+
+
+def read_test_split(path, cfg, name, seed, data_dir=None):
     """The rows of main.py's test split, without loading the whole CSV into RAM.
 
     The repo's split depends only on row order, Attack and (for v3) the start
     time, so pick the rows from those columns, then read just those rows.
+
+    The split is made with the seed the data cache was BUILT with (its .seed
+    file), not the seed of the model: a model trained with another seed still
+    reuses that cache, so its held-out rows are the cache's.
     """
     import pandas as pd
     from utils.dataloaders import NetFlowDataset
 
     split = NetFlowDataset.__new__(NetFlowDataset)
     split.name = name
-    split.seed = seed
+    split.fraction = cfg.get("fraction")
     split.split_mode = cfg.get("split_mode", "stratified")
     split.distribution_segment = cfg.get("distribution_segment", "pre_shift")
+    if data_dir:
+        seed_file = os.path.join(data_dir, "pyg_graph_data", split._cache_name(), ".seed")
+        if os.path.exists(seed_file):
+            with open(seed_file) as f:
+                seed = int(f.read().strip())
+    split.seed = seed
     keys = pd.read_csv(path, usecols=lambda c: c in ("Attack", split.TIMESTAMP_COL))
     if cfg.get("fraction") is not None:
         keys = keys.groupby(by="Attack").sample(frac=cfg["fraction"], random_state=seed)
@@ -70,6 +89,136 @@ def read_test_split(path, cfg, name, seed):
     wanted = order.sort_values()
     parts = [c.loc[c.index.intersection(wanted)] for c in pd.read_csv(path, chunksize=500_000)]
     return pd.concat(parts).loc[order]
+
+
+def load_run(config_path, scaler_path):
+    """(config, scaler, feature names) of a trained run. The config is wandb style
+    (key -> {value: v}); it is flattened to key -> v."""
+    import yaml
+
+    with open(config_path) as f:
+        raw = yaml.safe_load(f)
+    cfg = {k: (v["value"] if isinstance(v, dict) and "value" in v else v) for k, v in raw.items()}
+    with open(scaler_path, "rb") as f:
+        scaler = pickle.load(f)
+    if not hasattr(scaler, "feature_names_in_"):
+        fail("the saved scaler has no feature names; retrain the model")
+    return cfg, scaler, list(scaler.feature_names_in_)
+
+
+def compute_scores(df, cfg, scaler, features, checkpoint, seed):
+    """Anomaly score of every row of `df`, which must have no label columns.
+
+    Returns (idx, err, threshold): the positions of the rows that could be scored,
+    their reconstruction errors and the checkpoint's threshold. setup_repo() must
+    have been called.
+    """
+    import numpy as np
+    import pandas as pd
+    import torch
+    from torch.utils.data import DataLoader
+    from torch_geometric.data import Data
+    from torch_geometric.loader import LinkNeighborLoader
+
+    from models.graphids import GraphIDS
+    from utils.dataloaders import SequentialDataset, collate_fn
+    from utils.trainers import calculate_errors
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    torch.manual_seed(seed)
+    n_features = len(features)
+    n = len(df)
+
+    # ---- preprocess exactly like NetFlowDataset._process ----
+    progress("Scaling features", 15)
+    x = df[features].replace([np.inf, -np.inf], np.nan).fillna(0)
+    x = np.clip(scaler.transform(x), -10, 10)  # same as the val/test path in training
+
+    progress("Building graph", 25)
+    codes, uniques = pd.factorize(pd.concat([df["IPV4_SRC_ADDR"], df["IPV4_DST_ADDR"]]))
+    src, dst = codes[:n], codes[n:]
+    num_nodes = len(uniques)
+    graph = Data(
+        x=torch.ones(num_nodes, n_features, dtype=torch.float),
+        edge_index=torch.tensor(np.array([src, dst]), dtype=torch.long),
+        edge_attr=torch.tensor(x, dtype=torch.float),
+        edge_labels=torch.zeros(n, dtype=torch.long),  # unused; the loader wants one
+        num_nodes=num_nodes,
+    )
+
+    # ---- model: same constructor call as main.py ----
+    model = GraphIDS(
+        ndim_in=n_features,
+        edim_in=n_features,
+        edim_out=cfg["edim_out"],
+        embed_dim=cfg["ae_embedding_dim"],
+        num_heads=4,
+        num_layers=cfg["num_layers"],
+        window_size=cfg["window_size"],
+        dropout=cfg["dropout"],
+        ae_dropout=cfg["ae_dropout"],
+        positional_encoding=cfg["positional_encoding"],
+        agg_type=cfg["agg_type"],
+        mask_ratio=cfg["mask_ratio"],
+        ae_feedforward_dim=cfg.get("ae_feedforward_dim", 256),
+        # Older configs have no multi-hop keys: that is the single-hop GraphIDS.
+        num_hops=cfg.get("num_hops", 1),
+        hop_mode=cfg.get("hop_mode", "edge"),
+    ).to(device)
+    _, threshold = model.load_checkpoint(checkpoint)
+    if threshold is None:
+        fail("the checkpoint has no threshold; train it to completion first")
+    model.eval()
+
+    # ---- score: mirrors utils.trainers._collect_errors_and_labels, but keeps
+    # the original row of every flow (the loader may shuffle) ----
+    shuffle = cfg["positional_encoding"] == "None"
+    # One sampling entry per hop, exactly as main.py does.
+    fanout = [cfg["fanout"]] * cfg.get("num_hops", 1)
+    loader = LinkNeighborLoader(
+        data=graph,
+        num_neighbors=fanout,
+        edge_label_index=graph.edge_index,
+        edge_label=graph.edge_labels,
+        batch_size=cfg["batch_size"],
+        shuffle=shuffle,
+        num_workers=0,
+        drop_last=False,
+    )
+    errors = torch.zeros(n)
+    scored = torch.zeros(n, dtype=torch.bool)
+    total_batches = max(1, math.ceil(n / cfg["batch_size"]))
+    window = cfg["window_size"]
+    with torch.inference_mode():
+        for bi, batch in enumerate(loader):
+            if not hasattr(batch, "input_id") or batch.input_id is None:
+                fail("this PyG version does not expose input_id on link batches")
+            ids = batch.input_id.cpu()
+            batch.batch_edge_couples = batch.edge_label_index.t()
+            batch = batch.to(device)
+            emb = model.encoder(
+                batch.edge_index, batch.edge_attr, batch.batch_edge_couples, batch.num_nodes
+            )
+            ae_loader = DataLoader(
+                SequentialDataset(emb, window=window, step=window, device=device),
+                batch_size=cfg["ae_batch_size"],
+                collate_fn=collate_fn,
+            )
+            parts = []
+            for ae_batch, mask in ae_loader:
+                out = model.transformer(ae_batch, mask)
+                parts.append(calculate_errors(out, ae_batch, mask).cpu())
+            if parts:
+                e = torch.cat(parts)
+                if len(e) == len(ids):
+                    errors[ids] = e
+                    scored[ids] = True
+            progress("Scoring flows", 30 + 65 * (bi + 1) / total_batches)
+
+    idx = scored.nonzero().squeeze(1).numpy()
+    if len(idx) == 0:
+        fail("no flows could be scored")
+    return idx, errors[idx].numpy(), float(threshold)
 
 
 def write_db(path, flows):
@@ -139,51 +288,26 @@ def main():
     ap.add_argument("--test-split", action="store_true", help="score only the held-out split")
     ap.add_argument("--dataset", help="dataset name (with --test-split)")
     ap.add_argument("--seed", type=int, default=24)
+    ap.add_argument("--data-dir", help="the data directory; its cache decides which rows are held out")
     ap.add_argument("--sample", type=float, default=100, help="percent of the rows to score")
     a = ap.parse_args()
 
-    # Import the unmodified GraphIDS code.
-    sys.path.insert(0, a.root)
-    os.chdir(a.root)
-    warnings.filterwarnings(
-        "ignore", message="The PyTorch API of nested tensors is in prototype stage"
-    )
+    setup_repo(a.root)
 
     import numpy as np
     import pandas as pd
-    import torch
-    import yaml
-    from torch.utils.data import DataLoader
-    from torch_geometric.data import Data
-    from torch_geometric.loader import LinkNeighborLoader
 
-    from models.graphids import GraphIDS
-    from utils.dataloaders import SequentialDataset, collate_fn
-    from utils.trainers import calculate_errors
-
-    device = "cuda" if torch.cuda.is_available() else "cpu"
     started = time.perf_counter()
 
-    # ---- config (wandb style: key -> {value: v}) and scaler ----
     progress("Loading model", 2)
-    with open(a.config) as f:
-        raw = yaml.safe_load(f)
-    cfg = {k: (v["value"] if isinstance(v, dict) and "value" in v else v) for k, v in raw.items()}
-    with open(a.scaler, "rb") as f:
-        scaler = pickle.load(f)
-    if not hasattr(scaler, "feature_names_in_"):
-        fail("the saved scaler has no feature names; retrain the model")
-    features = list(scaler.feature_names_in_)
-    n_features = len(features)
+    cfg, scaler, features = load_run(a.config, a.scaler)
 
-    # ---- read + preprocess exactly like NetFlowDataset._process ----
     progress("Reading CSV", 5)
-    torch.manual_seed(a.seed)
     if a.test_split:
         # Same rows as main.py --test: reuse the repo's own split code. The split
         # needs Attack only to pick those rows; it is dropped below.
         progress("Reading the test split", 10)
-        df = read_test_split(a.csv, cfg, a.dataset, a.seed)
+        df = read_test_split(a.csv, cfg, a.dataset, a.seed, a.data_dir)
     else:
         df = pd.read_csv(a.csv)
     df = df.drop(columns=["Label", "Attack"], errors="ignore")
@@ -200,96 +324,8 @@ def main():
     if n == 0:
         fail("the CSV has no rows")
 
-    progress("Scaling features", 15)
-    x = df[features].replace([np.inf, -np.inf], np.nan).fillna(0)
-    x = np.clip(scaler.transform(x), -10, 10)  # same as the val/test path in training
-
-    progress("Building graph", 25)
-    codes, uniques = pd.factorize(pd.concat([df["IPV4_SRC_ADDR"], df["IPV4_DST_ADDR"]]))
-    src, dst = codes[:n], codes[n:]
-    num_nodes = len(uniques)
-    graph = Data(
-        x=torch.ones(num_nodes, n_features, dtype=torch.float),
-        edge_index=torch.tensor(np.array([src, dst]), dtype=torch.long),
-        edge_attr=torch.tensor(x, dtype=torch.float),
-        edge_labels=torch.zeros(n, dtype=torch.long),  # unused; the loader wants one
-        num_nodes=num_nodes,
-    )
-
-    # ---- model: same constructor call as main.py ----
-    model = GraphIDS(
-        ndim_in=n_features,
-        edim_in=n_features,
-        edim_out=cfg["edim_out"],
-        embed_dim=cfg["ae_embedding_dim"],
-        num_heads=4,
-        num_layers=cfg["num_layers"],
-        window_size=cfg["window_size"],
-        dropout=cfg["dropout"],
-        ae_dropout=cfg["ae_dropout"],
-        positional_encoding=cfg["positional_encoding"],
-        agg_type=cfg["agg_type"],
-        mask_ratio=cfg["mask_ratio"],
-        ae_feedforward_dim=cfg.get("ae_feedforward_dim", 256),
-        # Older configs have no multi-hop keys: that is the single-hop GraphIDS.
-        num_hops=cfg.get("num_hops", 1),
-        hop_mode=cfg.get("hop_mode", "edge"),
-    ).to(device)
-    _, threshold = model.load_checkpoint(a.checkpoint)
-    if threshold is None:
-        fail("the checkpoint has no threshold; train it to completion first")
-    model.eval()
-
-    # ---- score: mirrors utils.trainers._collect_errors_and_labels, but keeps
-    # the original row of every flow (the loader may shuffle) ----
-    shuffle = cfg["positional_encoding"] == "None"
-    # One sampling entry per hop, exactly as main.py does.
-    fanout = [cfg["fanout"]] * cfg.get("num_hops", 1)
-    loader = LinkNeighborLoader(
-        data=graph,
-        num_neighbors=fanout,
-        edge_label_index=graph.edge_index,
-        edge_label=graph.edge_labels,
-        batch_size=cfg["batch_size"],
-        shuffle=shuffle,
-        num_workers=0,
-        drop_last=False,
-    )
-    errors = torch.zeros(n)
-    scored = torch.zeros(n, dtype=torch.bool)
-    total_batches = max(1, math.ceil(n / cfg["batch_size"]))
-    window = cfg["window_size"]
-    with torch.inference_mode():
-        for bi, batch in enumerate(loader):
-            if not hasattr(batch, "input_id") or batch.input_id is None:
-                fail("this PyG version does not expose input_id on link batches")
-            ids = batch.input_id.cpu()
-            batch.batch_edge_couples = batch.edge_label_index.t()
-            batch = batch.to(device)
-            emb = model.encoder(
-                batch.edge_index, batch.edge_attr, batch.batch_edge_couples, batch.num_nodes
-            )
-            ae_loader = DataLoader(
-                SequentialDataset(emb, window=window, step=window, device=device),
-                batch_size=cfg["ae_batch_size"],
-                collate_fn=collate_fn,
-            )
-            parts = []
-            for ae_batch, mask in ae_loader:
-                out = model.transformer(ae_batch, mask)
-                parts.append(calculate_errors(out, ae_batch, mask).cpu())
-            if parts:
-                e = torch.cat(parts)
-                if len(e) == len(ids):
-                    errors[ids] = e
-                    scored[ids] = True
-            progress("Scoring flows", 30 + 65 * (bi + 1) / total_batches)
-
+    idx, err, threshold = compute_scores(df, cfg, scaler, features, a.checkpoint, a.seed)
     progress("Summarising", 96)
-    idx = scored.nonzero().squeeze(1).numpy()
-    if len(idx) == 0:
-        fail("no flows could be scored")
-    err = errors[idx].numpy()
     pred = (err > threshold).astype(int)
 
     result = {

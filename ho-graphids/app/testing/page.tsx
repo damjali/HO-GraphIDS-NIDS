@@ -47,7 +47,7 @@ export default function TestingPage() {
 function modelLabel(m: ModelInfo) {
   const f1 = m.metrics?.f1 !== undefined ? ` · F1 ${m.metrics.f1.toFixed(3)}` : "";
   const kind = m.modelType === "HO-GraphIDS" ? `HO-GraphIDS ${m.numHops} hops (${m.hopMode})` : "GraphIDS";
-  return `${kind} · ${m.dataset.label}${f1} · ${new Date(m.createdAt).toLocaleString()}`;
+  return `${kind} · ${m.dataset.label} · seed ${m.seed}${f1} · ${new Date(m.createdAt).toLocaleString()}`;
 }
 
 function Testing() {
