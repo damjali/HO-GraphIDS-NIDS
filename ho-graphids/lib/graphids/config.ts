@@ -78,7 +78,7 @@ export const BUILT_IN: DatasetInfo[] = [
   {
     id: "fortigate-injected-v3",
     pyName: "FORTIGATE-INJECTED-v3",
-    label: "FortiGate (cleaned + injected attacks)",
+    label: "fortigate_graphids.csv",
     source: "builtin",
     enabled: true,
     version: "v3",

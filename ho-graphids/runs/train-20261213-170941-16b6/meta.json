@@ -1,1 +1,238 @@
-{"id": "train-20261213-170941-16b6", "mode": "train", "status": "completed", "dataset": {"id": "fortigate-injected-v3", "pyName": "FORTIGATE-INJECTED-v3", "label": "FORTIGATE-INJECTED-v3", "source": "builtin", "version": "v3"}, "modelType": "HO-GraphIDS", "numLayers": 1, "numHops": 3, "hopMode": "node", "seed": 24, "config": {"data_type": "benign", "dataset": "FORTIGATE-INJECTED-v3", "num_epochs": 100, "learning_rate": 0.0001, "weight_decay": 0.6, "ae_weight_decay": 0.04, "edim_out": 96, "batch_size": 1024, "fanout": 32768, "agg_type": "mean", "num_layers": 1, "mask_ratio": 0.15, "patience": 20, "ae_batch_size": 64, "window_size": 512, "step_percent": 1, "ae_embedding_dim": 48, "ae_dropout": 0, "dropout": 0.6, "positional_encoding": "None", "fraction": null, "num_hops": 3, "hop_mode": "node"}, "createdAt": "2026-12-13T17:09:41.300245+00:00", "startedAt": "2026-12-13T17:09:41.300245+00:00", "finishedAt": "2026-12-13T17:10:42.952203+00:00", "exitCode": 0, "phase": "Done", "progress": {"epoch": 25, "epochs": 100, "pct": 100}, "history": [{"epoch": 1, "trainLoss": 0.556687, "valLoss": 0.152857, "valPrAuc": 0.0220747}, {"epoch": 2, "trainLoss": 0.206109, "valLoss": 0.0480285, "valPrAuc": 0.0509234}, {"epoch": 3, "trainLoss": 0.105833, "valLoss": 0.0169266, "valPrAuc": 0.0711965}, {"epoch": 4, "trainLoss": 0.0663842, "valLoss": 0.00699313, "valPrAuc": 0.0649007}, {"epoch": 5, "trainLoss": 0.0477115, "valLoss": 0.00410719, "valPrAuc": 0.0745795}, {"epoch": 6, "trainLoss": 0.0369728, "valLoss": 0.00316572, "valPrAuc": 0.0665084}, {"epoch": 7, "trainLoss": 0.0297808, "valLoss": 0.00268024, "valPrAuc": 0.0650076}, {"epoch": 8, "trainLoss": 0.0244214, "valLoss": 0.00232833, "valPrAuc": 0.0568611}, {"epoch": 9, "trainLoss": 0.0202738, "valLoss": 0.00202515, "valPrAuc": 0.0586495}, {"epoch": 10, "trainLoss": 0.0169734, "valLoss": 0.00181398, "valPrAuc": 0.0539801}, {"epoch": 11, "trainLoss": 0.0143182, "valLoss": 0.0016343, "valPrAuc": 0.0470584}, {"epoch": 12, "trainLoss": 0.012205, "valLoss": 0.00146747, "valPrAuc": 0.0426967}, {"epoch": 13, "trainLoss": 0.0104733, "valLoss": 0.00132269, "valPrAuc": 0.0386824}, {"epoch": 14, "trainLoss": 0.00903818, "valLoss": 0.00121174, "valPrAuc": 0.0425681}, {"epoch": 15, "trainLoss": 0.00782727, "valLoss": 0.00110542, "valPrAuc": 0.0476582}, {"epoch": 16, "trainLoss": 0.00679181, "valLoss": 0.00102557, "valPrAuc": 0.0419139}, {"epoch": 17, "trainLoss": 0.0058941, "valLoss": 0.000928124, "valPrAuc": 0.0449549}, {"epoch": 18, "trainLoss": 0.00510596, "valLoss": 0.000872331, "valPrAuc": 0.0442301}, {"epoch": 19, "trainLoss": 0.00443034, "valLoss": 0.000811168, "valPrAuc": 0.0441858}, {"epoch": 20, "trainLoss": 0.00384131, "valLoss": 0.000757297, "valPrAuc": 0.046248}, {"epoch": 21, "trainLoss": 0.00335091, "valLoss": 0.000702254, "valPrAuc": 0.046069}, {"epoch": 22, "trainLoss": 0.00294465, "valLoss": 0.000658153, "valPrAuc": 0.0486296}, {"epoch": 23, "trainLoss": 0.00259189, "valLoss": 0.000612806, "valPrAuc": 0.0509121}, {"epoch": 24, "trainLoss": 0.00229507, "valLoss": 0.000568807, "valPrAuc": 0.0510265}, {"epoch": 25, "trainLoss": 0.00203839, "valLoss": 0.000525186, "valPrAuc": 0.0578041}], "metrics": {"features": 18, "benign": 4905, "malicious": 165, "f1": 0.491, "prAuc": 0.0696, "predictionSeconds": 0.0541}, "hasCheckpoint": true, "logOffset": 7314, "benchmark": {"config": "h3-node", "seed": 24}, "featureColumns": ["L4_DST_PORT", "PROTOCOL", "IN_BYTES", "OUT_BYTES", "IN_PKTS", "OUT_PKTS", "FLOW_DURATION_MILLISECONDS", "APP_RISK", "IN_BYTES_PER_PKT", "OUT_BYTES_PER_PKT", "APP_SSL", "APP_QUIC", "APP_DNS", "APP_tcp_49152", "APP_HTTPS", "APP_WhatsApp", "APP_Apple_Web", "APP_Amazon_AWS_Route53"]}
+{
+  "id": "train-20261213-170941-16b6",
+  "mode": "train",
+  "status": "completed",
+  "dataset": {
+    "id": "fortigate-injected-v3",
+    "pyName": "FORTIGATE-INJECTED-v3",
+    "label": "fortigate_graphids.csv",
+    "source": "builtin",
+    "version": "v3"
+  },
+  "modelType": "HO-GraphIDS",
+  "numLayers": 1,
+  "numHops": 3,
+  "hopMode": "node",
+  "seed": 24,
+  "config": {
+    "data_type": "benign",
+    "dataset": "FORTIGATE-INJECTED-v3",
+    "num_epochs": 100,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.6,
+    "ae_weight_decay": 0.04,
+    "edim_out": 96,
+    "batch_size": 1024,
+    "fanout": 32768,
+    "agg_type": "mean",
+    "num_layers": 1,
+    "mask_ratio": 0.15,
+    "patience": 20,
+    "ae_batch_size": 64,
+    "window_size": 512,
+    "step_percent": 1,
+    "ae_embedding_dim": 48,
+    "ae_dropout": 0,
+    "dropout": 0.6,
+    "positional_encoding": "None",
+    "fraction": null,
+    "num_hops": 3,
+    "hop_mode": "node"
+  },
+  "createdAt": "2026-12-13T17:09:41.300245+00:00",
+  "startedAt": "2026-12-13T17:09:41.300245+00:00",
+  "finishedAt": "2026-12-13T17:10:42.952203+00:00",
+  "exitCode": 0,
+  "phase": "Done",
+  "progress": {
+    "epoch": 25,
+    "epochs": 100,
+    "pct": 100
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.556687,
+      "valLoss": 0.152857,
+      "valPrAuc": 0.0220747
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.206109,
+      "valLoss": 0.0480285,
+      "valPrAuc": 0.0509234
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.105833,
+      "valLoss": 0.0169266,
+      "valPrAuc": 0.0711965
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.0663842,
+      "valLoss": 0.00699313,
+      "valPrAuc": 0.0649007
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.0477115,
+      "valLoss": 0.00410719,
+      "valPrAuc": 0.0745795
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.0369728,
+      "valLoss": 0.00316572,
+      "valPrAuc": 0.0665084
+    },
+    {
+      "epoch": 7,
+      "trainLoss": 0.0297808,
+      "valLoss": 0.00268024,
+      "valPrAuc": 0.0650076
+    },
+    {
+      "epoch": 8,
+      "trainLoss": 0.0244214,
+      "valLoss": 0.00232833,
+      "valPrAuc": 0.0568611
+    },
+    {
+      "epoch": 9,
+      "trainLoss": 0.0202738,
+      "valLoss": 0.00202515,
+      "valPrAuc": 0.0586495
+    },
+    {
+      "epoch": 10,
+      "trainLoss": 0.0169734,
+      "valLoss": 0.00181398,
+      "valPrAuc": 0.0539801
+    },
+    {
+      "epoch": 11,
+      "trainLoss": 0.0143182,
+      "valLoss": 0.0016343,
+      "valPrAuc": 0.0470584
+    },
+    {
+      "epoch": 12,
+      "trainLoss": 0.012205,
+      "valLoss": 0.00146747,
+      "valPrAuc": 0.0426967
+    },
+    {
+      "epoch": 13,
+      "trainLoss": 0.0104733,
+      "valLoss": 0.00132269,
+      "valPrAuc": 0.0386824
+    },
+    {
+      "epoch": 14,
+      "trainLoss": 0.00903818,
+      "valLoss": 0.00121174,
+      "valPrAuc": 0.0425681
+    },
+    {
+      "epoch": 15,
+      "trainLoss": 0.00782727,
+      "valLoss": 0.00110542,
+      "valPrAuc": 0.0476582
+    },
+    {
+      "epoch": 16,
+      "trainLoss": 0.00679181,
+      "valLoss": 0.00102557,
+      "valPrAuc": 0.0419139
+    },
+    {
+      "epoch": 17,
+      "trainLoss": 0.0058941,
+      "valLoss": 0.000928124,
+      "valPrAuc": 0.0449549
+    },
+    {
+      "epoch": 18,
+      "trainLoss": 0.00510596,
+      "valLoss": 0.000872331,
+      "valPrAuc": 0.0442301
+    },
+    {
+      "epoch": 19,
+      "trainLoss": 0.00443034,
+      "valLoss": 0.000811168,
+      "valPrAuc": 0.0441858
+    },
+    {
+      "epoch": 20,
+      "trainLoss": 0.00384131,
+      "valLoss": 0.000757297,
+      "valPrAuc": 0.046248
+    },
+    {
+      "epoch": 21,
+      "trainLoss": 0.00335091,
+      "valLoss": 0.000702254,
+      "valPrAuc": 0.046069
+    },
+    {
+      "epoch": 22,
+      "trainLoss": 0.00294465,
+      "valLoss": 0.000658153,
+      "valPrAuc": 0.0486296
+    },
+    {
+      "epoch": 23,
+      "trainLoss": 0.00259189,
+      "valLoss": 0.000612806,
+      "valPrAuc": 0.0509121
+    },
+    {
+      "epoch": 24,
+      "trainLoss": 0.00229507,
+      "valLoss": 0.000568807,
+      "valPrAuc": 0.0510265
+    },
+    {
+      "epoch": 25,
+      "trainLoss": 0.00203839,
+      "valLoss": 0.000525186,
+      "valPrAuc": 0.0578041
+    }
+  ],
+  "metrics": {
+    "features": 18,
+    "benign": 4905,
+    "malicious": 165,
+    "f1": 0.491,
+    "prAuc": 0.0696,
+    "predictionSeconds": 0.0541
+  },
+  "hasCheckpoint": true,
+  "logOffset": 7314,
+  "benchmark": {
+    "config": "h3-node",
+    "seed": 24
+  },
+  "featureColumns": [
+    "L4_DST_PORT",
+    "PROTOCOL",
+    "IN_BYTES",
+    "OUT_BYTES",
+    "IN_PKTS",
+    "OUT_PKTS",
+    "FLOW_DURATION_MILLISECONDS",
+    "APP_RISK",
+    "IN_BYTES_PER_PKT",
+    "OUT_BYTES_PER_PKT",
+    "APP_SSL",
+    "APP_QUIC",
+    "APP_DNS",
+    "APP_tcp_49152",
+    "APP_HTTPS",
+    "APP_WhatsApp",
+    "APP_Apple_Web",
+    "APP_Amazon_AWS_Route53"
+  ]
+}

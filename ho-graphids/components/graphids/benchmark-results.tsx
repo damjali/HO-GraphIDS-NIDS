@@ -30,6 +30,12 @@ import type {
   Stat,
 } from "@/lib/graphids/benchmark-types";
 
+// Folder names the benchmark uses, shown to people under a friendlier name.
+const DISPLAY_NAMES: Record<string, string> = {
+  "FORTIGATE-INJECTED-v3": "fortigate_graphids.csv",
+};
+const displayName = (name: string) => DISPLAY_NAMES[name] ?? name;
+
 // ---------- helpers ----------
 export function configLabel(c: { numHops: number; hopMode: string }) {
   return c.numHops === 1 ? "1 hop (GraphIDS)" : `${c.numHops} hops, ${c.hopMode}`;
@@ -233,7 +239,7 @@ export function Overview({ summary, onOpen }: { summary: BenchSummary; onOpen: (
               const baseIsBest = b && b.id === ds.baseline;
               return (
                 <TableRow key={ds.name} className="cursor-pointer" onClick={() => onOpen(ds.name)}>
-                  <TableCell className="font-medium">{ds.name}</TableCell>
+                  <TableCell className="font-medium">{displayName(ds.name)}</TableCell>
                   <TableCell>{b ? configLabel(b) : "-"}</TableCell>
                   <TableCell className="text-right tabular-nums">{pm(b?.metrics.prAuc ?? null)}</TableCell>
                   <TableCell className="text-right tabular-nums">
@@ -560,7 +566,7 @@ export function DatasetView({ ds }: { ds: BenchDataset }) {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>{ds.name}</CardTitle>
+          <CardTitle>{displayName(ds.name)}</CardTitle>
           <CardDescription>
             {best
               ? best.id === ds.baseline
@@ -686,7 +692,7 @@ export function ResultsTabs({ summary, tab, onTab }: { summary: BenchSummary; ta
         <TabsTrigger value="overview">Overview</TabsTrigger>
         {summary.datasets.map((d) => (
           <TabsTrigger key={d.name} value={d.name}>
-            {d.name}
+            {displayName(d.name)}
           </TabsTrigger>
         ))}
       </TabsList>

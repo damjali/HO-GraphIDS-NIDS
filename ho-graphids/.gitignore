@@ -44,11 +44,9 @@ next-env.d.ts
 # which are committed so another machine can test the FortiGate models
 /data/*
 !/data/FORTIGATE-*/
-!/data/UPLOAD-fortigate-graphids-4979-v3/
 !/data/pyg_graph_data/
 /data/pyg_graph_data/*
 !/data/pyg_graph_data/FORTIGATE-INJECTED-v3/
-!/data/pyg_graph_data/UPLOAD-fortigate-graphids-4979-v3/
 
 # benchmark outputs: models are large; smoke runs are throwaway
 /benchmark/**/model.ckpt
