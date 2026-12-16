@@ -73,6 +73,16 @@ export const BUILT_IN: DatasetInfo[] = [
     enabled: true,
     version: "v3",
   },
+  // Real FortiGate traffic, cleaned, with labelled attacks injected. Built by
+  // backend/benchmark/prepare_fortigate.py (not downloaded).
+  {
+    id: "fortigate-injected-v3",
+    pyName: "FORTIGATE-INJECTED-v3",
+    label: "FortiGate (cleaned + injected attacks)",
+    source: "builtin",
+    enabled: true,
+    version: "v3",
+  },
 ];
 
 export function csvFor(pyName: string) {

@@ -1,0 +1,31 @@
+{
+  "seed": 7,
+  "source": "C:\\Users\\Adam Razali\\Desktop\\fortigate_graphids.csv",
+  "rows_in": 57079,
+  "rows_out": 49254,
+  "window": [
+    1793844020576,
+    1793847566193
+  ],
+  "steps": [
+    {
+      "step": "sessions started before the capture window",
+      "removed": 5776,
+      "left": 51303,
+      "why": "session-table snapshot: these carry days to months of accumulated bytes and time"
+    },
+    {
+      "step": "sessions with no packets either way",
+      "removed": 2049,
+      "left": 49254,
+      "why": "connections that never exchanged data"
+    },
+    {
+      "step": "exact duplicate rows",
+      "removed": 0,
+      "left": 49254,
+      "why": "repeated records"
+    }
+  ],
+  "unverified_suspicious": 1040
+}
