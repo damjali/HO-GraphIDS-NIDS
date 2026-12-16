@@ -252,7 +252,7 @@ function Training() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label>Hop type (hop_mode)</Label>
-                <Select className=""
+                <Select
                   value={hopMode}
                   onValueChange={(v) => v != null && setHopMode(v)}
                   disabled={running}

@@ -59,9 +59,12 @@ const DATASETS = [
   { id: "nf-cse-cic-ids2018-v2", name: "NF-CSE-CIC-IDS2018-v2" },
   { id: "nf-unsw-nb15-v3", name: "NF-UNSW-NB15-v3" },
   { id: "nf-cse-cic-ids2018-v3", name: "NF-CSE-CIC-IDS2018-v3" },
+  { id: "fortigate-injected-v3", name: "fortigate_graphids.csv" },
 ];
 
 const PAGE_SIZE = 10;
+// Caches built before the label field existed only have the Attack name.
+const isAttackFlow = (f: Flow) => (f.label === undefined ? f.attack !== "Benign" : f.label === 1);
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 const barConfig = {
@@ -122,11 +125,11 @@ function Explorer() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return flows.filter((f) => {
-      if (labelFilter === "benign" && f.attack !== "Benign") return false;
-      if (labelFilter === "attack" && f.attack === "Benign") return false;
+      if (labelFilter === "benign" && isAttackFlow(f)) return false;
+      if (labelFilter === "attack" && !isAttackFlow(f)) return false;
       if (attackFilter !== "all" && f.attack !== attackFilter) return false;
       if (protoFilter !== "all" && f.protocol !== protoFilter) return false;
-      if (q && !`${f.src} ${f.dst} ${f.dstPort} ${f.srcPort}`.toLowerCase().includes(q))
+      if (q && !`${f.src} ${f.dst} ${f.dstPort} ${f.srcPort ?? ""}`.toLowerCase().includes(q))
         return false;
       return true;
     });
@@ -339,7 +342,8 @@ function Explorer() {
                               {f.id}
                             </TableCell>
                             <TableCell className="font-mono text-xs">
-                              {f.src}:{f.srcPort}
+                              {f.src}
+                              {f.srcPort != null && `:${f.srcPort}`}
                             </TableCell>
                             <TableCell className="font-mono text-xs">
                               {f.dst}:{f.dstPort}
@@ -358,8 +362,8 @@ function Explorer() {
                               {fmt(f.durationMs)}
                             </TableCell>
                             <TableCell>
-                              {f.attack === "Benign" ? (
-                                <Badge variant="secondary">Benign</Badge>
+                              {!isAttackFlow(f) ? (
+                                <Badge variant="secondary">{f.attack}</Badge>
                               ) : (
                                 <Badge variant="destructive">{f.attack}</Badge>
                               )}

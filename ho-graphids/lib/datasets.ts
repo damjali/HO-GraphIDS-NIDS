@@ -8,6 +8,8 @@ export const FILES: Record<string, string> = {
   "nf-cse-cic-ids2018-v2": "NF-CSE-CIC-IDS2018-v2/NF-CSE-CIC-IDS2018-v2.csv",
   "nf-unsw-nb15-v3": "NF-UNSW-NB15-v3/NF-UNSW-NB15-v3.csv",
   "nf-cse-cic-ids2018-v3": "NF-CSE-CIC-IDS2018-v3/NF-CICIDS2018-v3.csv",
+  // Committed to git (small), so it can be explored on any machine.
+  "fortigate-injected-v3": "FORTIGATE-INJECTED-v3/FORTIGATE-INJECTED-v3.csv",
 };
 
 const STAT_COLS = [
@@ -32,7 +34,7 @@ const PROTO: Record<string, "TCP" | "UDP" | "ICMP"> = {
 export type Flow = {
   id: number;
   src: string;
-  srcPort: number;
+  srcPort: number | null; // null when the CSV has no source port (FortiGate)
   dst: string;
   dstPort: number;
   protocol: "TCP" | "UDP" | "ICMP";
@@ -42,6 +44,7 @@ export type Flow = {
   outPkts: number;
   durationMs: number;
   attack: string;
+  label?: 0 | 1; // 1 = attack (missing in older caches). From the Label column, so "Unverified-Suspicious" stays 0
 };
 
 export type DatasetData = {
@@ -81,6 +84,13 @@ function pruneEdges(all: Edge[]): Edge[] {
   return [...attack, ...rest];
 }
 
+// Attack or not. The Label column decides when present (FortiGate keeps its
+// "Unverified-Suspicious" rows as Label 0); otherwise anything not "Benign".
+function isAttack(c: string[], i: Record<string, number>) {
+  if (i.Label !== undefined) return c[i.Label] !== "0";
+  return c[i.Attack] !== "Benign";
+}
+
 async function compute(id: string): Promise<ScanResult> {
   // Stream one line at a time so multi-GB files never sit in memory.
   const rl = readline.createInterface({
@@ -90,6 +100,7 @@ async function compute(id: string): Promise<ScanResult> {
 
   let idx: Record<string, number> | null = null; // column name -> position
   let total = 0;
+  let benign = 0;
   const classCounts = new Map<string, number>();
   const stats = Object.fromEntries(
     STAT_COLS.map((c) => [
@@ -136,7 +147,7 @@ async function compute(id: string): Promise<ScanResult> {
   const toFlow = (c: string[], i: Record<string, number>, n: number): Flow => ({
     id: n,
     src: c[i.IPV4_SRC_ADDR],
-    srcPort: Number(c[i.L4_SRC_PORT]),
+    srcPort: i.L4_SRC_PORT === undefined ? null : Number(c[i.L4_SRC_PORT]),
     dst: c[i.IPV4_DST_ADDR],
     dstPort: Number(c[i.L4_DST_PORT]),
     protocol: PROTO[c[i.PROTOCOL]] ?? "TCP",
@@ -146,6 +157,7 @@ async function compute(id: string): Promise<ScanResult> {
     outPkts: Number(c[i.OUT_PKTS]),
     durationMs: Number(c[i.FLOW_DURATION_MILLISECONDS]),
     attack: c[i.Attack],
+    label: isAttack(c, i) ? 1 : 0,
   });
 
   for await (const line of rl) {
@@ -162,6 +174,8 @@ async function compute(id: string): Promise<ScanResult> {
 
     const attack = c[idx.Attack];
     classCounts.set(attack, (classCounts.get(attack) ?? 0) + 1);
+    const malicious = isAttack(c, idx);
+    if (!malicious) benign++;
 
     // Aggregate the host graph over every flow.
     const si = intern(c[idx.IPV4_SRC_ADDR]);
@@ -174,7 +188,7 @@ async function compute(id: string): Promise<ScanResult> {
       if (edgeMap.size > EDGE_MAP_LIMIT) shrinkEdgeMap();
     }
     edge.n++;
-    if (attack !== "Benign") edge.a++;
+    if (malicious) edge.a++;
 
     for (const col of STAT_COLS) {
       const s = stats[col];
@@ -204,14 +218,14 @@ async function compute(id: string): Promise<ScanResult> {
   const classes = [...classCounts]
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count);
-  const benign = classCounts.get("Benign") ?? 0;
 
   const data: DatasetData = {
     total,
     benign,
     attack: total - benign,
     classes,
-    featureStats: STAT_COLS.map((label) => {
+    // Skip columns this CSV does not have (e.g. FortiGate has no L7_PROTO).
+    featureStats: STAT_COLS.filter((col) => idx?.[col] !== undefined).map((label) => {
       const s = stats[label];
       return {
         label,
